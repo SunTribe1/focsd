@@ -259,6 +259,7 @@ export function toValue(n, currency) {
   const minor = BigInt(scaled)
     .toString()
     .padStart(digits + 1, '0');
+
   const whole = minor.slice(0, minor.length - digits);
   const sign = n < 0 && scaled !== 0 ? '-' : '';
 

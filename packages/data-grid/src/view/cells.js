@@ -169,10 +169,12 @@ function sparklineCell(column, value, text, locale) {
   const low = Math.min(...series);
   const span = Math.max(...series) - low || 1;
   const step = SPARK_WIDTH / (series.length - 1);
+
   // One unit of padding top and bottom, so the stroke is not clipped at the extremes.
   const points = series.map(
     (n, i) => `${(i * step).toFixed(1)},${(SPARK_HEIGHT - 1 - ((n - low) / span) * (SPARK_HEIGHT - 2)).toFixed(1)}`,
   );
+
   const latest = new Intl.NumberFormat(locale, column.formatOptions).format(series.at(-1) ?? 0);
 
   return html`<span part="sparkline"
