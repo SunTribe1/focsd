@@ -131,4 +131,15 @@ export function sanitizeSvg(root) {
  * doctype or comments (an HTML page with an inline svg logo is not).
  * @param {string} text
  */
-export const isSvgDocument = (text) => /^\s*(?:(?:<\?xml[^>]*>|<!doctype[^>]*>|<!--[\s\S]*?-->)\s*)*<svg[\s>/]/i.test(text);
+export function isSvgDocument(text) {
+  // One leading prolog, doctype or comment per pass, instead of one regex repeating a group of them:
+  // that backtracked exponentially on crafted input (CodeQL js/redos). Each pass is linear.
+  let rest = text;
+
+  for (let before = ''; before !== rest;) {
+    before = rest;
+    rest = rest.trimStart().replace(/^(?:<\?xml[^>]*>|<!doctype[^>]*>|<!--[\s\S]*?-->)/i, '');
+  }
+
+  return /^<svg[\s>/]/i.test(rest);
+}

@@ -56,7 +56,7 @@ const round = (n, d = 0) => Number(n.toFixed(d));
 /** @type {(n: number, d: number) => string} */
 const fmt = (n, d) => String(round(n, d));
 
-const NUMBER = /^[-+]?(\d+\.?\d*|\.\d+)(%|deg)?$/i;
+const NUMBER = /^[-+]?(\d+(?:\.\d*)?|\.\d+)(%|deg)?$/i;
 
 /**
  * One CSS number token: { value, percent } or null.
