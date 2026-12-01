@@ -63,3 +63,49 @@ describe('built-in cells', () => {
     expect(el.rowName(el.rows[0])).toBe('Amara Okafor');
   });
 });
+
+describe('sparkline cells', () => {
+  async function sparkGrid(trend) {
+    const el = /** @type {any} */ (document.createElement('focsd-data-grid'));
+
+    el.label = 'Revenue';
+    el.locale = 'en-US';
+    el.columns = [
+      { id: 'name', header: 'Name' },
+      { id: 'trend', header: 'Trend', display: 'sparkline', formatOptions: { style: 'currency', currency: 'USD' } },
+    ];
+    el.rows = [{ id: 1, name: 'North', trend }];
+    document.body.append(el);
+    await el.updateComplete;
+
+    return el;
+  }
+
+  it('draws a decorative trend line and reads as the latest value', async () => {
+    const el = await sparkGrid([4, 8, 2, 10]);
+    const cell = el.shadowRoot.querySelector('[part~="sparkline"]');
+    const svg = cell.querySelector('svg');
+
+    expect(svg.getAttribute('aria-hidden')).toBe('true');
+    expect(svg.querySelector('polyline').getAttribute('points').split(' ')).toHaveLength(4);
+    expect(cell.textContent.trim()).toBe('$10.00');
+  });
+
+  it('puts the lowest point at the bottom and the highest at the top of the box', async () => {
+    const el = await sparkGrid([0, 5, 10]);
+
+    const ys = el.shadowRoot
+      .querySelector('[part~="sparkline"] polyline')
+      .getAttribute('points')
+      .split(' ')
+      .map((p) => Number(p.split(',')[1]));
+
+    expect(ys).toEqual([15, 8, 1]);
+  });
+
+  it('shows the plain text when there are fewer than two numbers', async () => {
+    const el = await sparkGrid([7]);
+
+    expect(el.shadowRoot.querySelector('[part~="sparkline"]')).toBeNull();
+  });
+});

@@ -85,6 +85,8 @@ grid.columns = [
   { id: 'updated', header: 'Updated', type: 'date', display: 'relative', formatOptions: { dateStyle: 'medium', timeStyle: 'short' } },
   { id: 'collected', header: 'Collected', type: 'number', display: 'progress', min: 0, max: 100,
     formatOptions: { style: 'unit', unit: 'percent' } },
+  { id: 'trend', header: 'Weekly paid', display: 'sparkline', sortable: false, filterable: false, searchable: false,
+    formatOptions: { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 } },
   { id: 'sync', header: 'Sync', type: 'enum', display: 'status',
     options: [
       { value: 'ok', label: 'Synced', status: 'online' },
@@ -106,6 +108,7 @@ grid.rows = Array.from({ length: 40 }, (_, i) => ({
   status: ['paid', 'sent', 'overdue', 'draft', 'paid'][i % 5],
   updated: new Date(Date.now() - ((i * 37) % 300) * 3_600_000).toISOString(),
   collected: (i * 23) % 101,
+  trend: Array.from({ length: 8 }, (_, w) => ((i * 31 + w * 53) % 40) * 25 + 100),
   sync: ['ok', 'ok', 'late', 'ok', 'failed'][i % 5],
   reminders: i % 3 !== 0,
   portal: 'View invoice ' + (1001 + i),
@@ -115,7 +118,7 @@ grid.rows = Array.from({ length: 40 }, (_, i) => ({
         name: 'columns',
         type: '{ id, field, header, type, display, currency, href, target, width, minWidth, maxWidth, pinned, hidden, sortable, filterable, resizable, editable, groupable, searchable, aggregate, formatOptions, options, labels, render, validate, required, min, max, valueGetter, valueSetter }[]',
         description:
-          'Column definitions. `type` is `text`, `number`, `date`, `boolean` or `enum` (with `options`), or a type added with `registerType()`. An enum option with `tone`, `color` or `icon` shows its values as status chips. `currency` (an ISO 4217 code) shows a number column as money. `display` adds a decorative mark beside the text: `avatar` (a name with an avatar), `status` (a status dot from the option\'s `status`, or the value), `progress` (a meter bar from `min` to `max`), `boolean` (a check or a cross), `relative` (a date as "3 days ago") or `link` (a link to `href(value, row)`, default the value; only http, https, mailto and relative URLs).',
+          'Column definitions. `type` is `text`, `number`, `date`, `boolean` or `enum` (with `options`), or a type added with `registerType()`. An enum option with `tone`, `color` or `icon` shows its values as status chips. `currency` (an ISO 4217 code) shows a number column as money. `display` adds a decorative mark beside the text: `avatar` (a name with an avatar), `status` (a status dot from the option\'s `status`, or the value), `progress` (a meter bar from `min` to `max`), `boolean` (a check or a cross), `relative` (a date as "3 days ago"), `link` (a link to `href(value, row)`, default the value; only http, https, mailto and relative URLs) or `sparkline` (an array of numbers as a trend line, read as its latest value formatted with `formatOptions`).',
       },
       {
         name: 'rows',

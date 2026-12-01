@@ -18,7 +18,9 @@ import '@focsd-dev/components/focsd-avatar.js';
  *   - `progress`: a bar from the column's `min` (0) to `max` (100), like `focsd-meter`'s;
  *   - `boolean`: a check or a cross icon before Yes / No;
  *   - `relative`: a date as relative time ("3 days ago"), with the formatted date read after it;
- *   - `link`: the text as a link to `href(value, row)` (default: the value), when the URL is safe.
+ *   - `link`: the text as a link to `href(value, row)` (default: the value), when the URL is safe;
+ *   - `sparkline`: an array of numbers as a trend line, with the latest value (formatted with the
+ *     column's `formatOptions`) as the text.
  *   Money is a number column with `currency` (engine/types.js), so it sorts and filters as a number.
  *
  * The decorations are hidden from assistive technology, so a cell reads as its text, and sorting,
@@ -148,6 +150,38 @@ function linkCell(column, value, row, text) {
   return html`<a part="cell-link" href=${href} tabindex="-1" target=${column.target ?? nothing}>${text}</a>`;
 }
 
+/** The sparkline's drawing box, in SVG user units (styles.js sizes it in rem). */
+const SPARK_WIDTH = 64;
+const SPARK_HEIGHT = 16;
+
+/**
+ * A series of numbers as a decorative trend line, then its latest value as the cell's text.
+ * Fewer than two numbers show the plain text.
+ * @param {Column} column
+ * @param {unknown} value
+ * @param {string} text
+ * @param {string | undefined} locale
+ */
+function sparklineCell(column, value, text, locale) {
+  const series = Array.isArray(value) ? value.map(Number).filter(Number.isFinite) : [];
+
+  if (series.length < 2) return text;
+  const low = Math.min(...series);
+  const span = Math.max(...series) - low || 1;
+  const step = SPARK_WIDTH / (series.length - 1);
+  // One unit of padding top and bottom, so the stroke is not clipped at the extremes.
+  const points = series.map(
+    (n, i) => `${(i * step).toFixed(1)},${(SPARK_HEIGHT - 1 - ((n - low) / span) * (SPARK_HEIGHT - 2)).toFixed(1)}`,
+  );
+  const latest = new Intl.NumberFormat(locale, column.formatOptions).format(series.at(-1) ?? 0);
+
+  return html`<span part="sparkline"
+    ><svg part="sparkline-chart" viewBox="0 0 ${SPARK_WIDTH} ${SPARK_HEIGHT}" aria-hidden="true" focusable="false"
+      ><polyline points=${points.join(' ')}></polyline></svg
+    >${latest}</span
+  >`;
+}
+
 /**
  * The built-in display for a cell, or undefined to show the plain text.
  * @param {Column} column
@@ -169,6 +203,8 @@ export function builtInCell(column, value, text, { row = {}, locale = undefined 
       return relativeCell(value, text, locale);
     case 'link':
       return linkCell(column, value, row, text);
+    case 'sparkline':
+      return sparklineCell(column, value, text, locale);
     default:
   }
 

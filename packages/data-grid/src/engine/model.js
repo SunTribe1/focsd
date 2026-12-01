@@ -44,10 +44,11 @@
  * @property {Intl.NumberFormatOptions | Intl.DateTimeFormatOptions} [formatOptions] Passed to Intl (number and date columns).
  * @property {(value: unknown, row: T) => string | null | undefined} [validate] Returns an error message.
  * @property {(value: unknown, row: T) => unknown} [render] Cell content (text or a Lit template) instead of the formatted value.
- * @property {'avatar' | 'status' | 'progress' | 'boolean' | 'relative' | 'link'} [display] How a cell shows its value
+ * @property {'avatar' | 'status' | 'progress' | 'boolean' | 'relative' | 'link' | 'sparkline'} [display] How a cell shows its value
  *   beside the formatted text: `avatar` (a name with an avatar), `status` (a status dot: the option's `status`, else the
  *   value), `progress` (a meter bar from `min` to `max`, 0 to 100 by default), `boolean` (a check or a cross),
- *   `relative` (a date as "3 days ago") or `link` (a link to `href`). The mark is decorative: the cell reads as its text.
+ *   `relative` (a date as "3 days ago"), `link` (a link to `href`) or `sparkline` (an array of numbers as a trend
+ *   line, read as its latest value). The mark is decorative: the cell reads as its text.
  * @property {string} [currency] An ISO 4217 code (`EUR`): a number column shows its values as money in that currency.
  * @property {(value: unknown, row: T) => string} [href] The URL of a `display: 'link'` cell (default: the value).
  *   Only `http:`, `https:`, `mailto:` and relative URLs become links.
