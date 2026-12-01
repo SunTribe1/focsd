@@ -93,6 +93,7 @@ export const FORM_GROUPS = [
       'tag-input',
       'listbox',
       'slider',
+      'range-slider',
       'rating',
     ],
   },

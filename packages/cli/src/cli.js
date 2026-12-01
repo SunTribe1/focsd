@@ -1,14 +1,17 @@
 #!/usr/bin/env node
 /**
  * focsd: copy Focsd components into your project, see what changed, and update them.
- *   npx focsd init | add <name…> | list | diff <name…> | update <name…>|--all | remove <name…>
+ *   npx focsd init | add <name…> | list | diff <name…> | update <name…>|--all | remove <name…> | validate [paths…]
  */
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import process from 'node:process';
 import { relative } from 'node:path';
 import { parseArgs } from 'node:util';
-import { CliError, STATE, add, init, agentInit, installCommand, list, loadTemplates, readState, remove } from './project.js';
+import { CliError, STATE, add, init, installCommand, list, loadTemplates, readState, remove } from './project.js';
+import { agentInit } from './agent.js';
+import { enabledRules, formatReport, validate } from './validate.js';
+import { elements } from './resolve.js';
 import { diff, unusedNotice, update } from './merge.js';
 import { findUp } from './paths.js';
 import { addBlock, listBlocks } from './blocks.js';
@@ -26,10 +29,13 @@ Usage: npx focsd <command> [options]
 Commands
   init [--dir src/focsd]       Create focsd.json here; copied components go in --dir (kept on re-run)
        [--install]             Also install lit, @focsd-dev/primitives and @focsd-dev/tokens
-  init --agent                 Write AGENTS.md and .claude/skills/focsd/SKILL.md for AI coding agents
-                               and print the MCP connect commands. Works with or without focsd.json
-                               (never read or changed); a file that exists is skipped, never overwritten.
-                               Cannot be combined with --dir or --install.
+  init --agent (or --ai)       Point AI coding agents at Focsd: write .claude/skills/focsd/SKILL.md, a
+       [--dry-run]             Focsd section in AGENTS.md and a pointer line in CLAUDE.md, then print the
+                               MCP connect commands. Each lives between <!-- focsd:start/end --> markers:
+                               a missing file is created, the block is appended to one without them, and
+                               a re-run replaces only the block (your text outside it is never touched;
+                               a SKILL.md without markers is yours and is skipped). --dry-run only
+                               prints what would change. Never reads or changes focsd.json.
   add <name…> [--overwrite]    Copy components (button, date-picker, focsd-select…)
   add block <name> [--out dir] Copy a page block (dashboard, settings…) into blocks/<name>/. Uses the
                                packages, so focsd.json is not needed. Never overwrites: if any file
@@ -41,6 +47,11 @@ Commands
          [--merge]             On a conflict, write conflict markers instead of <file>.focsd-new
          [--force]             Allow going back to an older version
   remove <name…>               Delete copied files you have not edited
+  validate [paths…]            Find hand-rolled UI that duplicates a Focsd element (clickable <div>s,
+           [--json] [--quiet]  .modal divs, <a> buttons…) in .html .js .ts .jsx .tsx .vue .svelte .astro
+                               files (default: this folder; node_modules, dist, .git are skipped). Exits
+                               1 when it finds any. --json prints them as JSON; --quiet prints nothing.
+                               Silence one with a focsd-validate-ignore comment on the line above.
 
 Options
   --help, -h                   This help
@@ -58,7 +69,25 @@ const out = (text) => process.stdout.write(`${text}\n`);
  * @param {Flags} values
  */
 function initAgentCommand(root, values) {
-  for (const line of agentInit(root, { templates, dir: values.dir, install: values.install })) out(line);
+  const options = { templates, dir: values.dir, install: values.install, dryRun: values['dry-run'] };
+
+  for (const line of agentInit(root, options)) out(line);
+}
+
+/**
+ * @param {string} root
+ * @param {string[]} paths
+ * @param {Flags} values
+ */
+function validateCommand(root, paths, values) {
+  if (values.json && values.quiet) throw new CliError('--json and --quiet cannot be combined.');
+  const tags = new Set(elements(loadTemplates(templates).manifest).map((e) => e.tag));
+  const result = validate(root, paths, { rules: enabledRules(tags) });
+
+  if (values.json) out(JSON.stringify(result, null, 2));
+  else if (!values.quiet) for (const line of formatReport(result)) out(line);
+
+  if (result.findings.length) process.exitCode = 1;
 }
 
 /**
@@ -80,18 +109,20 @@ function addBlockCommand(root, names, values) {
 }
 
 /**
- * @typedef {{ dir?: string, install?: boolean, agent?: boolean, out?: string, blocks?: boolean, overwrite?: boolean, merge?: boolean, force?: boolean, all?: boolean }} Flags
+ * @typedef {{ dir?: string, install?: boolean, agent?: boolean, ai?: boolean, 'dry-run'?: boolean, out?: string, blocks?: boolean, overwrite?: boolean, merge?: boolean, force?: boolean, all?: boolean, json?: boolean, quiet?: boolean }} Flags
  * @typedef {(root: string, names: string[], values: Flags) => void} Command
  */
 
 /** @type {Record<string, Command>} */
 const COMMANDS = {
   init(root, names, values) {
-    if (values.agent) {
+    if (values.agent || values.ai) {
       initAgentCommand(root, values);
 
       return;
     }
+
+    if (values['dry-run']) throw new CliError('--dry-run only works with `init --agent`.');
 
     const state = init(root, { dir: values.dir, templates, install: values.install });
     out(`✓ focsd.json created: components go in ${state.dir}/`);
@@ -167,6 +198,7 @@ const COMMANDS = {
 
     if (kept.length) out(`Kept your edited files: ${kept.join(', ')}`);
   },
+  validate: validateCommand,
 };
 
 /**
@@ -175,12 +207,13 @@ const COMMANDS = {
  * @type {Record<string, string[]>}
  */
 const FLAGS = {
-  init: ['dir', 'install', 'agent'],
+  init: ['dir', 'install', 'agent', 'ai', 'dry-run'],
   add: ['overwrite', 'out'],
   list: ['blocks'],
   diff: ['all'],
   update: ['all', 'merge', 'force'],
   remove: [],
+  validate: ['json', 'quiet'],
 };
 
 /**
@@ -203,6 +236,10 @@ function main(argv) {
       dir: { type: 'string' },
       install: { type: 'boolean' },
       agent: { type: 'boolean' },
+      ai: { type: 'boolean' },
+      'dry-run': { type: 'boolean' },
+      json: { type: 'boolean' },
+      quiet: { type: 'boolean' },
       out: { type: 'string' },
       blocks: { type: 'boolean' },
       overwrite: { type: 'boolean' },
@@ -231,13 +268,13 @@ function main(argv) {
 
 /**
  * The project folder: the nearest one with focsd.json, from here up to the repository root (never
- * the home folder or above it; see findUp), so commands work from any subfolder. `init` always
- * works in the current folder.
+ * the home folder or above it; see findUp), so commands work from any subfolder. `init` and
+ * `validate` always work in the current folder.
  * @param {string} command
  */
 function projectRoot(command) {
   const cwd = process.cwd();
-  const found = command === 'init' ? null : findUp(cwd, STATE);
+  const found = command === 'init' || command === 'validate' ? null : findUp(cwd, STATE);
 
   if (found && found !== cwd) out(`Using ${relative(cwd, found) || '.'}/${STATE}; paths below are relative to it.`);
 

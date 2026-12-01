@@ -50,6 +50,11 @@ Pattern: Button.
 - [ ] Name the outcome ("Save changes", "Remove Lukas"), never "OK" or "Submit".
 - [ ] **Enter / Space:** Activates the button
 
+With an icon:
+
+- [ ] The icon is decorative; the slotted text is the accessible name.
+- [ ] A disabled button keeps its icon and stays focusable.
+
 ### Link (`<focsd-link>`)
 
 Pattern: Link.
@@ -59,6 +64,11 @@ Pattern: Link.
 - [ ] `external` opens a new tab and adds "(opens in new tab)" to the accessible name, so the change of context is announced.
 - [ ] **Enter:** Follows the link
 
+Download and external:
+
+- [ ] A download link is still a link: it says what file you get.
+- [ ] `external` adds "(opens in new tab)" to the name.
+
 ### Toggle (`<focsd-toggle>`)
 
 Pattern: Toggle button (aria-pressed).
@@ -66,6 +76,11 @@ Pattern: Toggle button (aria-pressed).
 - [ ] A `<button aria-pressed>`; the label stays the same while the pressed state changes.
 - [ ] Use a switch instead when the control changes a setting immediately and persistently.
 - [ ] **Enter / Space:** Toggles pressed
+
+Icon and disabled:
+
+- [ ] Pressed state is exposed with `aria-pressed`, not by the icon or color alone.
+- [ ] Keep the label the same in every state.
 
 ### Toggle group (`<focsd-toggle-group>`)
 
@@ -78,6 +93,16 @@ Pattern: Toolbar / radio-like group.
 - [ ] **Home / End:** First / last toggle
 - [ ] **Enter / Space:** Press the focused toggle
 
+Several at once:
+
+- [ ] The hint is associated with the group as its description.
+- [ ] Each pressed toggle submits its value under the same `name`.
+
+Disabled:
+
+- [ ] Disabled toggles keep their pressed state visible.
+- [ ] Say nearby why the choice is locked.
+
 ### Icon button (`<focsd-icon-button>`)
 
 Pattern: Button with accessible label.
@@ -88,12 +113,22 @@ Pattern: Button with accessible label.
 - [ ] Pair with a tooltip if sighted users may not recognize the icon.
 - [ ] **Enter / Space:** Activates the button
 
+Critical and disabled:
+
+- [ ] `label` is the only name, so keep it specific to the item.
+- [ ] A disabled icon button stays focusable and ignores activation.
+
 ### Button group (`<focsd-button-group>`)
 
 Pattern: Group.
 
 - [ ] A `role="group"` with `aria-label`; each button stays its own tab stop.
 - [ ] For a single tab stop with arrow keys, use a toolbar instead.
+
+Mixed variants:
+
+- [ ] Variants differ by text and shape as well as color.
+- [ ] Each button remains its own tab stop.
 
 ### Toolbar (`<focsd-toolbar>`)
 
@@ -103,6 +138,11 @@ Pattern: Toolbar.
 - [ ] Roving tabindex: the toolbar is a single tab stop and arrow keys move between its controls.
 - [ ] **Arrow keys:** Move between controls (by orientation)
 - [ ] **Home / End:** First / last control
+
+Vertical:
+
+- [ ] `aria-orientation="vertical"` tells assistive technology which arrow keys apply.
+- [ ] The toolbar is one tab stop however many controls it holds.
 
 ### Split button (`<focsd-split-button>`)
 
@@ -119,6 +159,16 @@ Pattern: Group: button + menu button (Menu Button).
 - [ ] **Enter / Space:** Choose the focused item
 - [ ] **Escape:** Close the menu and return to the menu button
 
+Item icons and critical:
+
+- [ ] Item icons are decorative; each item is named by its text.
+- [ ] A critical item is marked by its label too, not only by color.
+
+Disabled:
+
+- [ ] Both buttons use `aria-disabled` and stay focusable.
+- [ ] Explain nearby what is missing before the action is available.
+
 ### Copy button (`<focsd-copy-button>`)
 
 Pattern: Button + polite status.
@@ -129,6 +179,11 @@ Pattern: Button + polite status.
 - [ ] With `from`, it copies the value of the form control with that id, or the trimmed text of any other element. Without the Clipboard API (pages not served over HTTPS) it falls back to `execCommand('copy')`.
 - [ ] It fires `focsd-copy` with `detail.text` after a copy. `focsd-code` uses it for its "Copy code" button.
 - [ ] **Enter / Space:** Copy the text
+
+Custom copied message:
+
+- [ ] The status is announced politely and the button name does not change.
+- [ ] Write the copied message so it says what was copied.
 
 ### Dock (`<focsd-dock>`)
 
@@ -150,6 +205,15 @@ Labels under the icons, your own icons and sizes:
 - [ ] The icon is decoration and hidden from assistive technology; the label always names the item, shown or not.
 - [ ] Show the labels when the icons are not ones everyone knows: visible labels are easier for everyone, and on touch screens there is no hover.
 
+Icons only:
+
+- [ ] Item text stays in the accessibility tree.
+- [ ] Consider a tooltip when icons are not obvious.
+
+Disabled item and read-only:
+
+- [ ] Read-only keeps the value visible and focusable but not changeable.
+
 ## Forms
 
 ### Text field (`<focsd-text-field>`)
@@ -165,6 +229,16 @@ Pattern: Native input.
 - [ ] Never use the placeholder as the label.
 - [ ] Form-associated: participates in `FormData`, validation, reset and fieldset `disabled` like a native control.
 - [ ] **Enter:** Submits the owning form
+
+Disabled and read-only:
+
+- [ ] A read-only field stays in the tab order and its value is read and submitted; a disabled one is skipped and not submitted.
+- [ ] The hint stays in the description of both, so the reason is available without hovering.
+
+Label beside the field:
+
+- [ ] The label stays a real label whatever its position, so the accessible name does not change.
+- [ ] Reading order stays label, input, hint, message, so screen readers announce it the same way in both layouts.
 
 ### Select (`<focsd-select>`)
 
@@ -190,6 +264,16 @@ Pattern: Listbox button (popover).
 - [ ] **Arrow Down (filter box):** Move to the first matching option
 - [ ] **Arrow Up (first option):** Back to the filter box
 
+Required with an error:
+
+- [ ] The placeholder is not a value, so `required` still fails until someone chooses.
+- [ ] The message is read with the select and cleared when a value is chosen.
+
+Option icons and disabled:
+
+- [ ] Option icons are decoration; each option is named by its text.
+- [ ] A disabled select is skipped by Tab and keeps its value visible.
+
 ### Textarea (`<focsd-textarea>`)
 
 Pattern: Native textarea.
@@ -197,6 +281,16 @@ Pattern: Native textarea.
 - [ ] `cols`, `wrap` and `textLength` work as on a native textarea.
 - [ ] With `maxlength`, a polite live counter ("12 of 120 characters") is announced as people type.
 - [ ] Form-associated: participates in `FormData`, validation, reset and fieldset `disabled` like a native control.
+
+Grows with the text:
+
+- [ ] The text area keeps its label and hint while it resizes, so nothing moves out from under a screen reader cursor.
+- [ ] Past `max-rows` it scrolls inside, which keeps the page layout stable.
+
+Invalid and disabled:
+
+- [ ] Select the button with an empty field: the message is shown with the field and read with it.
+- [ ] A disabled text area is skipped by Tab and left out of the form data.
 
 ### Checkbox (`<focsd-checkbox>`)
 
@@ -209,12 +303,22 @@ Pattern: Checkbox (incl. mixed).
 - [ ] Form-associated: participates in `FormData`, validation, reset and fieldset `disabled` like a native control.
 - [ ] **Space:** Toggles
 
+Hint and error:
+
+- [ ] The hint and error are part of the checkbox description, so they are read with its name.
+- [ ] The error is text with an icon, not a red outline alone.
+
 ### Checkbox group (`<focsd-checkbox-group>`)
 
 Pattern: Group + fieldset.
 
 - [ ] A shadow `<fieldset>` and `<legend>` give the checkboxes a group name; the hint and error render inside it.
 - [ ] Each checkbox submits on its own.
+
+Group with an error:
+
+- [ ] The error sits inside the fieldset, so it is read when focus enters the group.
+- [ ] Use the group error for rules about the set, and a checkbox `error` for one box.
 
 ### Radio group (`<focsd-radio-group>`)
 
@@ -227,6 +331,16 @@ Pattern: Radio group.
 - [ ] **Arrow keys:** Move to and check the next/previous radio
 - [ ] **Space:** Check the focused radio
 
+Required with an error:
+
+- [ ] Select the button without choosing: the message is shown under the legend and read with the group.
+- [ ] Nothing is preselected, so the error says what to do, not what went wrong.
+
+Disabled group:
+
+- [ ] The group is skipped by Tab; the selected option is still visible.
+- [ ] The hint explains who can change it, so the state is not a dead end.
+
 ### Switch (`<focsd-switch>`)
 
 Pattern: Switch.
@@ -236,6 +350,16 @@ Pattern: Switch.
 - [ ] Shows visible On/Off text, so the state never relies on color or position alone.
 - [ ] Form-associated: participates in `FormData`, validation, reset and fieldset `disabled` like a native control.
 - [ ] **Space / Enter:** Toggles
+
+Disabled and with a hint:
+
+- [ ] State is shown as On or Off text as well as position, so it survives forced colors.
+- [ ] A disabled switch keeps its hint, so people learn why they cannot change it.
+
+Label before the switch:
+
+- [ ] The accessible name is the same wherever the label sits.
+- [ ] Keep each switch label to one clear setting so On and Off make sense after it.
 
 ### Number field (`<focsd-number-field>`)
 
@@ -249,6 +373,16 @@ Pattern: Spinbutton.
 - [ ] **Page Up / Down:** Step by 10 × `step`
 - [ ] **Home / End:** Jump to min / max (when set)
 
+Decimal steps:
+
+- [ ] Arrow keys and the +/− buttons change the value by `step`; Page Up and Down change it by ten steps.
+- [ ] `aria-valuemin` and `aria-valuemax` give the limits to screen readers.
+
+Invalid, disabled and read-only:
+
+- [ ] The out-of-range message tells people the limit, not just that it failed.
+- [ ] The step buttons are disabled with the field, so there is no control that appears to work but does not.
+
 ### Search field (`<focsd-search-field>`)
 
 Pattern: Searchbox.
@@ -258,6 +392,11 @@ Pattern: Searchbox.
 - [ ] Form-associated: participates in `FormData`, validation, reset and fieldset `disabled` like a native control.
 - [ ] **Escape:** Clears the value
 
+With a value and disabled:
+
+- [ ] The "Clear search" button is only in the tab order when there is something to clear.
+- [ ] A disabled field keeps its hint so the reason is readable.
+
 ### Password field (`<focsd-password-field>`)
 
 Pattern: Input + visibility toggle.
@@ -266,6 +405,16 @@ Pattern: Input + visibility toggle.
 - [ ] Toggling keeps focus and the caret position.
 - [ ] `autocomplete` defaults to `current-password`; use `new-password` on sign-up forms.
 - [ ] Form-associated: participates in `FormData`, validation, reset and fieldset `disabled` like a native control.
+
+Sign-up with rules:
+
+- [ ] `new-password` lets password managers offer a strong one instead of filling an old one.
+- [ ] The rule is in the hint, so it is read before the person starts typing, not only after an error.
+
+Shown and disabled:
+
+- [ ] The toggle keeps its name and uses `aria-pressed` for the shown state.
+- [ ] Read-only is the right state for a secret people copy but should not edit.
 
 ### Slider (`<focsd-slider>`)
 
@@ -280,6 +429,16 @@ Pattern: Slider (single + range).
 - [ ] **Page Up / Down:** Step by 10 × `step`
 - [ ] **Home / End:** Jump to min / max
 
+Disabled with a hint:
+
+- [ ] A disabled slider is skipped by Tab and its value text is still available to read.
+- [ ] The hint explains who controls the value.
+
+Label beside the track:
+
+- [ ] `value-text` gives a spoken value like "70%" instead of a bare number.
+- [ ] Keep labels short so rows line up.
+
 ### OTP input (`<focsd-otp-field>`)
 
 Pattern: Grouped inputs.
@@ -293,12 +452,32 @@ Pattern: Grouped inputs.
 - [ ] **Backspace (empty cell):** Clear the previous cell and move to it
 - [ ] **Arrow Left / Right:** Previous / next cell
 
+Four-digit PIN:
+
+- [ ] Cells are named "Digit 1 of 4" and so on, so the length is known before typing.
+- [ ] Pasting four digits fills all cells.
+
+Disabled and read-only:
+
+- [ ] A read-only code can still be focused and copied.
+- [ ] A disabled field gives the wait time in its hint, so it does not look broken.
+
 ### Fieldset (`<focsd-fieldset>`)
 
 Pattern: Fieldset + legend.
 
 - [ ] `disabled` disables every control inside (native or Focsd), leaving them out of validation and the form data, like a native fieldset. Controls you disabled yourself stay disabled when the fieldset is enabled again.
 - [ ] A shadow `<fieldset>` with `<legend>`; screen readers announce the legend when focus enters the group.
+
+Disabled fieldset:
+
+- [ ] The legend is announced when focus would enter the group, and fields inside leave the tab order.
+- [ ] The hint explains why, so people know to ask an owner.
+
+Group error:
+
+- [ ] The error is inside the shadow fieldset, so it is read with the legend.
+- [ ] Use it for rules across fields; use each field's own `error` for single values.
 
 ### Error summary (`<focsd-error-summary>`)
 
@@ -307,6 +486,11 @@ Pattern: Alert with links to fields.
 - [ ] `role="alert"` and `tabindex="-1"`: it takes focus on a submit with errors, so the problem is announced. It does not move focus while a fix shortens the list.
 - [ ] Each error is a link that moves focus to its field (works with shadow-DOM fields).
 - [ ] Each field shows its own error too (a 1px critical border, an icon and the message), so the error never relies on color or on the summary alone.
+
+Custom headline:
+
+- [ ] The headline is the first thing read when the summary takes focus, so say what to do.
+- [ ] Each link names the field and moves focus to it.
 
 ### Rating (`<focsd-rating>`)
 
@@ -318,6 +502,16 @@ Pattern: Radio group.
 - [ ] **Arrow keys:** Change the rating (wraps around)
 - [ ] **Home / End:** One star / the maximum
 - [ ] **Space:** Choose the focused star
+
+Ten-point scale:
+
+- [ ] Stars are named "1 star" to "10 stars", and arrow keys wrap.
+- [ ] The hint explains both ends of the scale, which stars alone do not.
+
+Required and disabled:
+
+- [ ] The message is read with the group when the form is submitted empty.
+- [ ] A disabled rating still shows its value.
 
 ### Combobox (`<focsd-combobox>`)
 
@@ -336,6 +530,16 @@ Pattern: Combobox (autocomplete).
 - [ ] **Enter:** Choose the active option
 - [ ] **Escape:** Close; press again to clear
 
+Disabled and invalid:
+
+- [ ] The error is described with the input and sets `aria-invalid`, so it is read when the field gets focus.
+- [ ] A disabled combobox is skipped by Tab; its hint explains why, because a disabled control cannot explain itself.
+
+Custom values:
+
+- [ ] Typed text that matches no option is kept on blur instead of being discarded.
+- [ ] The hint tells people free text is welcome, so an empty result list is not read as a dead end.
+
 ### Multi-select (`<focsd-multi-select>`)
 
 Pattern: Combobox + tags.
@@ -349,6 +553,15 @@ Pattern: Combobox + tags.
 - [ ] **Enter:** Toggle the active option
 - [ ] **Backspace (empty input):** Remove the last tag
 - [ ] **Escape:** Close the list; press again to clear the typed text
+
+Limit with an error:
+
+- [ ] The error names the limit and the way out, and is read with the field.
+- [ ] Each tag keeps its "Remove" button so the fix is reachable by keyboard.
+
+Disabled and read-only:
+
+- [ ] Read-only values stay in the accessibility tree and in `FormData`; disabled ones are left out of the form.
 
 ### Calendar (`<focsd-calendar>`)
 
@@ -369,6 +582,11 @@ Events and a legend:
 - [ ] The legend is a list labeled "Event types" (localizable as `calendarLegend`).
 - [ ] Up to three dots show per day; every event is still named in the label.
 
+Range selection:
+
+- [ ] Every day inside the range is `aria-selected`, so the span is not shown by color alone.
+- [ ] The first pick sets the start and the second sets the end.
+
 ### Date picker (`<focsd-date-picker>`)
 
 Pattern: Dialog + grid.
@@ -381,6 +599,11 @@ Pattern: Dialog + grid.
 - [ ] **Calendar keys:** As the calendar
 - [ ] **Escape:** Close the dialog without changing
 
+Invalid and disabled:
+
+- [ ] The error is tied to the input, so it is read with the field.
+- [ ] The hint says why the field cannot change.
+
 ### Date range picker (`<focsd-date-range-picker>`)
 
 Pattern: Dialog + grid.
@@ -390,6 +613,16 @@ Pattern: Dialog + grid.
 - [ ] In the dialog the first pick sets the start and the second the end; every day in the range is `aria-selected`.
 - [ ] The form receives `<name>-start` and `<name>-end`.
 - [ ] Form-associated: participates in `FormData`, validation, reset, fieldset `disabled` and back/forward restore.
+
+Invalid and read-only:
+
+- [ ] One error covers the group and is described with both inputs.
+- [ ] Read-only dates stay focusable and readable.
+
+Limited to one quarter:
+
+- [ ] Days outside the limits are `aria-disabled` in the dialog.
+- [ ] The hint states the limit before anyone opens the dialog.
 
 ### Time field (`<focsd-time-field>`)
 
@@ -406,6 +639,15 @@ Pattern: Spinbutton segments.
 - [ ] **A / P (AM/PM segment):** Set AM / PM
 - [ ] **Backspace / Delete:** Clear the segment
 
+Invalid and disabled:
+
+- [ ] The error is described with the group, so it is read when focus enters the field.
+
+Label at the start:
+
+- [ ] The label still names the group, wherever it is drawn.
+- [ ] Segments stay in hours-then-minutes order.
+
 ### File upload (`<focsd-file-upload>`)
 
 Pattern: Button + drop zone + list.
@@ -415,6 +657,19 @@ Pattern: Button + drop zone + list.
 - [ ] Rejected files are reported in a `role="alert"` region and never added; a polite status reports "2 files selected".
 - [ ] Each file has a "Remove report.pdf" button; focus returns to the choose button after removal.
 - [ ] Files cannot be restored after back/forward navigation (browsers do not allow it).
+
+Required and invalid:
+
+- [ ] The error is described with the choose button.
+- [ ] The hint states the type and size limits before anyone chooses a file.
+
+Disabled:
+
+- [ ] The choose button leaves the tab order.
+
+Single image:
+
+- [ ] Files that are the wrong type or too large are reported in an alert region and never added.
 
 ### Rich text editor (`<focsd-rich-text>`)
 
@@ -433,6 +688,11 @@ Pattern: Textbox (multi-line, contenteditable) + toolbar.
 - [ ] **Tab / Shift + Tab (in a list):** Indent / outdent the item; elsewhere Tab leaves the editor
 - [ ] **Arrow keys (toolbar):** Move between buttons
 
+Invalid and disabled:
+
+- [ ] The message is the editor description and is read with it.
+- [ ] A disabled editor shows its content but takes no focus.
+
 ### Color picker (`<focsd-color-picker>`)
 
 Pattern: 2D slider + sliders + text field + swatches.
@@ -450,6 +710,16 @@ Pattern: 2D slider + sliders + text field + swatches.
 - [ ] **Arrow keys (swatches):** Move between swatches; Enter or Space picks one
 - [ ] **Enter:** Apply the typed color
 - [ ] **Escape:** Close the popover and return to the button
+
+Invalid and disabled:
+
+- [ ] The contrast status and the error together say what to change.
+- [ ] A disabled picker keeps its value in view but leaves the tab order.
+
+Opacity in hex:
+
+- [ ] The opacity slider is a `role="slider"` with a percentage in `aria-valuetext`.
+- [ ] Typing any CSS color is still possible, so dragging is never required.
 
 ### Tag input (`<focsd-tag-input>`)
 
@@ -479,6 +749,20 @@ Sortable:
 - [ ] **Arrow keys:** Move the grabbed tag one place (Left and Right mirrored right to left)
 - [ ] **Escape:** Put the tag back where it was
 
+Limit reached:
+
+- [ ] The limit is announced in the polite status when someone tries to add one more.
+- [ ] Each tag keeps its "Remove" button.
+
+Semicolon separator:
+
+- [ ] Pasting text split by the separator adds each item as a tag.
+- [ ] The hint names the key, since the default comma no longer works.
+
+Read-only and disabled:
+
+- [ ] Read-only tags have no remove buttons, so nothing suggests they can change.
+
 ### Phone field (`<focsd-phone-field>`)
 
 Pattern: Group: country combobox + tel input, E.164 value.
@@ -494,6 +778,16 @@ Pattern: Group: country combobox + tel input, E.164 value.
 - [ ] **Enter:** Choose the country
 - [ ] **Escape:** Close the list and keep the country
 
+Invalid number:
+
+- [ ] The error is described together with the example number for the chosen country.
+- [ ] The country picker and the number input each keep their own accessible name.
+
+Limited countries:
+
+- [ ] A shorter list is quicker to search with a keyboard.
+- [ ] A read-only field still shows its full international number.
+
 ### Currency field (`<focsd-currency-field>`)
 
 Pattern: Spinbutton with locale-formatted currency.
@@ -508,6 +802,16 @@ Pattern: Spinbutton with locale-formatted currency.
 - [ ] **Home / End:** Jump to min / max (when set)
 - [ ] **Enter:** Submits the owning form
 
+Negative amounts and limits:
+
+- [ ] The minus sign is read as "minus" in the value text, not as a dash.
+- [ ] The out-of-range message names the limit in the formatted currency.
+
+Currency name and read-only:
+
+- [ ] The spelled-out currency helps people who do not know a symbol.
+- [ ] A read-only amount is still read and submitted, unlike a disabled one.
+
 ### Field (`<focsd-field>`)
 
 Pattern: Label, hint and messages for any control (light-DOM IDs).
@@ -519,6 +823,16 @@ Pattern: Label, hint and messages for any control (light-DOM IDs).
 - [ ] The required marker is hidden from assistive technology: set `required` on the control itself so the name and state are read.
 - [ ] One control per field: only the first is labeled and described, so use one field per control.
 - [ ] The field has no role of its own. Author content is never replaced; generated nodes carry `data-focsd-field`.
+
+Label beside the control:
+
+- [ ] The label is still a real `label for`, so clicking it focuses the input.
+- [ ] Layout changes only; reading order stays label, control, hint.
+
+Success message:
+
+- [ ] A message that appears after render is announced politely.
+- [ ] Set `required` on the control too, so the requirement is in its name.
 
 ### Date field (`<focsd-date-field>`)
 
@@ -535,6 +849,11 @@ Pattern: Spinbutton segments (day, month, year).
 - [ ] **Arrow Left / Right:** Previous / next segment
 - [ ] **Backspace / Delete:** Clear the segment; Backspace on an empty segment moves to the previous one
 - [ ] **Paste:** Fill every segment from an ISO or locale date
+
+Invalid and read-only:
+
+- [ ] The error is described with the group of segments.
+- [ ] Read-only segments stay focusable so the date can be read.
 
 ### Listbox (`<focsd-listbox>`)
 
@@ -554,6 +873,11 @@ Pattern: Listbox (aria-activedescendant).
 - [ ] **Shift + Space:** Select every option from the last chosen one to the active one (`multiple`)
 - [ ] **Ctrl / ⌘ + A:** Select every option, or none when all are selected (`multiple`)
 
+Required, invalid and disabled:
+
+- [ ] The error is read with the listbox when it gets focus.
+- [ ] Disabled options and lists are announced as unavailable.
+
 ### Date and time picker (`<focsd-date-time-picker>`)
 
 Pattern: Group: date input + dialog (calendar, time) + time field.
@@ -570,6 +894,15 @@ Pattern: Group: date input + dialog (calendar, time) + time field.
 - [ ] **Digits (time):** Type hours and minutes; moves on when complete
 - [ ] **Escape:** Close the dialog without changing the value
 
+Invalid and disabled:
+
+- [ ] The error is described with the group, so it is read when focus enters it.
+
+12-hour clock and locale:
+
+- [ ] The time field adds an "AM/PM" spinbutton.
+- [ ] The form value is still 24-hour `YYYY-MM-DDTHH:mm`.
+
 ### Swatch picker (`<focsd-swatch-picker>`)
 
 Pattern: Radio group of swatches + custom color popover.
@@ -585,6 +918,11 @@ Pattern: Radio group of swatches + custom color popover.
 - [ ] **Space / Enter:** Choose the focused swatch, or open the custom color popup
 - [ ] **Escape:** Close the custom color popup
 
+Required and disabled:
+
+- [ ] Swatches are a radio group, so the error is read with the group name.
+- [ ] The checked swatch shows a mark, not color alone.
+
 ### Editable (`<focsd-editable>`)
 
 Pattern: Button that switches to a text field.
@@ -598,6 +936,16 @@ Pattern: Button that switches to a text field.
 - [ ] **Enter:** In a single line: commit
 - [ ] **Ctrl/Cmd + Enter:** In multiline: commit (Enter adds a new line)
 - [ ] **Escape:** Cancel and restore the previous value
+
+Read-only and disabled:
+
+- [ ] A disabled editable is not a button, so Enter does nothing and Tab skips it.
+- [ ] Use read-only when people should still copy the value.
+
+Empty with a placeholder and error:
+
+- [ ] The button is named with the label first, then the value or placeholder.
+- [ ] `keep-open-on-blur` keeps a draft from being lost when focus moves away.
 
 ### Segmented control (`<focsd-segmented-control>`)
 
@@ -619,6 +967,11 @@ Sizes and icons:
 - [ ] Size changes the font and the inline padding only. Targets stay 44 px tall.
 - [ ] In forced colors the selected segment uses the system selected-item colors, not a tint.
 
+Required with an error:
+
+- [ ] The message is read with the group when the form is submitted empty.
+- [ ] Nothing is preselected, so the person makes the choice on purpose.
+
 ### Signature pad (`<focsd-signature-pad>`)
 
 Pattern: Image (role=img) with a typed-name alternative.
@@ -634,6 +987,36 @@ Pattern: Image (role=img) with a typed-name alternative.
 - [ ] **Enter / Space:** Press the focused button
 - [ ] **Type your name:** In typed mode, an ordinary text field
 
+Typed signature:
+
+- [ ] Typed mode is an ordinary text field, so keyboard and screen reader users can sign.
+- [ ] The hint says the typed name counts as a signature.
+
+Disabled and ink color:
+
+- [ ] A disabled pad takes no pointer input and its buttons leave the tab order.
+- [ ] Keep ink contrast high so a signature stays legible when printed.
+
+### Range slider (`<focsd-range-slider>`)
+
+Pattern: Slider (multi-thumb).
+
+- [ ] Follows the APG multi-thumb slider: each thumb is `role="slider"`, named "Minimum Price" and "Maximum Price", with `aria-valuenow`, `aria-valuemin`, `aria-valuemax` and `aria-valuetext` from the `value-text` template.
+- [ ] A thumb's `aria-valuemin` and `aria-valuemax` stop at the other thumb, so the thumbs cannot cross and screen readers announce the real limits.
+- [ ] Arrow keys follow the reading direction: in right-to-left pages Arrow Right lowers the value.
+- [ ] In a form it submits two entries under its `name`, low then high, as `focsd-slider[range]` does: read them with `formData.getAll(name)`.
+- [ ] Do not set `readonly` here: like a native checkbox or select it has no effect, and HTML skips validation for any custom form control with a `readonly` attribute. Use `disabled`, or show the value as text.
+- [ ] Form-associated: participates in `FormData`, validation, reset and fieldset `disabled` like a native control.
+- [ ] **Arrow keys:** Move the focused thumb by `step`
+- [ ] **Page Up / Down:** Move it by 10 × `step`
+- [ ] **Home / End:** Move it to its lowest / highest allowed value (the minimum, or the other thumb)
+- [ ] **Tab:** Move between the two thumbs
+
+Disabled with a hint:
+
+- [ ] Both thumbs leave the tab order.
+- [ ] The hint says why the range cannot change.
+
 ## Overlays
 
 ### Dialog (`<focsd-dialog>`)
@@ -648,6 +1031,17 @@ Pattern: Dialog (modal).
 - [ ] **Tab:** Moves focus within the dialog; the page behind is inert
 - [ ] **Escape:** Closes (unless `closedby="none"`)
 
+Required choice:
+
+- [ ] Escape and the close button are both off, so every exit is a visible action.
+- [ ] Use this only when the person must decide; otherwise keep the default close path.
+- [ ] `data-autofocus` puts focus on the safest action.
+
+Closes on backdrop click:
+
+- [ ] Suits low-stakes, read-only content; a backdrop click should never lose typed input.
+- [ ] Escape and the close button still work.
+
 ### Popover (`<focsd-popover>`)
 
 Pattern: Non-modal dialog (popover API).
@@ -659,6 +1053,11 @@ Pattern: Non-modal dialog (popover API).
 - [ ] **Enter / Space (trigger):** Open or close
 - [ ] **Escape:** Close and return focus to the trigger
 
+Opens below the trigger:
+
+- [ ] `label` names the panel for screen readers.
+- [ ] `closable` adds a Close button, so Escape is not the only way out.
+
 ### Tooltip (`<focsd-tooltip>`)
 
 Pattern: Tooltip (hover + focus, Esc).
@@ -668,6 +1067,11 @@ Pattern: Tooltip (hover + focus, Esc).
 - [ ] Never put essential information or interactive content in a tooltip.
 - [ ] **Tab (to the trigger):** Show
 - [ ] **Escape:** Hide
+
+Below, no delay:
+
+- [ ] The trigger keeps its own visible name; the tip is its description.
+- [ ] The tip stays open while hovered and closes on Escape.
 
 ### Dropdown menu (`<focsd-menu>`)
 
@@ -683,6 +1087,11 @@ Pattern: Menu button.
 - [ ] **Enter / Space:** Choose the item
 - [ ] **Escape:** Close and return focus to the trigger
 - [ ] **Tab:** Close
+
+Icon-only trigger with icons:
+
+- [ ] The icon button needs its own `label`; icons on items are decorative.
+- [ ] Arrow keys move through items; Escape closes the menu.
 
 ### Context menu (`<focsd-context-menu>`)
 
@@ -706,6 +1115,11 @@ Pattern: Alert dialog.
 - [ ] **Tab:** Moves focus within the dialog; the page behind is inert
 - [ ] **Escape:** Closes (cancels)
 
+Non-destructive confirmation:
+
+- [ ] The role stays `alertdialog` so the body is read on open.
+- [ ] Focus starts on the least risky action through `data-autofocus`.
+
 ### Drawer / sheet (`<focsd-drawer>`)
 
 Pattern: Dialog (modal, edge).
@@ -714,6 +1128,11 @@ Pattern: Dialog (modal, edge).
 - [ ] A modal dialog anchored to `end` (default), `start` or `bottom`, with the same focus behavior as `focsd-dialog`, including its close (×) button (`no-close` hides it).
 - [ ] The slide animation is off under reduced motion.
 - [ ] **Escape:** Closes
+
+Opens from the bottom edge:
+
+- [ ] The field keeps a visible label inside the drawer.
+- [ ] Escape and the close button return focus to the opener.
 
 ### Command palette (`<focsd-command>`)
 
@@ -728,6 +1147,11 @@ Pattern: Dialog + combobox.
 - [ ] **Home / End:** First / last command
 - [ ] **Enter:** Run the command (fires `focsd-select`) and close
 - [ ] **Escape:** Close
+
+Icons and disabled items:
+
+- [ ] Disabled commands are skipped by the arrow keys and announced as unavailable.
+- [ ] Icons are decorative; each command is named by its text.
 
 ### Floating panel (`<focsd-floating-panel>`)
 
@@ -754,6 +1178,11 @@ Pattern: Non-modal popover on hover/focus, hoverable and dismissible (1.4.13).
 - [ ] **Tab:** Focus the trigger (opens), then move into the card
 - [ ] **Escape:** Close the card, keep focus
 
+Slower open, below the trigger:
+
+- [ ] The card also opens on keyboard focus of the trigger.
+- [ ] Never put the only copy of important information in a hover card.
+
 ### Bottom sheet (`<focsd-bottom-sheet>`)
 
 Pattern: Modal dialog or region at the bottom edge, snap points, keyboard resize.
@@ -768,6 +1197,11 @@ Pattern: Modal dialog or region at the bottom edge, snap points, keyboard resize
 - [ ] **Home / End (handle):** Lowest / highest height
 - [ ] **Enter / Space (handle):** Cycle heights
 - [ ] **Escape:** Close (modal)
+
+Persistent sheet:
+
+- [ ] The sheet keeps a named Close button, so closing never needs a drag.
+- [ ] Keep `persistent` for decisions that must not be dismissed by accident.
 
 ### Tour (`<focsd-tour>`)
 
@@ -794,6 +1228,11 @@ Pattern: Button + non-modal popover, announced politely.
 - [ ] **Enter / Space:** Open or close the note
 - [ ] **Tab:** Move to a link inside the open note
 - [ ] **Escape:** Close the note; focus stays on the button
+
+Open to the side:
+
+- [ ] The sides are physical, so `left` stays left in right-to-left text.
+- [ ] `label` gives each button a name that says what it explains.
 
 ### Lightbox (`<focsd-lightbox>`)
 
@@ -846,6 +1285,10 @@ Pattern: Tabs.
 - [ ] **Home / End:** First / last tab
 - [ ] **Tab:** Move into the active panel
 
+Tabs with icons:
+
+- [ ] Icons are decorative; the text names each tab.
+
 ### Skip link (`<focsd-skip-link>`)
 
 Pattern: Skip link.
@@ -863,6 +1306,11 @@ Pattern: Breadcrumb.
 - [ ] A `<nav aria-label="Breadcrumb">` landmark around an ordered list.
 - [ ] The current item has `aria-current="page"` and is plain text; separators are hidden from screen readers.
 
+Home icon and long labels:
+
+- [ ] `current` marks the last item with `aria-current="page"`.
+- [ ] Keep the icon paired with text so the first link has a name.
+
 ### Pagination (`<focsd-pagination>`)
 
 Pattern: Navigation landmark.
@@ -870,6 +1318,11 @@ Pattern: Navigation landmark.
 - [ ] A `<nav aria-label="Pagination">` landmark. Page buttons are named "Page 5"; the current one has `aria-current="page"`.
 - [ ] Previous/next are named "Previous page"/"Next page" and disabled at the ends. Ellipses are hidden.
 - [ ] With `href="/results?page={page}"` it renders real links; otherwise buttons that fire `focsd-page-change` with `detail.page`.
+
+Links with wider range:
+
+- [ ] Links work without script, open in new tabs and are announced as links.
+- [ ] `label` distinguishes this control from other navigation.
 
 ### Navigation menu (`<focsd-nav-menu>`)
 
@@ -881,12 +1334,22 @@ Pattern: Disclosure navigation.
 - [ ] **Escape:** Close the open group
 - [ ] **Tab:** Move through links
 
+Vertical orientation:
+
+- [ ] Submenu buttons report `aria-expanded`.
+- [ ] `current` marks the page with `aria-current`.
+
 ### Sidebar (`<focsd-sidebar>`)
 
 Pattern: Navigation landmark + collapse.
 
 - [ ] A `<nav aria-label>` landmark with a collapse `<button aria-expanded>`; its name stays "Collapse sidebar" while the state changes.
 - [ ] When collapsed, item labels stay available as accessible names.
+
+Collapsed to icons:
+
+- [ ] The toggle button reports whether the sidebar is collapsed.
+- [ ] Names stay available to screen readers while hidden visually.
 
 ### Menubar (`<focsd-menubar>`)
 
@@ -899,12 +1362,21 @@ Pattern: Menubar.
 - [ ] **Arrow Up:** Open at the last item
 - [ ] **Escape:** Close and return focus
 
+Icons and a disabled item:
+
+- [ ] Left and Right Arrow move between menus; Down Arrow opens one.
+- [ ] Explain why an item is disabled in its text.
+
 ### Stepper (`<focsd-stepper>`)
 
 Pattern: List with current step.
 
 - [ ] A `role="list"` of steps, named by `label`; the current step has `aria-current="step"`.
 - [ ] Each step carries visually hidden status text ("Completed", "Current step", "Not started"), so state is never shown by color alone.
+
+Five steps, long labels:
+
+- [ ] Progress is exposed through the list and `aria-current="step"`, not color alone.
 
 ### Header / top bar (`<focsd-header>`)
 
@@ -917,6 +1389,11 @@ Pattern: Banner landmark.
 - [ ] **Enter / Space (Menu):** Open or close the navigation
 - [ ] **Escape:** Close and return focus to Menu
 
+Always compact:
+
+- [ ] The menu button reports `aria-expanded` and `aria-controls`.
+- [ ] Give `menu-label` a name that says what the menu holds.
+
 ### Footer (`<focsd-footer>`)
 
 Pattern: Contentinfo landmark + link sections.
@@ -924,6 +1401,10 @@ Pattern: Contentinfo landmark + link sections.
 - [ ] A `<footer role="contentinfo">` landmark: use one per page, at the top level.
 - [ ] Each `focsd-footer-section` is a navigation landmark named by its heading (level 2 by default; set `level` to fit your outline), so screen-reader users can jump between link groups.
 - [ ] Sections wrap into a responsive grid; links keep a 24px minimum target.
+
+Legal row only:
+
+- [ ] The footer is a `contentinfo` landmark only once per page.
 
 ### Table of contents (`<focsd-table-of-contents>`)
 
@@ -937,6 +1418,11 @@ Pattern: Nav of links with aria-current="location".
 - [ ] Put your own links (`a[href^="#"]`) inside to replace the generated list; the current section is still marked on them.
 - [ ] **Tab:** Move between links
 - [ ] **Enter:** Go to the heading and focus it
+
+Top-level headings only:
+
+- [ ] The section in view gets `aria-current`.
+- [ ] Give each page region its own `label` when there are several tables of contents.
 
 ### Bottom navigation (`<focsd-bottom-nav>`)
 
@@ -968,6 +1454,11 @@ Pattern: Accordion.
 - [ ] **Arrow Up / Down:** Previous / next header (wrapping)
 - [ ] **Home / End:** First / last header
 
+Several panels open:
+
+- [ ] Pick `level` so the headings continue the page outline.
+- [ ] Each button reports `aria-expanded`.
+
 ### Disclosure (`<focsd-disclosure>`)
 
 Pattern: Disclosure (details).
@@ -976,6 +1467,15 @@ Pattern: Disclosure (details).
 - [ ] A `<button aria-expanded aria-controls>` and its panel in one shadow root.
 - [ ] Fires `toggle` when it opens or closes.
 - [ ] **Enter / Space:** Toggle
+
+Exclusive group:
+
+- [ ] Opening one closes the others in the group.
+- [ ] Each summary is a real button with `aria-expanded`.
+
+Disabled:
+
+- [ ] Say why it is unavailable in the summary text, not only through the dimmed style.
 
 ## Data
 
@@ -995,6 +1495,8 @@ Pattern: Grid (sort, filter, paginate, virtualize).
 - [ ] Sorting, filtering, grouping, selection, edits and column changes are announced in a polite live region ("Sorted by Amount, descending", "Filter applied: Region is Europe. 14 of 40 rows").
 - [ ] Every pointer gesture has a keyboard path: the column menu resizes (Widen, Narrow, Autosize), pins and hides; the Columns panel shows, hides and reorders.
 - [ ] Editors are labeled ("Edit Amount"); invalid input keeps the editor open with an error that is described and announced.
+- [ ] Typed cells (`display: status`, `progress`, `boolean`, `relative`) add a decorative mark (status dot, meter bar, check or cross) hidden from assistive technology, so each cell reads as its text. Relative dates read with the full date after them.
+- [ ] Link cells keep the grid to one tab stop: the link is out of the tab order, and Enter on the cell follows it.
 - [ ] **Arrow keys:** Move between cells
 - [ ] **Home / End:** First / last cell in the row
 - [ ] **Ctrl + Home / End:** First / last cell in the grid
@@ -1004,7 +1506,7 @@ Pattern: Grid (sort, filter, paginate, virtualize).
 - [ ] **Space:** Select the row; Shift + Space selects a range
 - [ ] **Ctrl / ⌘ + A:** Select all rows (`selection="multiple"`)
 - [ ] **Enter / F2 / typing:** Edit the cell (Enter saves and moves down, Tab saves and moves sideways, Escape cancels)
-- [ ] **Enter (read-only cell):** Fire `focsd-row-activate`
+- [ ] **Enter (read-only cell):** Fire `focsd-row-activate`, or follow the link in a link cell
 - [ ] **Enter / Space / Arrow Right / Arrow Left (group row):** Toggle, expand or collapse the group (arrows in the first column)
 
 ### Tree view (`<focsd-tree>`)
@@ -1019,6 +1521,11 @@ Pattern: Tree.
 - [ ] **Home / End:** First / last item
 - [ ] **Enter / Space:** Select
 - [ ] **Type a letter:** Jump to an item
+
+Icons and a disabled item:
+
+- [ ] Icons are decorative; each item is named by its label.
+- [ ] Disabled items are announced as unavailable and skipped by the arrow keys.
 
 ### Virtual list (`<focsd-virtual-list>`)
 
@@ -1070,6 +1577,11 @@ Pattern: Meter (role=meter) with named bands.
 - [ ] The value is kept inside `min` and `max`; a `max` that is not above `min` falls back to `min + 1`. A missing `label` warns once in the console.
 - [ ] There is no animation. Forced colors draw every shape in the system text color.
 
+Custom range and format:
+
+- [ ] Meter values come from `min`, `max` and `value`; the unit is part of the spoken value.
+- [ ] Without bands the value is still readable in text.
+
 ## Display
 
 ### Badge (`<focsd-badge>`)
@@ -1087,6 +1599,11 @@ Indicator:
 - [ ] A dot needs a `label`; without one it is decorative, adds nothing to the name, and the badge warns once in the console, because a colored dot means nothing to a screen reader.
 - [ ] `placement` picks the corner: `top-end` (the default), `top-start`, `bottom-end` or `bottom-start`. Start and end follow the reading direction, so `top-end` is top left in right-to-left text.
 - [ ] The count is dark text on a light red tint with a red edge; the dot is solid red with a ring in the surface color. Both stay visible in forced colors.
+
+Capped counts:
+
+- [ ] The visible text stops at `max` ("99+"); the hidden text keeps the real number, "250 unread".
+- [ ] A `count` of 0 draws no indicator and adds nothing to the avatar name.
 
 ### Tag / chip (`<focsd-tag>`)
 
@@ -1112,6 +1629,11 @@ Pattern: Static (article/section).
 - [ ] A plain container with no landmark or `article` role; wrap it in `<article>` yourself when the card is a self-contained item.
 - [ ] Do not nest cards.
 
+Sunk variant:
+
+- [ ] The sunk variant is a visual change only; heading and content semantics stay yours.
+- [ ] Keep the heading level in step with the page outline.
+
 ### Avatar (`<focsd-avatar>`)
 
 Pattern: Img with text fallback.
@@ -1119,17 +1641,31 @@ Pattern: Img with text fallback.
 - [ ] `role="img"` named by `name`; falls back to initials when there is no image or it fails.
 - [ ] Add `decorative` when the name is already shown next to it.
 
+Image and fallback:
+
+- [ ] If the image fails, initials are shown and the name stays the same.
+- [ ] Use `decorative` when the name is already visible beside the avatar, to avoid saying it twice.
+
 ### Avatar group (`<focsd-avatar-group>`)
 
 Pattern: List.
 
 - [ ] A labeled `role="group"`; avatars over `max` collapse into "+2", announced as "2 more".
 
+Group under the limit:
+
+- [ ] The group is still a labeled `role="group"`; name it for who the people are.
+
 ### Kbd (`<focsd-kbd>`)
 
 Pattern: Static.
 
 - [ ] Renders a native `<kbd>`.
+
+Shortcuts and sequences:
+
+- [ ] Write the join in text ("+", "then") so the sequence reads correctly aloud.
+- [ ] Name keys in words where the symbol is unclear, such as Esc or Ctrl.
 
 ### List (`<focsd-list>`)
 
@@ -1167,12 +1703,21 @@ Pattern: Ordered list.
 
 - [ ] A list of items, each with a machine-readable `<time datetime>` and its heading text. Markers are decorative.
 
+Tones and icons:
+
+- [ ] Markers are decorative; the heading carries the meaning, so tone is never the only signal.
+- [ ] Each `<time datetime>` is machine-readable.
+
 ### Code block (`<focsd-code>`)
 
 Pattern: Pre/code + copy button.
 
 - [ ] The `<pre>` is a focusable, labeled region so long lines can be scrolled with the keyboard.
 - [ ] "Copy code" announces "Copied" in a polite live region. If copying fails, it announces "Copy failed" and selects the code so it can be copied by hand.
+
+Multi-line config:
+
+- [ ] The scroll region is labeled and focusable, so long lines can be reached by keyboard.
 
 ### Image / aspect ratio (`<focsd-image>`)
 
@@ -1191,6 +1736,11 @@ Pattern: Carousel (pause, prev/next).
 - [ ] With `autoplay`, a Stop/Start rotation button appears; rotation pauses while hovered or focused and starts paused under reduced motion.
 - [ ] Slide changes are announced politely except while rotating.
 
+Autoplay with controls:
+
+- [ ] Rotation pauses on hover and focus, and starts paused under reduced motion (WCAG 2.2.2).
+- [ ] Slide changes are not announced while it rotates.
+
 ### QR code (`<focsd-qr-code>`)
 
 Pattern: SVG image (role=img).
@@ -1201,6 +1751,11 @@ Pattern: SVG image (role=img).
 - [ ] Pages with a strict style policy (no inline styles) set `--focsd-qr-code-ink` and `--focsd-qr-code-surface` in a stylesheet rather than a `style` attribute.
 - [ ] In forced colors the code stays black on white, since a code drawn in system colors may not scan.
 - [ ] A value too long for any QR code draws an empty image that keeps its name and fires `focsd-error` with `detail.reason` `too-long`.
+
+Short text and size:
+
+- [ ] The text version sits next to the code for anyone who cannot scan.
+- [ ] `size` sets the width in pixels; keep it large enough to scan.
 
 ### Stat (`<focsd-stat>`)
 
@@ -1218,6 +1773,11 @@ Counting up:
 - [ ] Under `prefers-reduced-motion: reduce` the value changes at once, with no counting.
 - [ ] The property is `animated` (the attribute is `animate`), because every element already has an `animate()` method.
 
+Trends and links:
+
+- [ ] Direction and judgement are spoken in words, so a fall that is good reads as "Down 15% from last week, good".
+- [ ] With `href` the tile is a link; its name includes the label and value.
+
 ### Status dot (`<focsd-status-dot>`)
 
 Pattern: Image (role=img): a shape per status, named by its label.
@@ -1227,6 +1787,11 @@ Pattern: Image (role=img): a shape per status, named by its label.
 - [ ] Unknown statuses fall back to neutral, named "Unknown".
 - [ ] `pulse` adds a slow halo to an online dot. It beats twice (about 4 seconds) and stops, so it never runs for more than 5 seconds. It is hidden under reduced motion and in forced colors, and it only animates `transform` and `opacity`.
 - [ ] In forced colors every shape is drawn in the system text color, so the shape alone carries the status.
+
+Pulse and hidden label:
+
+- [ ] Without `label-visible` the dot is an image named by its status and `label`.
+- [ ] The pulse stops after a few seconds and is off under reduced motion.
 
 ### Image compare (`<focsd-image-compare>`)
 
@@ -1245,15 +1810,33 @@ Vertical:
 
 - [ ] Up and Right arrows raise the value and Down and Left lower it, as for any slider (APG), so the divider moves down when you press Up. The value is how much of the before image shows.
 
+### Activity feed (`<focsd-activity-feed>`)
+
+Pattern: List of items (avatar, relative time).
+
+- [ ] A list (`role="list"` and `role="listitem"`), named by `label` or "Activity", so screen readers give the number of events and list navigation. It is not the APG feed pattern, which is for streams that load more as you scroll.
+- [ ] Each item reads as one sentence: the actor, the action and target in the slot, then the time ("Amara Okafor commented on Invoice 1042, 2 hours ago, November 30, 2026 at 2:12 PM").
+- [ ] The avatar and icon are decorative; the actor's name is in the text. The time is a `focsd-relative-time` that keeps itself current without announcing.
+- [ ] Links in the slot are ordinary links in the tab order.
+
 ## Feedback
 
-### Alert / banner (`<focsd-alert>`)
+### Alert (`<focsd-alert>`)
 
 Pattern: Alert / status.
 
 - [ ] Static by default. Set `live="polite"` (`role="status"`) or `live="assertive"` (`role="alert"`) only when the alert appears in response to something.
 - [ ] Tone always comes with an icon and a headline in words, never color alone.
 - [ ] `closable` adds a close (×) button named "Close". It fires a cancelable `close` (it does not bubble), then hides the alert; cancel it to keep the alert or to remove it yourself.
+
+Actions and live region:
+
+- [ ] `live="assertive"` makes the alert a `role="alert"`; use it only for messages that appear in response to something.
+- [ ] The actions stay in the tab order after the message, and the close button is named.
+
+Neutral with custom icon:
+
+- [ ] The icon is decorative; the headline carries the meaning.
 
 ### Skeleton (`<focsd-skeleton>`)
 
@@ -1262,6 +1845,11 @@ Pattern: aria-busy placeholder.
 - [ ] Hidden from assistive technology (`aria-hidden`). Mark the loading container with `aria-busy="true"` and announce completion if it matters.
 - [ ] The shimmer stops under reduced motion.
 
+Card placeholder:
+
+- [ ] Skeletons are hidden from assistive technology; the group carries `aria-busy` and a label.
+- [ ] Match the shapes to the final layout so nothing jumps when content arrives.
+
 ### Spinner (`<focsd-spinner>`)
 
 Pattern: Status (polite).
@@ -1269,6 +1857,11 @@ Pattern: Status (polite).
 - [ ] A polite `role="status"` named by `label` (default "Loading").
 - [ ] Under reduced motion it pulses instead of rotating.
 - [ ] `size` picks a preset: `s` (16px), `m` (24px, the default), `l` (40px) or `xl` (56px). For any other size set `--focsd-spinner-size`; the ring's thickness follows it. `--focsd-spinner-color` and `--focsd-spinner-track` set its colors.
+
+Inside a button:
+
+- [ ] Each spinner is a polite `role="status"`; name what is loading, not just "Loading".
+- [ ] Keep the button label in words as well, so the state is visible to everyone.
 
 ### Progress bar (`<focsd-progress>`)
 
@@ -1285,12 +1878,22 @@ Ring:
 - [ ] In forced colors the arc uses `Highlight`, the band `Canvas` and its outlines `CanvasText`.
 - [ ] Set `--focsd-progress-ring-size` to change its size (3rem by default).
 
+Steps and completion:
+
+- [ ] `aria-valuenow` and `aria-valuemax` come from `value` and `max`, so the steps are read as numbers.
+- [ ] State the unit in the `label` when `max` is not 100.
+
 ### Meter (`<focsd-meter>`)
 
 Pattern: Meter.
 
 - [ ] `role="meter"` with `aria-valuetext`; the range color is backed by the value text, so color is not the only signal.
 - [ ] Use progress for tasks, meter for measurements.
+
+Low, high and optimum:
+
+- [ ] The range color is backed by `value-text`, so color is never the only signal.
+- [ ] Give each meter on a page a distinct value text so they can be told apart.
 
 ### Toast (`<focsd-toaster>`)
 
@@ -1307,6 +1910,11 @@ Pattern: Static.
 - [ ] A real heading (level from `level`, default 2) so the state is discoverable by heading navigation.
 - [ ] Not a live region: announce changes elsewhere if content disappears after an action.
 
+No results:
+
+- [ ] `level` keeps the heading order right inside a page that already has headings.
+- [ ] The action names the outcome.
+
 ### Loading overlay (`<focsd-loading-overlay>`)
 
 Pattern: Busy, inert region + overlay with status.
@@ -1319,6 +1927,22 @@ Pattern: Busy, inert region + overlay with status.
 - [ ] No glue code for the common cases: `run(save)` shows it until `save()` settles, and `busy-on-submit` turns it on when a form inside posts to the server.
 - [ ] In forced colors the overlay is an opaque system surface with an outline.
 
+### Banner (`<focsd-banner>`)
+
+Pattern: Region landmark (not live) + dismiss button.
+
+- [ ] A region landmark named by `label`, else its headline, else "Announcement", so people can jump to it from the landmarks list.
+- [ ] Not a live region: it is part of the page when it loads. If a banner appears later and people must hear it, call `announce()` from your code.
+- [ ] Tones match `focsd-alert` and each has its own icon, so color is never the only signal.
+- [ ] `closable` adds a dismiss button named "Close" plus the banner's name. It fires a cancelable `focsd-dismiss` (it bubbles), then hides the banner. Remembering the dismissal is up to the app; cancel the event to keep the banner or remove it yourself.
+- [ ] When the banner hides, the dismiss button had focus: move focus to a sensible place, such as the main heading, if the page needs it.
+- [ ] **Enter / Space (dismiss button):** Dismiss the banner
+
+Success with action:
+
+- [ ] Set `label` so the banner region has a name.
+- [ ] The close button is named, and the action stays in the tab order.
+
 ## Layout
 
 ### Separator (`<focsd-separator>`)
@@ -1328,12 +1952,21 @@ Pattern: Separator.
 - [ ] `role="separator"` with `aria-orientation`; add `decorative` (`role="none"`) to hide purely visual dividers from assistive technology.
 - [ ] Set the color with `--focsd-separator-color` (default the edge color, visible on every theme).
 
+Decorative rule:
+
+- [ ] With `decorative` the separator has no role; without it, it is announced as a separator.
+- [ ] Use a decorative rule when headings already divide the content.
+
 ### Scroll area (`<focsd-scroll-area>`)
 
 Pattern: Focusable scroll region.
 
 - [ ] A focusable, labeled `role="region"`, so keyboard users can scroll it (WCAG 2.1.1).
 - [ ] **Arrow keys / Page Up / Down:** Scroll (when focused)
+
+Taller region:
+
+- [ ] The label names the region, so people know what the scroll stop contains.
 
 ### Splitter / resizable (`<focsd-splitter>`)
 
@@ -1368,6 +2001,10 @@ Pattern: Columns of varying height, DOM-order placement by default.
 - [ ] `order="balanced"` packs tighter but can separate what is next to what visually from the focus order: use it only for items that do not need to be read in sequence.
 - [ ] Children keep their own semantics; the container adds no role.
 
+Fixed columns and balanced order:
+
+- [ ] Balanced order can separate neighbors from the reading order, so use it for cards that need no sequence.
+
 ### App shell (`<focsd-app-shell>`)
 
 Pattern: Landmarks grid + skip link + drawer below a width.
@@ -1381,6 +2018,11 @@ Pattern: Landmarks grid + skip link + drawer below a width.
 - [ ] **Tab:** The skip link first, then the header, sidebar, main and footer
 - [ ] **Enter:** On the skip link: move focus to the main content
 - [ ] **Escape:** Close the navigation drawer
+
+Sidebar in a drawer:
+
+- [ ] The drawer traps focus and returns it to the menu button on close.
+- [ ] A skip link to the main region comes first in the tab order.
 
 ## Utility
 
@@ -1456,6 +2098,16 @@ Pattern: Counting text (hidden) + visually hidden final value.
 - [ ] `format` takes a short form (`decimal 0`, `currency USD`, `percent 1`, `compact`) or `Intl.NumberFormat` options (JSON as an attribute); an invalid format warns once and falls back to the plain number. `from` sets where a count starts and `duration` how long it takes, in milliseconds.
 - [ ] The change is not announced as a live region. If people need to hear it, announce it from your own code.
 
+### Countdown (`<focsd-countdown>`)
+
+Pattern: Timer (role=timer, not live); announces once at zero.
+
+- [ ] A `role="timer"`, which is not announced as it ticks: a screen reader never hears every second. When it reaches zero it announces "Sale ends ended" once, through the shared announcer, and fires `focsd-finish`.
+- [ ] Numbers and unit names come from `Intl.NumberFormat` in the nearest `lang` (or `locale`). With `unit-display="short"` or `"narrow"` the abbreviations are hidden from assistive technology and the long form ("3 days, 4 hours") is read instead.
+- [ ] It ticks only while it is on screen and the page is visible, and keeps a single timer for the end while paused, so `focsd-finish` still fires on time.
+- [ ] The digits change in place, without animation, so it looks the same under `prefers-reduced-motion`.
+- [ ] A `datetime` already in the past shows zero and fires nothing.
+
 ## AI
 
 ### Chat thread (`<focsd-chat-thread>`)
@@ -1493,6 +2145,11 @@ Pattern: Static text that grows while it streams.
 - [ ] Headings inside a reply are rendered from level 3 down, never as `h1` or `h2`, so they sit under the page’s own headings.
 - [ ] On the server the text renders as plain text with its line breaks, so there is content before the script loads.
 
+Plain text:
+
+- [ ] Line breaks are kept and no markup is built.
+- [ ] Use it for user messages and logs where markdown would change the meaning.
+
 ### Tool call (`<focsd-tool-call>`)
 
 Pattern: Disclosure.
@@ -1503,6 +2160,11 @@ Pattern: Disclosure.
 - [ ] The running ring does not spin under reduced motion.
 - [ ] **Enter / Space:** Open or close the input and output
 
+Running and failed:
+
+- [ ] Each button is named "{name}, {status}", so status never depends on color or the icon.
+- [ ] The running ring stops spinning under reduced motion.
+
 ### Reasoning (`<focsd-reasoning>`)
 
 Pattern: Disclosure.
@@ -1511,6 +2173,11 @@ Pattern: Disclosure.
 - [ ] Its text is plain text and is never announced as it arrives.
 - [ ] It fires the `toggle` event when it opens or closes, like `<details>`, and does not bubble.
 - [ ] **Enter / Space:** Open or close the reasoning
+
+Open and streaming:
+
+- [ ] While streaming the name is "Reasoning…" and the text is not announced.
+- [ ] Opening it is the reader’s choice; `open` only sets the starting state.
 
 ### Prompt suggestions (`<focsd-prompt-suggestions>`)
 
@@ -1533,6 +2200,16 @@ Pattern: Toolbar.
 - [ ] **Home / End:** First / last action
 - [ ] **Enter / Space:** Use the action
 
+Copy only:
+
+- [ ] Fewer actions mean fewer arrow-key stops in the toolbar.
+- [ ] Copy still announces "Copied".
+
+Feedback already given:
+
+- [ ] The thumbs are toggle buttons with `aria-pressed`.
+- [ ] Restoring a saved choice is silent; only new choices are announced.
+
 ### Composer (`<focsd-composer>`)
 
 Pattern: Textbox (multi-line) + file drop.
@@ -1546,6 +2223,16 @@ Pattern: Textbox (multi-line) + file drop.
 - [ ] **Shift + Enter:** New line
 - [ ] **Tab:** Move to send or stop
 
+Disabled:
+
+- [ ] The field keeps its visible label while disabled.
+- [ ] Say elsewhere why sending is unavailable.
+
+Busy with limits:
+
+- [ ] Stop takes the place of send and keeps focus.
+- [ ] A file that breaks a limit is announced with the reason.
+
 ### Attachment tile (`<focsd-attachment-tile>`)
 
 Pattern: List item with a remove button.
@@ -1555,6 +2242,11 @@ Pattern: List item with a remove button.
 - [ ] `status` is `ready`, `uploading` or `error`; uploading and failed uploads say so in words, not by color alone.
 - [ ] **Enter / Space (remove button):** Fire `focsd-attachment-remove`
 
+Uploading and failed:
+
+- [ ] The status word is read with the file name.
+- [ ] Failed files offer remove; the tile never removes itself.
+
 ### Source chip (`<focsd-source-chip>`)
 
 Pattern: Link.
@@ -1562,6 +2254,11 @@ Pattern: Link.
 - [ ] A real link named "[1] Feed pattern", underlined, with the host name in muted text.
 - [ ] Only `https:`, `http:`, `mailto:` and relative URLs become links. Any other scheme (`javascript:`, `data:`) is shown as text, not a link. Links get `rel="noopener noreferrer nofollow"` and never set `target`.
 - [ ] **Enter:** Follow the link
+
+Numbered sources:
+
+- [ ] Each link is named "[1] Toolbar pattern", so the number maps to the citation.
+- [ ] Keep labels short and distinct so the links make sense out of context.
 
 ### File changes (`<focsd-file-changes>`)
 
@@ -1574,3 +2271,8 @@ Pattern: List of buttons (arrow keys).
 - [ ] **Up / Down:** Previous / next file
 - [ ] **Home / End:** First / last file
 - [ ] **Enter / Space:** Choose the file
+
+With a heading:
+
+- [ ] The heading names the group for assistive technology.
+- [ ] The selected file has `aria-current` as well as a visual mark.

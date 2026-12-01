@@ -50,7 +50,7 @@ Every path in `focsd.json` must stay inside the project: the CLI refuses absolut
 | Command | What it does |
 | --- | --- |
 | `init [--dir src/focsd] [--install]` | Create `focsd.json`; optionally install the runtime packages |
-| `init --agent` | Write `AGENTS.md` and `.claude/skills/focsd/SKILL.md` for AI coding agents and print the MCP connect commands. Never overwrites a file that exists |
+| `init --agent [--dry-run]` | Point AI coding agents at Focsd (`--ai` works too): a Claude skill, a section in `AGENTS.md`, a line in `CLAUDE.md`, and the MCP connect commands. See [AI coding agents](#ai-coding-agents) |
 | `add <name…> [--overwrite]` | Copy components (`button`, `date-picker`, `focsd-select`) |
 | `add block <name> [--out dir]` | Copy a page block (`dashboard`, `settings`…) into `blocks/<name>/`. Never overwrites; `--overwrite` is refused |
 | `list` | Every component; ✓ marks the ones you added, and the ones they brought along |
@@ -58,3 +58,44 @@ Every path in `focsd.json` must stay inside the project: the CLI refuses absolut
 | `diff <name…> \| --all` | Your edits and the new version's changes |
 | `update <name…> \| --all [--merge] [--force]` | Bring copies to this version |
 | `remove <name…>` | Delete copied files you have not edited; edited ones are kept and no longer tracked |
+| `validate [paths…] [--json \| --quiet]` | Find hand-rolled UI that duplicates a Focsd element; exits 1 when it finds any. See [Validate](#validate) |
+
+## AI coding agents
+
+```sh
+npx focsd init --agent --dry-run   # what would change
+npx focsd init --agent             # or: npx focsd init --ai
+```
+
+It writes three files, each with its Focsd text between `<!-- focsd:start -->` and `<!-- focsd:end -->`:
+
+- `.claude/skills/focsd/SKILL.md`: a Claude skill with the setup, import paths, events, theming with `--focsd-*` tokens and brand presets, forms and accessibility rules, links to [`/llms.txt`](/llms.txt), [`/AGENTS.md`](/AGENTS.md) and `/components/<tag>.md`, the MCP setup, and an index of every element, generated from the manifest of the CLI's own version.
+- `AGENTS.md`: a short Focsd section (use Focsd elements instead of hand-rolled UI, where the contracts are, the skill and the MCP server).
+- `CLAUDE.md`: one line pointing at both.
+
+A missing file is created and an existing one gets the block appended. Running it again replaces only the block, so it is safe to re-run after upgrading the CLI; text outside the markers is never changed. A `SKILL.md` without the markers (your own skill), a file with unmatched markers, and symlinks are skipped and reported. It then prints the [MCP server](/getting-started/ai-assistants/) connect commands. It does not need or change `focsd.json`.
+
+## Validate
+
+```sh
+npx focsd validate                 # every file under this folder
+npx focsd validate src/app --json  # machine-readable; --quiet prints nothing
+```
+
+```
+src/App.jsx:4:7  focsd/clickable-div  <div> has a click handler but no role: keyboard and screen reader users cannot reach or use it. Use <focsd-button>.
+src/App.jsx:9:7  focsd/anchor-button  <a> without href is not focusable; it is acting as a button. Use <focsd-button>.
+
+2 finding(s) in 1 file(s), 4 scanned. Silence one with a `focsd-validate-ignore` comment on the line above.
+```
+
+`validate` reads `.html`, `.js`, `.ts`, `.jsx`, `.tsx`, `.vue`, `.svelte` and `.astro` files (Lit templates, JSX, Vue, Svelte, Angular and Astro markup alike), skipping `node_modules`, `dist`, `.git` and `.focsd`. It exits with 1 when it finds anything, so it can gate CI. The rules are narrow on purpose: a finding should almost always be real.
+
+| Rule | Finds | Use instead |
+| --- | --- | --- |
+| `focsd/clickable-div` | A `<div>` or `<span>` with a click handler (`onClick`, `@click`, `v-on:click`, `on:click`, `(click)`, `onclick`) and no `role`. Click-outside backdrops (`backdrop`, `overlay`, `scrim` classes) and handlers that only stop propagation or move focus are left alone | `focsd-button` |
+| `focsd/custom-dialog` | A `<div>`, `<section>`, `<aside>` or `<article>` whose class or id names a modal or dialog (`modal`, `confirm-dialog`, `EditModal`) without `role="dialog"` or `role="alertdialog"`. Its parts (`modal-body`, `modal-dialog`) are not flagged | `focsd-dialog` |
+| `focsd/anchor-button` | An `<a>` with a click handler and no `href`, `href="#"` or a `javascript:` URL | `focsd-button`, or `focsd-link` if it navigates |
+| `focsd/range-pair` | Two `<input type="range">` within 10 lines of each other: a hand-rolled min/max range. Runs only when your version ships `focsd-range-slider` | `focsd-range-slider` |
+
+An element with a spread (`{...props}`) is skipped, since the spread may carry its `role` or `href`. To keep one finding, put `focsd-validate-ignore` in a comment on the line above it (`<!-- focsd-validate-ignore -->`, `// focsd-validate-ignore focsd/clickable-div` to name the rules); an `eslint-disable` comment for the matching jsx-a11y or lit-a11y rule (`click-events-have-key-events`, `no-static-element-interactions`, `anchor-is-valid`) counts too.

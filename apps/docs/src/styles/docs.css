@@ -55,12 +55,6 @@ html {
   box-shadow: var(--focsd-focus-ring);
 }
 
-/* Examples: the preview keeps its measured final height (src/data/preview-heights.json) and stays
-   invisible until every element in it is defined, so upgrading never moves or flashes the page. */
-.focsd-example-preview:has(:not(:defined)) {
-  visibility: hidden;
-}
-
 /* No cross-document view transition: Chrome kept stale snapshots of the named header and sidebar
    layers on screen after some navigations, which showed as patches of a different background. */
 
@@ -102,6 +96,48 @@ html {
   font-family: var(--focsd-font-sans);
   font-size: var(--focsd-text-body-size);
   line-height: var(--focsd-text-body-line-height);
+}
+
+/* Examples: the preview keeps its measured final height (src/data/preview-heights.json). Until every
+   element in it is defined, a skeleton holds the place and the content stays transparent, then fades
+   in, so upgrading never moves or flashes the page. CSS only. */
+.focsd-example-preview {
+  position: relative;
+}
+
+.focsd-example-preview > * {
+  transition: opacity var(--focsd-duration-quick) var(--focsd-ease-move);
+}
+
+.focsd-example-preview:has(:not(:defined)) > * {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.focsd-example-preview:has(:not(:defined))::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(color-mix(in oklch, var(--focsd-ink) 12%, transparent) 0 0) center calc(50% - 0.8rem) / min(20rem, 55%) 0.9rem no-repeat,
+    linear-gradient(color-mix(in oklch, var(--focsd-ink) 12%, transparent) 0 0) center calc(50% + 0.8rem) / min(12rem, 35%) 0.9rem no-repeat;
+  animation: focsd-docs-skeleton 1.6s var(--focsd-ease-move) infinite;
+}
+
+@keyframes focsd-docs-skeleton {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .focsd-example-preview > * {
+    transition: none;
+  }
+
+  .focsd-example-preview:has(:not(:defined))::after {
+    animation: none;
+  }
 }
 
 .focsd-example-preview > .stack {

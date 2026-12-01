@@ -30,7 +30,7 @@
     "apps/playground/e2e/fixtures/webmcp-polyfill.js",
     "packages/primitives/src/floor.styles.js",
     "packages/react/src/**",
-    "packages/primitives/src/internal/lucide-paths.js",
+    "packages/primitives/src/internal/tabler-paths.js",
     "packages/primitives/src/internal/phone-data.js"
   ],
   "jsPlugins": [

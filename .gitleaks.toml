@@ -8,6 +8,6 @@ description = "Generated data and lockfile hashes"
 paths = [
   '''pnpm-lock\.yaml''',
   '''packages/primitives/src/internal/phone-data\.js''',
-  '''packages/primitives/src/internal/lucide-paths\.js''',
+  '''packages/primitives/src/internal/tabler-paths\.js''',
   '''apps/playground/e2e/fixtures/webmcp-polyfill\.js''',
 ]

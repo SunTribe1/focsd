@@ -80,9 +80,19 @@ grid.columns = [
     ] },
   { id: 'region', header: 'Region', type: 'enum', editable: true,
     options: [{ value: 'eu', label: 'Europe' }, { value: 'us', label: 'Americas' }, { value: 'ap', label: 'Asia Pacific' }] },
-  { id: 'amount', header: 'Amount', type: 'number', aggregate: 'sum', editable: true, min: 0,
-    formatOptions: { style: 'currency', currency: 'EUR' } },
+  { id: 'amount', header: 'Amount', type: 'number', aggregate: 'sum', editable: true, min: 0, currency: 'EUR' },
   { id: 'due', header: 'Due', type: 'date', aggregate: 'max', editable: true },
+  { id: 'updated', header: 'Updated', type: 'date', display: 'relative', formatOptions: { dateStyle: 'medium', timeStyle: 'short' } },
+  { id: 'collected', header: 'Collected', type: 'number', display: 'progress', min: 0, max: 100,
+    formatOptions: { style: 'unit', unit: 'percent' } },
+  { id: 'sync', header: 'Sync', type: 'enum', display: 'status',
+    options: [
+      { value: 'ok', label: 'Synced', status: 'online' },
+      { value: 'late', label: 'Behind', status: 'warning' },
+      { value: 'failed', label: 'Failed', status: 'error' },
+    ] },
+  { id: 'reminders', header: 'Reminders', type: 'boolean', display: 'boolean' },
+  { id: 'portal', header: 'Portal', display: 'link', href: (value, row) => '#invoice-' + row.id },
 ];
 const customers = ['Northwind', 'Contoso', 'Fabrikam', 'Tailspin', 'Wingtip', 'Adatum'];
 const owners = ['Amara Okafor', 'Lukas Brandt', 'Priya Raman', 'Tomás Herrera', 'Mei Lin'];
@@ -94,13 +104,18 @@ grid.rows = Array.from({ length: 40 }, (_, i) => ({
   due: '2026-' + String((i % 12) + 1).padStart(2, '0') + '-' + String((i % 27) + 1).padStart(2, '0'),
   owner: owners[i % owners.length],
   status: ['paid', 'sent', 'overdue', 'draft', 'paid'][i % 5],
+  updated: new Date(Date.now() - ((i * 37) % 300) * 3_600_000).toISOString(),
+  collected: (i * 23) % 101,
+  sync: ['ok', 'ok', 'late', 'ok', 'failed'][i % 5],
+  reminders: i % 3 !== 0,
+  portal: 'View invoice ' + (1001 + i),
 }));`,
     props: [
       {
         name: 'columns',
-        type: '{ id, field, header, type, display, width, minWidth, maxWidth, pinned, hidden, sortable, filterable, resizable, editable, groupable, searchable, aggregate, formatOptions, options, labels, render, validate, required, min, max, valueGetter, valueSetter }[]',
+        type: '{ id, field, header, type, display, currency, href, target, width, minWidth, maxWidth, pinned, hidden, sortable, filterable, resizable, editable, groupable, searchable, aggregate, formatOptions, options, labels, render, validate, required, min, max, valueGetter, valueSetter }[]',
         description:
-          "Column definitions. `type` is `text`, `number`, `date`, `boolean` or `enum` (with `options`), or a type added with `registerType()`. An enum option with `tone`, `color` or `icon` shows its values as status chips; `display: 'avatar'` shows names with an avatar.",
+          'Column definitions. `type` is `text`, `number`, `date`, `boolean` or `enum` (with `options`), or a type added with `registerType()`. An enum option with `tone`, `color` or `icon` shows its values as status chips. `currency` (an ISO 4217 code) shows a number column as money. `display` adds a decorative mark beside the text: `avatar` (a name with an avatar), `status` (a status dot from the option\'s `status`, or the value), `progress` (a meter bar from `min` to `max`), `boolean` (a check or a cross), `relative` (a date as "3 days ago") or `link` (a link to `href(value, row)`, default the value; only http, https, mailto and relative URLs).',
       },
       {
         name: 'rows',
@@ -140,6 +155,8 @@ grid.rows = Array.from({ length: 40 }, (_, i) => ({
       'Sorting, filtering, grouping, selection, edits and column changes are announced in a polite live region ("Sorted by Amount, descending", "Filter applied: Region is Europe. 14 of 40 rows").',
       'Every pointer gesture has a keyboard path: the column menu resizes (Widen, Narrow, Autosize), pins and hides; the Columns panel shows, hides and reorders.',
       'Editors are labeled ("Edit Amount"); invalid input keeps the editor open with an error that is described and announced.',
+      'Typed cells (`display: status`, `progress`, `boolean`, `relative`) add a decorative mark (status dot, meter bar, check or cross) hidden from assistive technology, so each cell reads as its text. Relative dates read with the full date after them.',
+      'Link cells keep the grid to one tab stop: the link is out of the tab order, and Enter on the cell follows it.',
     ],
     keyboard: [
       ['Arrow keys', 'Move between cells'],
@@ -151,7 +168,7 @@ grid.rows = Array.from({ length: 40 }, (_, i) => ({
       ['Space', 'Select the row; Shift + Space selects a range'],
       ['Ctrl / ⌘ + A', 'Select all rows (`selection="multiple"`)'],
       ['Enter / F2 / typing', 'Edit the cell (Enter saves and moves down, Tab saves and moves sideways, Escape cancels)'],
-      ['Enter (read-only cell)', 'Fire `focsd-row-activate`'],
+      ['Enter (read-only cell)', 'Fire `focsd-row-activate`, or follow the link in a link cell'],
       ['Enter / Space / Arrow Right / Arrow Left (group row)', 'Toggle, expand or collapse the group (arrows in the first column)'],
     ],
   },

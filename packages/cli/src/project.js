@@ -6,7 +6,7 @@
 import { spawnSync } from 'node:child_process';
 import process from 'node:process';
 import { createHash } from 'node:crypto';
-import { existsSync, lstatSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, posix } from 'node:path';
 import { isRecord, isText } from './decode.js';
 import { CliError } from './errors.js';
@@ -312,67 +312,6 @@ export function init(root, { dir, templates, install = false, run = defaultRun }
   }
 
   return state;
-}
-
-/** Agent files `init --agent` writes: project-relative path, and its file in the templates. */
-const AGENT_FILES = [
-  { path: 'AGENTS.md', template: 'AGENTS.md' },
-  { path: '.claude/skills/focsd/SKILL.md', template: 'SKILL.md' },
-];
-
-/**
- * True when anything sits at `target`, a dangling symlink included (`existsSync` follows links
- * and would call that missing, so a write would go through to its target).
- * @param {string} target
- */
-function pathTaken(target) {
-  try {
-    lstatSync(target);
-
-    return true;
-  } catch (error) {
-    if (/** @type {NodeJS.ErrnoException} */ (error).code === 'ENOENT') return false;
-
-    throw error;
-  }
-}
-
-/**
- * Write AGENTS.md and the Claude skill under `root`. A file that exists is never touched, so a
- * second run changes nothing. focsd.json is not read or written.
- * @param {string} root
- * @param {{ templates: string }} options
- * @returns {{ path: string, written: boolean }[]}
- */
-export function initAgent(root, { templates }) {
-  return AGENT_FILES.map(({ path, template }) => {
-    // Check the link itself first: a dangling symlink must be skipped, not resolved and written through.
-    if (pathTaken(join(root, path))) return { path, written: false };
-    const target = inside(root, path);
-
-    writeText(target, readText(join(templates, template)));
-
-    return { path, written: true };
-  });
-}
-
-/**
- * `init --agent`: write the agent files and return the lines to print (what was written or
- * skipped, then the MCP connect commands).
- * @param {string} root
- * @param {{ templates: string, dir?: string, install?: boolean }} options
- * @returns {string[]}
- */
-export function agentInit(root, { templates, dir, install }) {
-  if (dir !== undefined || install) throw new CliError('--agent cannot be combined with --dir or --install.');
-
-  return [
-    ...initAgent(root, { templates }).map(({ path, written }) => (written ? `✓ wrote ${path}` : `skipped ${path} (exists)`)),
-    'Connect the Focsd MCP server (optional):',
-    '  stdio: npx -y @focsd-dev/mcp',
-    '  HTTP:  npx -y @focsd-dev/mcp --http --port 3333',
-    '         claude mcp add --transport http focsd http://127.0.0.1:3333/mcp',
-  ];
 }
 
 /**

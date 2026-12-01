@@ -1,0 +1,1372 @@
+{
+  "badge": [
+    {
+      "id": "count-max",
+      "title": "Capped counts",
+      "summary": "A `count` past `max` shows a capped number, and `placement` moves the indicator.",
+      "html": "<div class=\"row\">\n  <focsd-badge count=\"250\" max=\"99\" label=\"unread\"><focsd-avatar name=\"Tomás Herrera\"></focsd-avatar></focsd-badge>\n  <focsd-badge count=\"12\" max=\"9\" label=\"pending approvals\" placement=\"bottom-start\"><focsd-avatar name=\"Mei Chen\"></focsd-avatar></focsd-badge>\n  <focsd-badge count=\"0\" label=\"unread\"><focsd-avatar name=\"Priya Raman\"></focsd-avatar></focsd-badge>\n</div>",
+      "a11y": [
+        "The visible text stops at `max` (\"99+\"); the hidden text keeps the real number, \"250 unread\".",
+        "A `count` of 0 draws no indicator and adds nothing to the avatar name."
+      ]
+    }
+  ],
+  "card": [
+    {
+      "id": "sunk",
+      "title": "Sunk variant",
+      "summary": "The `sunk` variant sets a card into the page, such as a note or an empty state.",
+      "html": "<focsd-card variant=\"sunk\">\n  <h3 slot=\"header\">No invoices yet</h3>\n  <p>Invoices appear here once you send your first one.</p>\n  <focsd-button slot=\"footer\" variant=\"action\">Create invoice</focsd-button>\n</focsd-card>",
+      "a11y": [
+        "The sunk variant is a visual change only; heading and content semantics stay yours.",
+        "Keep the heading level in step with the page outline."
+      ]
+    }
+  ],
+  "separator": [
+    {
+      "id": "decorative",
+      "title": "Decorative rule",
+      "summary": "`decorative` hides a rule that only adds visual rhythm from assistive technology.",
+      "html": "<div class=\"stack\">\n  <p>Shipping address</p>\n  <focsd-separator decorative></focsd-separator>\n  <p>Billing address</p>\n  <focsd-separator></focsd-separator>\n  <p>Payment method</p>\n</div>",
+      "a11y": [
+        "With `decorative` the separator has no role; without it, it is announced as a separator.",
+        "Use a decorative rule when headings already divide the content."
+      ]
+    }
+  ],
+  "alert": [
+    {
+      "id": "actions-live",
+      "title": "Actions and live region",
+      "summary": "An alert that appears after an action, with a button in the `actions` slot and `live` set.",
+      "html": "<focsd-alert tone=\"critical\" headline=\"Upload failed\" live=\"assertive\" closable>\n  report-q3.pdf is larger than the 25 MB limit.\n  <focsd-button slot=\"actions\">Choose another file</focsd-button>\n</focsd-alert>",
+      "a11y": [
+        "`live=\"assertive\"` makes the alert a `role=\"alert\"`; use it only for messages that appear in response to something.",
+        "The actions stay in the tab order after the message, and the close button is named."
+      ]
+    },
+    {
+      "id": "custom-icon",
+      "title": "Neutral with custom icon",
+      "summary": "A neutral alert with a named `icon`.",
+      "html": "<focsd-alert tone=\"neutral\" icon=\"calendar\" headline=\"Office closed Monday\">Support replies resume Tuesday at 09:00 CET.</focsd-alert>",
+      "a11y": ["The icon is decorative; the headline carries the meaning."]
+    }
+  ],
+  "avatar": [
+    {
+      "id": "image-fallback",
+      "title": "Image and fallback",
+      "summary": "An avatar with an image, one that fails to load, and a decorative one next to a visible name.",
+      "html": "<div class=\"row\">\n  <focsd-avatar name=\"Amara Okafor\" src=\"/media/missing-avatar.png\"></focsd-avatar>\n  <focsd-avatar name=\"Mei Chen\" size=\"l\"></focsd-avatar>\n  <span><focsd-avatar name=\"Lukas Brandt\" decorative></focsd-avatar> Lukas Brandt</span>\n</div>",
+      "a11y": [
+        "If the image fails, initials are shown and the name stays the same.",
+        "Use `decorative` when the name is already visible beside the avatar, to avoid saying it twice."
+      ]
+    }
+  ],
+  "avatar-group": [
+    {
+      "id": "few",
+      "title": "Group under the limit",
+      "summary": "A group with fewer avatars than `max` shows no overflow count.",
+      "html": "<focsd-avatar-group label=\"Reviewers\" max=\"4\">\n  <focsd-avatar name=\"Priya Raman\" size=\"s\"></focsd-avatar>\n  <focsd-avatar name=\"Tomás Herrera\" size=\"s\"></focsd-avatar>\n</focsd-avatar-group>",
+      "a11y": ["The group is still a labeled `role=\"group\"`; name it for who the people are."]
+    }
+  ],
+  "kbd": [
+    {
+      "id": "shortcuts",
+      "title": "Shortcuts and sequences",
+      "summary": "Single keys, a chord and a sequence written in text.",
+      "html": "<div class=\"stack\">\n  <p>Open the command menu with <focsd-kbd>Ctrl</focsd-kbd> + <focsd-kbd>K</focsd-kbd>.</p>\n  <p>Jump to the inbox: <focsd-kbd>G</focsd-kbd> then <focsd-kbd>I</focsd-kbd>.</p>\n  <p>Close any dialog with <focsd-kbd>Esc</focsd-kbd>.</p>\n</div>",
+      "a11y": [
+        "Write the join in text (\"+\", \"then\") so the sequence reads correctly aloud.",
+        "Name keys in words where the symbol is unclear, such as Esc or Ctrl."
+      ]
+    }
+  ],
+  "skeleton": [
+    {
+      "id": "rect-card",
+      "title": "Card placeholder",
+      "summary": "A `rect` skeleton and text lines laid out like the card they stand in for.",
+      "html": "<focsd-card role=\"group\" aria-busy=\"true\" aria-label=\"Loading project\">\n  <div class=\"stack\">\n    <focsd-skeleton shape=\"rect\"></focsd-skeleton>\n    <focsd-skeleton lines=\"2\"></focsd-skeleton>\n  </div>\n</focsd-card>",
+      "a11y": [
+        "Skeletons are hidden from assistive technology; the group carries `aria-busy` and a label.",
+        "Match the shapes to the final layout so nothing jumps when content arrives."
+      ]
+    }
+  ],
+  "spinner": [
+    {
+      "id": "inline",
+      "title": "Inside a button",
+      "summary": "A spinner next to a label while an action runs, with a descriptive `label`.",
+      "html": "<div class=\"row\">\n  <focsd-button disabled><focsd-spinner size=\"s\" label=\"Saving invoice\"></focsd-spinner> Saving</focsd-button>\n  <focsd-spinner size=\"l\" label=\"Loading transactions\"></focsd-spinner>\n</div>",
+      "a11y": [
+        "Each spinner is a polite `role=\"status\"`; name what is loading, not just \"Loading\".",
+        "Keep the button label in words as well, so the state is visible to everyone."
+      ]
+    }
+  ],
+  "progress": [
+    {
+      "id": "complete",
+      "title": "Steps and completion",
+      "summary": "Bars at the start, the middle and the end, with a custom `max`.",
+      "html": "<div class=\"stack\">\n  <focsd-progress label=\"Step 1 of 4: Account\" value=\"1\" max=\"4\"></focsd-progress>\n  <focsd-progress label=\"Importing 240 contacts\" value=\"180\" max=\"240\" show-value></focsd-progress>\n  <focsd-progress label=\"Backup finished\" value=\"100\"></focsd-progress>\n</div>",
+      "a11y": [
+        "`aria-valuenow` and `aria-valuemax` come from `value` and `max`, so the steps are read as numbers.",
+        "State the unit in the `label` when `max` is not 100."
+      ]
+    }
+  ],
+  "meter": [
+    {
+      "id": "ranges",
+      "title": "Low, high and optimum",
+      "summary": "The same meter in three ranges set by `low`, `high` and `optimum`.",
+      "html": "<div class=\"stack\">\n  <focsd-meter label=\"Storage used\" value=\"20\" min=\"0\" max=\"100\" low=\"30\" high=\"80\" optimum=\"0\" value-text=\"20 GB of 100 GB\"></focsd-meter>\n  <focsd-meter label=\"Storage used\" value=\"55\" min=\"0\" max=\"100\" low=\"30\" high=\"80\" optimum=\"0\" value-text=\"55 GB of 100 GB\"></focsd-meter>\n  <focsd-meter label=\"Storage used\" value=\"93\" min=\"0\" max=\"100\" low=\"30\" high=\"80\" optimum=\"0\" value-text=\"93 GB of 100 GB\"></focsd-meter>\n</div>",
+      "a11y": [
+        "The range color is backed by `value-text`, so color is never the only signal.",
+        "Give each meter on a page a distinct value text so they can be told apart."
+      ]
+    }
+  ],
+  "qr-code": [
+    {
+      "id": "small-text",
+      "title": "Short text and size",
+      "summary": "A small code for a short text value, with its text beside it.",
+      "html": "<div class=\"row\">\n  <focsd-qr-code value=\"WIFI:T:WPA;S:Northwind Guest;P:harbor-lamp-42;;\" label=\"QR code to join the Northwind Guest Wi-Fi\" size=\"120\"></focsd-qr-code>\n  <p>Network: Northwind Guest<br />Password: harbor-lamp-42</p>\n</div>",
+      "a11y": [
+        "The text version sits next to the code for anyone who cannot scan.",
+        "`size` sets the width in pixels; keep it large enough to scan."
+      ]
+    }
+  ],
+  "stat": [
+    {
+      "id": "trends",
+      "title": "Trends and links",
+      "summary": "Trend, `good`, and a stat that links to its report with `href`.",
+      "html": "<div class=\"stack\">\n  <focsd-stat label=\"Average response time\" value=\"1.8\" period=\"last week\" delta=\"-0.15\" good=\"down\"></focsd-stat>\n  <focsd-stat label=\"Signups\" value=\"942\" period=\"last week\" delta=\"-0.06\" href=\"#signups\"></focsd-stat>\n  <focsd-stat label=\"Uptime\" value=\"0.9994\" format=\"percent 2\" period=\"last 30 days\"></focsd-stat>\n</div>",
+      "a11y": [
+        "Direction and judgement are spoken in words, so a fall that is good reads as \"Down 15% from last week, good\".",
+        "With `href` the tile is a link; its name includes the label and value."
+      ]
+    }
+  ],
+  "status-dot": [
+    {
+      "id": "pulse-hidden",
+      "title": "Pulse and hidden label",
+      "summary": "`pulse` on an online dot, and dots whose text is read but not shown.",
+      "html": "<div class=\"row\">\n  <focsd-status-dot status=\"online\" pulse label-visible></focsd-status-dot>\n  <focsd-status-dot status=\"busy\" label=\"In a meeting\"></focsd-status-dot>\n  <focsd-status-dot status=\"offline\" label=\"Last seen yesterday\"></focsd-status-dot>\n</div>",
+      "a11y": [
+        "Without `label-visible` the dot is an image named by its status and `label`.",
+        "The pulse stops after a few seconds and is off under reduced motion."
+      ]
+    }
+  ],
+  "banner": [
+    {
+      "id": "page-level",
+      "title": "Success with action",
+      "summary": "A positive banner with a named region and an action.",
+      "html": "<focsd-banner tone=\"positive\" headline=\"Import complete\" label=\"Import status\" closable>\n  240 contacts were added to Northwind Studio.\n  <focsd-button slot=\"actions\">View contacts</focsd-button>\n</focsd-banner>",
+      "a11y": ["Set `label` so the banner region has a name.", "The close button is named, and the action stays in the tab order."]
+    }
+  ],
+  "button": [
+    {
+      "id": "with-icon",
+      "title": "With an icon",
+      "summary": "Shows `icon` before the label, and the same button with `disabled`.",
+      "html": "<focsd-button variant=\"action\" icon=\"upload\">Upload invoice</focsd-button>\n<focsd-button icon=\"settings\">Billing settings</focsd-button>\n<focsd-button icon=\"upload\" disabled>Upload invoice</focsd-button>",
+      "a11y": ["The icon is decorative; the slotted text is the accessible name.", "A disabled button keeps its icon and stays focusable."]
+    }
+  ],
+  "link": [
+    {
+      "id": "download-and-external",
+      "title": "Download and external",
+      "summary": "Combines `download` for a file and `external` for another site.",
+      "html": "<p>Get the <focsd-link href=\"#\" download=\"invoice-2026-11.pdf\">November invoice (PDF)</focsd-link>\nor read the <focsd-link href=\"https://example.com/terms\" external>terms of service</focsd-link>.</p>",
+      "a11y": ["A download link is still a link: it says what file you get.", "`external` adds \"(opens in new tab)\" to the name."]
+    }
+  ],
+  "toggle": [
+    {
+      "id": "icon-and-states",
+      "title": "Icon and disabled",
+      "summary": "Shows `icon`, `pressed` and `disabled` together.",
+      "html": "<focsd-toggle icon=\"star\">Favorite</focsd-toggle>\n<focsd-toggle icon=\"star\" pressed>Favorite</focsd-toggle>\n<focsd-toggle icon=\"star\" disabled>Favorite</focsd-toggle>",
+      "a11y": ["Pressed state is exposed with `aria-pressed`, not by the icon or color alone.", "Keep the label the same in every state."]
+    }
+  ],
+  "toggle-group": [
+    {
+      "id": "multiple",
+      "title": "Several at once",
+      "summary": "`type=\"multiple\"` lets any number be pressed, with a `hint` under the group.",
+      "html": "<focsd-toggle-group label=\"Notify me by\" name=\"toggle-group-multiple-channels\" type=\"multiple\" hint=\"Choose all that apply.\">\n  <focsd-toggle value=\"email\">Email</focsd-toggle>\n  <focsd-toggle value=\"sms\">Text message</focsd-toggle>\n  <focsd-toggle value=\"push\">Push</focsd-toggle>\n</focsd-toggle-group>",
+      "a11y": ["The hint is associated with the group as its description.", "Each pressed toggle submits its value under the same `name`."]
+    },
+    {
+      "id": "disabled",
+      "title": "Disabled",
+      "summary": "`disabled` turns off every toggle in the group.",
+      "html": "<focsd-toggle-group label=\"Billing period\" name=\"toggle-group-disabled-period\" value=\"monthly\" disabled>\n  <focsd-toggle value=\"monthly\">Monthly</focsd-toggle>\n  <focsd-toggle value=\"yearly\">Yearly</focsd-toggle>\n</focsd-toggle-group>",
+      "a11y": ["Disabled toggles keep their pressed state visible.", "Say nearby why the choice is locked."]
+    }
+  ],
+  "icon-button": [
+    {
+      "id": "variants-and-disabled",
+      "title": "Critical and disabled",
+      "summary": "Shows the `critical` variant and `disabled`, each still named by `label`.",
+      "html": "<focsd-icon-button icon=\"trash\" label=\"Remove attachment\" variant=\"critical\"></focsd-icon-button>\n<focsd-icon-button icon=\"edit\" label=\"Rename project\" disabled></focsd-icon-button>",
+      "a11y": [
+        "`label` is the only name, so keep it specific to the item.",
+        "A disabled icon button stays focusable and ignores activation."
+      ]
+    }
+  ],
+  "button-group": [
+    {
+      "id": "mixed-variants",
+      "title": "Mixed variants",
+      "summary": "Joins an `action` button with plain and `critical` buttons.",
+      "html": "<focsd-button-group label=\"Review actions\">\n  <focsd-button variant=\"action\">Approve</focsd-button>\n  <focsd-button>Request changes</focsd-button>\n  <focsd-button variant=\"critical\">Reject</focsd-button>\n</focsd-button-group>",
+      "a11y": ["Variants differ by text and shape as well as color.", "Each button remains its own tab stop."]
+    }
+  ],
+  "toolbar": [
+    {
+      "id": "vertical",
+      "title": "Vertical",
+      "summary": "`orientation=\"vertical\"` stacks the controls and moves between them with Up and Down.",
+      "html": "<focsd-toolbar label=\"Canvas tools\" orientation=\"vertical\">\n  <focsd-icon-button icon=\"edit\" label=\"Draw\"></focsd-icon-button>\n  <focsd-icon-button icon=\"search\" label=\"Zoom\"></focsd-icon-button>\n  <focsd-icon-button icon=\"trash\" label=\"Clear canvas\" variant=\"critical\"></focsd-icon-button>\n</focsd-toolbar>",
+      "a11y": [
+        "`aria-orientation=\"vertical\"` tells assistive technology which arrow keys apply.",
+        "The toolbar is one tab stop however many controls it holds."
+      ]
+    }
+  ],
+  "split-button": [
+    {
+      "id": "critical-items",
+      "title": "Item icons and critical",
+      "summary": "Menu items take an `icon` and the `critical` variant for a destructive choice.",
+      "html": "<focsd-split-button label=\"Publish\" variant=\"action\">\n  <focsd-menu-item value=\"schedule\" icon=\"calendar\">Schedule for later</focsd-menu-item>\n  <focsd-menu-item value=\"unpublish\" icon=\"trash\" variant=\"critical\">Unpublish page</focsd-menu-item>\n</focsd-split-button>",
+      "a11y": [
+        "Item icons are decorative; each item is named by its text.",
+        "A critical item is marked by its label too, not only by color."
+      ]
+    },
+    {
+      "id": "disabled",
+      "title": "Disabled",
+      "summary": "`disabled` turns off the main button and the menu button.",
+      "html": "<focsd-split-button label=\"Send\" disabled>\n  <focsd-menu-item value=\"later\">Send later</focsd-menu-item>\n</focsd-split-button>",
+      "a11y": ["Both buttons use `aria-disabled` and stay focusable.", "Explain nearby what is missing before the action is available."]
+    }
+  ],
+  "copy-button": [
+    {
+      "id": "copied-label",
+      "title": "Custom copied message",
+      "summary": "`copied-label` replaces the status text announced after a copy.",
+      "html": "<p>Invoice ID <code id=\"copy-button-copied-label-id\">INV-2026-1184</code>\n<focsd-copy-button from=\"copy-button-copied-label-id\" label=\"Copy invoice ID\" copied-label=\"Invoice ID copied\"></focsd-copy-button></p>",
+      "a11y": [
+        "The status is announced politely and the button name does not change.",
+        "Write the copied message so it says what was copied."
+      ]
+    }
+  ],
+  "reasoning": [
+    {
+      "id": "open-and-streaming",
+      "title": "Open and streaming",
+      "summary": "`open` starts expanded and `streaming` shows that the reasoning is still arriving.",
+      "html": "<div class=\"stack\">\n  <focsd-reasoning open text=\"The refund policy is in the billing docs, so check the cancellation section before answering.\"></focsd-reasoning>\n  <focsd-reasoning streaming text=\"Comparing the two plans by seat limit and\"></focsd-reasoning>\n</div>",
+      "a11y": [
+        "While streaming the name is \"Reasoning…\" and the text is not announced.",
+        "Opening it is the reader’s choice; `open` only sets the starting state."
+      ]
+    }
+  ],
+  "tool-call": [
+    {
+      "id": "running-and-failed",
+      "title": "Running and failed",
+      "summary": "`status` shows `running` and `error` as words as well as icons; `open` starts expanded.",
+      "html": "<div class=\"stack\">\n  <focsd-tool-call name=\"search_docs\" status=\"running\"></focsd-tool-call>\n  <focsd-tool-call name=\"fetch_invoice\" status=\"error\" open></focsd-tool-call>\n</div>",
+      "a11y": [
+        "Each button is named \"{name}, {status}\", so status never depends on color or the icon.",
+        "The running ring stops spinning under reduced motion."
+      ]
+    }
+  ],
+  "streaming-text": [
+    {
+      "id": "plain",
+      "title": "Plain text",
+      "summary": "`plain` shows the text as typed, without markdown.",
+      "html": "<focsd-streaming-text plain text=\"Use **two** asterisks for bold in markdown.\nThis line keeps its own line break.\"></focsd-streaming-text>",
+      "a11y": ["Line breaks are kept and no markup is built.", "Use it for user messages and logs where markdown would change the meaning."]
+    }
+  ],
+  "message-actions": [
+    {
+      "id": "copy-only",
+      "title": "Copy only",
+      "summary": "`actions` limits the toolbar to the actions you list.",
+      "html": "<focsd-message-actions for=\"message-actions-copy-only\" text=\"A feed announces one reply at a time.\" actions=\"copy\"></focsd-message-actions>",
+      "a11y": ["Fewer actions mean fewer arrow-key stops in the toolbar.", "Copy still announces \"Copied\"."]
+    },
+    {
+      "id": "feedback-set",
+      "title": "Feedback already given",
+      "summary": "`feedback=\"up\"` starts with the good-response button pressed.",
+      "html": "<focsd-message-actions for=\"message-actions-feedback-set\" text=\"A feed announces one reply at a time.\" feedback=\"up\"></focsd-message-actions>",
+      "a11y": ["The thumbs are toggle buttons with `aria-pressed`.", "Restoring a saved choice is silent; only new choices are announced."]
+    }
+  ],
+  "composer": [
+    {
+      "id": "disabled",
+      "title": "Disabled",
+      "summary": "`disabled` turns off the field, attach and send.",
+      "html": "<focsd-composer label=\"Message to support\" placeholder=\"Describe the problem\" disabled></focsd-composer>",
+      "a11y": ["The field keeps its visible label while disabled.", "Say elsewhere why sending is unavailable."]
+    },
+    {
+      "id": "busy",
+      "title": "Busy with limits",
+      "summary": "`busy` swaps send for stop; `max-files` and `max-file-size` cap attachments.",
+      "html": "<focsd-composer label=\"Message to the assistant\" value=\"Summarize the attached contract\" busy accept=\".pdf,.docx\" max-files=\"2\" max-file-size=\"5242880\"></focsd-composer>",
+      "a11y": ["Stop takes the place of send and keeps focus.", "A file that breaks a limit is announced with the reason."]
+    }
+  ],
+  "attachment-tile": [
+    {
+      "id": "statuses",
+      "title": "Uploading and failed",
+      "summary": "`status` shows `uploading` and `error` in words, not color alone.",
+      "html": "<div role=\"list\" aria-label=\"Attachments in progress\">\n  <focsd-attachment-tile name=\"floor-plan.png\" size=\"1572864\" media-type=\"image/png\" status=\"uploading\"></focsd-attachment-tile>\n  <focsd-attachment-tile name=\"contract-final.docx\" size=\"52428800\" media-type=\"application/vnd.openxmlformats-officedocument.wordprocessingml.document\" status=\"error\" removable></focsd-attachment-tile>\n</div>",
+      "a11y": ["The status word is read with the file name.", "Failed files offer remove; the tile never removes itself."]
+    }
+  ],
+  "source-chip": [
+    {
+      "id": "numbered",
+      "title": "Numbered sources",
+      "summary": "`index` numbers several chips in order.",
+      "html": "<div class=\"row\">\n  <focsd-source-chip href=\"https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/\" label=\"Toolbar pattern\" index=\"1\"></focsd-source-chip>\n  <focsd-source-chip href=\"https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html\" label=\"Target size minimum\" index=\"2\"></focsd-source-chip>\n</div>",
+      "a11y": [
+        "Each link is named \"[1] Toolbar pattern\", so the number maps to the citation.",
+        "Keep labels short and distinct so the links make sense out of context."
+      ]
+    }
+  ],
+  "file-changes": [
+    {
+      "id": "with-heading",
+      "title": "With a heading",
+      "summary": "`heading` names the list; `selected` marks the file under review.",
+      "html": "<focsd-file-changes heading=\"Files changed in this run\" selected=\"src/billing/invoice.ts\"\n  files='[{\"path\":\"src/billing/invoice.ts\",\"status\":\"modified\",\"additions\":18,\"deletions\":6},{\"path\":\"src/billing/tax-table.ts\",\"status\":\"added\",\"additions\":42,\"deletions\":0}]'></focsd-file-changes>",
+      "a11y": ["The heading names the group for assistive technology.", "The selected file has `aria-current` as well as a visual mark."]
+    }
+  ],
+  "gauge": [
+    {
+      "id": "range-and-format",
+      "title": "Custom range and format",
+      "summary": "`min`, `max` and `format` fit the dial to a non-percent value.",
+      "html": "<focsd-gauge label=\"Storage used\" value=\"38\" min=\"0\" max=\"50\" format=\"unit gigabyte\" show-value></focsd-gauge>",
+      "a11y": [
+        "Meter values come from `min`, `max` and `value`; the unit is part of the spoken value.",
+        "Without bands the value is still readable in text."
+      ]
+    }
+  ],
+  "text-field": [
+    {
+      "id": "states",
+      "title": "Disabled and read-only",
+      "summary": "`disabled` removes the field from the form; `readonly` keeps it focusable and submitted.",
+      "html": "<div class=\"stack\">\n  <focsd-text-field id=\"text-field-states-plan\" label=\"Plan\" value=\"Team, billed yearly\" readonly hint=\"Change plans under Billing.\"></focsd-text-field>\n  <focsd-text-field id=\"text-field-states-region\" label=\"Data region\" value=\"EU (Frankfurt)\" disabled hint=\"Set when the workspace was created.\"></focsd-text-field>\n</div>",
+      "a11y": [
+        "A read-only field stays in the tab order and its value is read and submitted; a disabled one is skipped and not submitted.",
+        "The hint stays in the description of both, so the reason is available without hovering."
+      ]
+    },
+    {
+      "id": "inline-label",
+      "title": "Label beside the field",
+      "summary": "`label-position=\"start\"` puts the label before the input on wide screens, with the hint underneath.",
+      "html": "<div class=\"stack\">\n  <focsd-text-field id=\"text-field-inline-company\" label=\"Company\" label-position=\"start\" value=\"Northwind Studio\" autocomplete=\"organization\"></focsd-text-field>\n  <focsd-text-field id=\"text-field-inline-vat\" label=\"VAT number\" label-position=\"start\" hint=\"Used on invoices to EU customers.\" error-message=\"Enter a VAT number like DE123456789\" required></focsd-text-field>\n</div>",
+      "a11y": [
+        "The label stays a real label whatever its position, so the accessible name does not change.",
+        "Reading order stays label, input, hint, message, so screen readers announce it the same way in both layouts."
+      ]
+    }
+  ],
+  "textarea": [
+    {
+      "id": "autosize",
+      "title": "Grows with the text",
+      "summary": "`autosize` grows the box as people type, up to `max-rows`.",
+      "html": "<div class=\"stack\"><focsd-textarea id=\"textarea-autosize-note\" label=\"Note to the reviewer\" autosize rows=\"2\" max-rows=\"6\" value=\"The export drops the last row when a filter is on. Steps: open Orders, filter by Paid, export to CSV.\" hint=\"The box grows to six lines, then scrolls.\"></focsd-textarea></div>",
+      "a11y": [
+        "The text area keeps its label and hint while it resizes, so nothing moves out from under a screen reader cursor.",
+        "Past `max-rows` it scrolls inside, which keeps the page layout stable."
+      ]
+    },
+    {
+      "id": "invalid",
+      "title": "Invalid and disabled",
+      "summary": "`error-message` shows when `required` fails on submit; `disabled` removes the field from the form.",
+      "html": "<form class=\"stack\" method=\"dialog\">\n  <focsd-textarea id=\"textarea-invalid-reason\" name=\"reason\" label=\"Reason for the refund\" required error-message=\"Tell the customer why the refund was issued.\" maxlength=\"200\"></focsd-textarea>\n  <focsd-textarea id=\"textarea-invalid-internal\" name=\"internal\" label=\"Internal note\" value=\"Approved by Dana on October 3.\" disabled></focsd-textarea>\n  <focsd-button type=\"submit\" variant=\"action\">Issue refund</focsd-button>\n</form>",
+      "a11y": [
+        "Select the button with an empty field: the message is shown with the field and read with it.",
+        "A disabled text area is skipped by Tab and left out of the form data."
+      ]
+    }
+  ],
+  "checkbox": [
+    {
+      "id": "hint-error",
+      "title": "Hint and error",
+      "summary": "`hint` adds help text; `error` marks the choice as invalid and blocks submission.",
+      "html": "<div class=\"stack\">\n  <focsd-checkbox id=\"checkbox-hint-backup\" name=\"backup\" hint=\"Backups are kept for 30 days.\" checked>Back up my files every night</focsd-checkbox>\n  <focsd-checkbox id=\"checkbox-hint-terms\" name=\"terms\" required error=\"Accept the terms to create your account.\">I accept the terms of service</focsd-checkbox>\n</div>",
+      "a11y": [
+        "The hint and error are part of the checkbox description, so they are read with its name.",
+        "The error is text with an icon, not a red outline alone."
+      ]
+    }
+  ],
+  "checkbox-group": [
+    {
+      "id": "invalid",
+      "title": "Group with an error",
+      "summary": "`error` on the group names the problem for the whole set.",
+      "html": "<focsd-checkbox-group id=\"checkbox-group-invalid-days\" label=\"Delivery days\" hint=\"Choose at least one.\" error=\"Choose at least one delivery day.\">\n  <focsd-checkbox name=\"days\" value=\"mon\">Monday</focsd-checkbox>\n  <focsd-checkbox name=\"days\" value=\"wed\">Wednesday</focsd-checkbox>\n  <focsd-checkbox name=\"days\" value=\"fri\">Friday</focsd-checkbox>\n</focsd-checkbox-group>",
+      "a11y": [
+        "The error sits inside the fieldset, so it is read when focus enters the group.",
+        "Use the group error for rules about the set, and a checkbox `error` for one box."
+      ]
+    }
+  ],
+  "radio-group": [
+    {
+      "id": "invalid",
+      "title": "Required with an error",
+      "summary": "`required` with `error-message` asks for a choice on submit.",
+      "html": "<form class=\"stack\" method=\"dialog\">\n  <focsd-radio-group id=\"radio-group-invalid-ship\" label=\"Shipping speed\" name=\"ship\" required error-message=\"Choose how fast the order should ship.\">\n    <focsd-radio value=\"standard\">Standard, 5 to 7 days</focsd-radio>\n    <focsd-radio value=\"express\">Express, 2 days</focsd-radio>\n    <focsd-radio value=\"overnight\">Overnight</focsd-radio>\n  </focsd-radio-group>\n  <focsd-button type=\"submit\" variant=\"action\">Continue to payment</focsd-button>\n</form>",
+      "a11y": [
+        "Select the button without choosing: the message is shown under the legend and read with the group.",
+        "Nothing is preselected, so the error says what to do, not what went wrong."
+      ]
+    },
+    {
+      "id": "disabled",
+      "title": "Disabled group",
+      "summary": "`disabled` on the group greys out every radio and removes the group from the form.",
+      "html": "<focsd-radio-group id=\"radio-group-disabled-plan\" label=\"Billing cycle\" name=\"cycle\" value=\"yearly\" disabled hint=\"Your plan manager sets this.\">\n  <focsd-radio value=\"monthly\">Monthly</focsd-radio>\n  <focsd-radio value=\"yearly\">Yearly, 2 months free</focsd-radio>\n</focsd-radio-group>",
+      "a11y": [
+        "The group is skipped by Tab; the selected option is still visible.",
+        "The hint explains who can change it, so the state is not a dead end."
+      ]
+    }
+  ],
+  "switch": [
+    {
+      "id": "states",
+      "title": "Disabled and with a hint",
+      "summary": "`disabled` stops changes; `hint` explains why or what the setting does.",
+      "html": "<div class=\"stack\">\n  <focsd-switch id=\"switch-states-two-factor\" name=\"two-factor\" checked disabled hint=\"Required by your organization.\">Two-factor sign-in</focsd-switch>\n  <focsd-switch id=\"switch-states-beta\" name=\"beta\" hint=\"You can switch back at any time.\">Try the new dashboard</focsd-switch>\n</div>",
+      "a11y": [
+        "State is shown as On or Off text as well as position, so it survives forced colors.",
+        "A disabled switch keeps its hint, so people learn why they cannot change it."
+      ]
+    },
+    {
+      "id": "label-start",
+      "title": "Label before the switch",
+      "summary": "`label-position=\"start\"` puts the label on the leading side, as in a settings list.",
+      "html": "<div class=\"stack\">\n  <focsd-switch id=\"switch-start-sound\" name=\"sound\" label-position=\"start\" checked>Play a sound for new messages</focsd-switch>\n  <focsd-switch id=\"switch-start-badge\" name=\"badge\" label-position=\"start\">Show unread count on the app icon</focsd-switch>\n</div>",
+      "a11y": [
+        "The accessible name is the same wherever the label sits.",
+        "Keep each switch label to one clear setting so On and Off make sense after it."
+      ]
+    }
+  ],
+  "currency-field": [
+    {
+      "id": "negative",
+      "title": "Negative amounts and limits",
+      "summary": "`allow-negative` accepts credits; `min` and `max` bound the amount.",
+      "html": "<div class=\"stack\">\n  <focsd-currency-field id=\"currency-field-negative-adjust\" label=\"Balance adjustment\" currency=\"USD\" allow-negative value=\"-45.5\" min=\"-500\" max=\"500\" hint=\"Between -$500 and $500.\"></focsd-currency-field>\n  <focsd-currency-field id=\"currency-field-negative-refund\" label=\"Refund amount\" currency=\"USD\" value=\"750\" max=\"500\" error-message=\"Enter $500.00 or less\"></focsd-currency-field>\n</div>",
+      "a11y": [
+        "The minus sign is read as \"minus\" in the value text, not as a dash.",
+        "The out-of-range message names the limit in the formatted currency."
+      ]
+    },
+    {
+      "id": "display",
+      "title": "Currency name and read-only",
+      "summary": "`currency-display=\"name\"` spells the currency out; `readonly` keeps the value focusable.",
+      "html": "<div class=\"stack\">\n  <focsd-currency-field id=\"currency-field-display-fee\" label=\"Monthly fee\" currency=\"CHF\" currency-display=\"name\" value=\"89\"></focsd-currency-field>\n  <focsd-currency-field id=\"currency-field-display-total\" label=\"Invoice total\" currency=\"EUR\" value=\"2480.75\" readonly hint=\"Calculated from the line items.\"></focsd-currency-field>\n</div>",
+      "a11y": [
+        "The spelled-out currency helps people who do not know a symbol.",
+        "A read-only amount is still read and submitted, unlike a disabled one."
+      ]
+    }
+  ],
+  "number-field": [
+    {
+      "id": "decimal-step",
+      "title": "Decimal steps",
+      "summary": "`step=\"0.25\"` with `min` and `max` steps in quarters.",
+      "html": "<div class=\"stack\"><focsd-number-field id=\"number-field-step-hours\" label=\"Hours worked\" value=\"7.5\" min=\"0\" max=\"24\" step=\"0.25\" hint=\"Steps of 15 minutes.\"></focsd-number-field></div>",
+      "a11y": [
+        "Arrow keys and the +/− buttons change the value by `step`; Page Up and Down change it by ten steps.",
+        "`aria-valuemin` and `aria-valuemax` give the limits to screen readers."
+      ]
+    },
+    {
+      "id": "states",
+      "title": "Invalid, disabled and read-only",
+      "summary": "`error-message` shows when the value is out of range; `disabled` and `readonly` lock the value.",
+      "html": "<div class=\"stack\">\n  <focsd-number-field id=\"number-field-states-guests\" label=\"Guests\" value=\"14\" min=\"1\" max=\"12\" error-message=\"Enter 12 guests or fewer\"></focsd-number-field>\n  <focsd-number-field id=\"number-field-states-rooms\" label=\"Rooms\" value=\"3\" readonly></focsd-number-field>\n  <focsd-number-field id=\"number-field-states-nights\" label=\"Nights\" value=\"2\" disabled></focsd-number-field>\n</div>",
+      "a11y": [
+        "The out-of-range message tells people the limit, not just that it failed.",
+        "The step buttons are disabled with the field, so there is no control that appears to work but does not."
+      ]
+    }
+  ],
+  "search-field": [
+    {
+      "id": "states",
+      "title": "With a value and disabled",
+      "summary": "The clear button shows when there is a value; `disabled` removes the field.",
+      "html": "<div class=\"stack\">\n  <focsd-search-field id=\"search-field-states-orders\" label=\"Search orders\" value=\"Northwind\" hint=\"Search by customer, order number or SKU.\"></focsd-search-field>\n  <focsd-search-field id=\"search-field-states-archive\" label=\"Search the archive\" disabled hint=\"Archive search is off during the import.\"></focsd-search-field>\n</div>",
+      "a11y": [
+        "The \"Clear search\" button is only in the tab order when there is something to clear.",
+        "A disabled field keeps its hint so the reason is readable."
+      ]
+    }
+  ],
+  "password-field": [
+    {
+      "id": "new-password",
+      "title": "Sign-up with rules",
+      "summary": "`autocomplete=\"new-password\"` with `minlength` and a hint states the rules before people type.",
+      "html": "<div class=\"stack\"><focsd-password-field id=\"password-field-new-password\" label=\"Create a password\" autocomplete=\"new-password\" minlength=\"12\" required hint=\"At least 12 characters. A phrase works well.\" error-message=\"Use at least 12 characters\"></focsd-password-field></div>",
+      "a11y": [
+        "`new-password` lets password managers offer a strong one instead of filling an old one.",
+        "The rule is in the hint, so it is read before the person starts typing, not only after an error."
+      ]
+    },
+    {
+      "id": "revealed",
+      "title": "Shown and disabled",
+      "summary": "`revealed` starts with the text visible; `disabled` locks the field.",
+      "html": "<div class=\"stack\">\n  <focsd-password-field id=\"password-field-revealed-wifi\" label=\"Guest Wi-Fi password\" value=\"harbor-lantern-42\" revealed readonly hint=\"Print this for the front desk.\"></focsd-password-field>\n  <focsd-password-field id=\"password-field-revealed-root\" label=\"Root password\" value=\"not-shown\" disabled></focsd-password-field>\n</div>",
+      "a11y": [
+        "The toggle keeps its name and uses `aria-pressed` for the shown state.",
+        "Read-only is the right state for a secret people copy but should not edit."
+      ]
+    }
+  ],
+  "slider": [
+    {
+      "id": "disabled",
+      "title": "Disabled with a hint",
+      "summary": "`disabled` locks the thumb; `hint` says why.",
+      "html": "<div class=\"stack\"><focsd-slider id=\"slider-disabled-limit\" label=\"Upload limit\" value=\"60\" min=\"10\" max=\"100\" step=\"10\" value-text=\"{value} MB\" disabled hint=\"Set by your administrator.\"></focsd-slider></div>",
+      "a11y": [
+        "A disabled slider is skipped by Tab and its value text is still available to read.",
+        "The hint explains who controls the value."
+      ]
+    },
+    {
+      "id": "label-start",
+      "title": "Label beside the track",
+      "summary": "`label-position=\"start\"` with `step` and `value-text` for a compact row.",
+      "html": "<div class=\"stack\">\n  <focsd-slider id=\"slider-start-brightness\" label=\"Brightness\" label-position=\"start\" value=\"70\" step=\"10\" value-text=\"{value}%\"></focsd-slider>\n  <focsd-slider id=\"slider-start-contrast\" label=\"Contrast\" label-position=\"start\" value=\"50\" step=\"10\" value-text=\"{value}%\"></focsd-slider>\n</div>",
+      "a11y": ["`value-text` gives a spoken value like \"70%\" instead of a bare number.", "Keep labels short so rows line up."]
+    }
+  ],
+  "range-slider": [
+    {
+      "id": "disabled",
+      "title": "Disabled with a hint",
+      "summary": "`disabled` locks both thumbs.",
+      "html": "<div class=\"stack\"><focsd-range-slider id=\"range-slider-disabled-dates\" label=\"Travel window, in days\" min=\"1\" max=\"30\" value-low=\"7\" value-high=\"14\" disabled hint=\"Fixed by the tour operator.\"></focsd-range-slider></div>",
+      "a11y": ["Both thumbs leave the tab order.", "The hint says why the range cannot change."]
+    }
+  ],
+  "otp-field": [
+    {
+      "id": "pin",
+      "title": "Four-digit PIN",
+      "summary": "`length=\"4\"` with a hint for short codes.",
+      "html": "<div class=\"stack\"><focsd-otp-field id=\"otp-field-pin-card\" label=\"Card PIN\" length=\"4\" required hint=\"The 4 digits you chose when you activated the card.\"></focsd-otp-field></div>",
+      "a11y": ["Cells are named \"Digit 1 of 4\" and so on, so the length is known before typing.", "Pasting four digits fills all cells."]
+    },
+    {
+      "id": "states",
+      "title": "Disabled and read-only",
+      "summary": "`disabled` and `readonly` lock the cells.",
+      "html": "<div class=\"stack\">\n  <focsd-otp-field id=\"otp-field-states-sent\" label=\"Code sent to ana@example.com\" length=\"6\" value=\"204815\" readonly></focsd-otp-field>\n  <focsd-otp-field id=\"otp-field-states-wait\" label=\"New code\" length=\"6\" disabled hint=\"You can ask for another code in 30 seconds.\"></focsd-otp-field>\n</div>",
+      "a11y": [
+        "A read-only code can still be focused and copied.",
+        "A disabled field gives the wait time in its hint, so it does not look broken."
+      ]
+    }
+  ],
+  "fieldset": [
+    {
+      "id": "disabled",
+      "title": "Disabled fieldset",
+      "summary": "`disabled` disables every field inside it.",
+      "html": "<focsd-fieldset id=\"fieldset-disabled-billing\" label=\"Billing contact\" hint=\"Only account owners can edit this.\" disabled>\n  <focsd-text-field id=\"fieldset-disabled-name\" label=\"Full name\" value=\"Marta Silva\"></focsd-text-field>\n  <focsd-text-field id=\"fieldset-disabled-email\" label=\"Email\" type=\"email\" value=\"marta@northwind.example\"></focsd-text-field>\n</focsd-fieldset>",
+      "a11y": [
+        "The legend is announced when focus would enter the group, and fields inside leave the tab order.",
+        "The hint explains why, so people know to ask an owner."
+      ]
+    },
+    {
+      "id": "error",
+      "title": "Group error",
+      "summary": "`error` names a problem with the group as a whole.",
+      "html": "<focsd-fieldset id=\"fieldset-error-contact\" label=\"How should we reach you?\" error=\"Give an email address or a phone number.\">\n  <focsd-text-field id=\"fieldset-error-email\" label=\"Email\" type=\"email\" autocomplete=\"email\"></focsd-text-field>\n  <focsd-text-field id=\"fieldset-error-phone\" label=\"Phone\" type=\"tel\" autocomplete=\"tel\"></focsd-text-field>\n</focsd-fieldset>",
+      "a11y": [
+        "The error is inside the shadow fieldset, so it is read with the legend.",
+        "Use it for rules across fields; use each field's own `error` for single values."
+      ]
+    }
+  ],
+  "error-summary": [
+    {
+      "id": "headline",
+      "title": "Custom headline",
+      "summary": "`headline` replaces the default heading with one that names the next step.",
+      "html": "<form class=\"stack\" method=\"dialog\">\n  <focsd-error-summary headline=\"Fix these 2 items to send your application\"></focsd-error-summary>\n  <focsd-text-field id=\"error-summary-headline-name\" name=\"applicant\" label=\"Full name\" required error-message=\"Enter your full name\"></focsd-text-field>\n  <focsd-text-field id=\"error-summary-headline-phone\" name=\"phone\" type=\"tel\" label=\"Phone number\" required error-message=\"Enter a phone number we can call\"></focsd-text-field>\n  <focsd-button type=\"submit\" variant=\"action\">Send application</focsd-button>\n</form>",
+      "a11y": [
+        "The headline is the first thing read when the summary takes focus, so say what to do.",
+        "Each link names the field and moves focus to it."
+      ]
+    }
+  ],
+  "rating": [
+    {
+      "id": "ten",
+      "title": "Ten-point scale",
+      "summary": "`max=\"10\"` for a longer scale, with a hint at each end.",
+      "html": "<div class=\"stack\"><focsd-rating id=\"rating-ten-nps\" label=\"How likely are you to recommend us?\" max=\"10\" hint=\"1 is not likely, 10 is very likely.\"></focsd-rating></div>",
+      "a11y": [
+        "Stars are named \"1 star\" to \"10 stars\", and arrow keys wrap.",
+        "The hint explains both ends of the scale, which stars alone do not."
+      ]
+    },
+    {
+      "id": "invalid",
+      "title": "Required and disabled",
+      "summary": "`required` with `error-message` asks for a rating; `disabled` locks it.",
+      "html": "<form class=\"stack\" method=\"dialog\">\n  <focsd-rating id=\"rating-invalid-service\" name=\"service\" label=\"Rate the service\" required error-message=\"Choose a rating from 1 to 5\"></focsd-rating>\n  <focsd-rating id=\"rating-invalid-closed\" name=\"closed\" label=\"Your earlier rating\" value=\"4\" disabled></focsd-rating>\n  <focsd-button type=\"submit\" variant=\"action\">Send feedback</focsd-button>\n</form>",
+      "a11y": ["The message is read with the group when the form is submitted empty.", "A disabled rating still shows its value."]
+    }
+  ],
+  "select": [
+    {
+      "id": "invalid",
+      "title": "Required with an error",
+      "summary": "`required` with `error-message` asks for a choice on submit.",
+      "html": "<form class=\"stack\" method=\"dialog\">\n  <focsd-select id=\"select-invalid-country\" name=\"country\" label=\"Country of residence\" required placeholder=\"Choose a country\" error-message=\"Choose your country of residence\">\n    <focsd-option value=\"de\">Germany</focsd-option>\n    <focsd-option value=\"fr\">France</focsd-option>\n    <focsd-option value=\"pl\">Poland</focsd-option>\n  </focsd-select>\n  <focsd-button type=\"submit\" variant=\"action\">Continue</focsd-button>\n</form>",
+      "a11y": [
+        "The placeholder is not a value, so `required` still fails until someone chooses.",
+        "The message is read with the select and cleared when a value is chosen."
+      ]
+    },
+    {
+      "id": "icons-disabled",
+      "title": "Option icons and disabled",
+      "summary": "`icon` on an option shows a leading icon; `disabled` locks the select.",
+      "html": "<div class=\"stack\">\n  <focsd-select id=\"select-icons-view\" label=\"Default view\" value=\"list\">\n    <focsd-option value=\"list\" icon=\"menu\">List</focsd-option>\n    <focsd-option value=\"calendar\" icon=\"calendar\">Calendar</focsd-option>\n  </focsd-select>\n  <focsd-select id=\"select-icons-locked\" label=\"Time zone\" value=\"cet\" disabled hint=\"Set by your organization.\">\n    <focsd-option value=\"cet\">Central European Time</focsd-option>\n  </focsd-select>\n</div>",
+      "a11y": [
+        "Option icons are decoration; each option is named by its text.",
+        "A disabled select is skipped by Tab and keeps its value visible."
+      ]
+    }
+  ],
+  "rich-text": [
+    {
+      "id": "invalid",
+      "title": "Invalid and disabled",
+      "summary": "`error-message` shows when `required` fails; `disabled` locks the editor.",
+      "html": "<form class=\"stack\" method=\"dialog\">\n  <focsd-rich-text id=\"rich-text-invalid-body\" name=\"body\" label=\"Announcement\" required error-message=\"Write the announcement before you publish.\"></focsd-rich-text>\n  <focsd-rich-text id=\"rich-text-invalid-archived\" name=\"archived\" label=\"Archived announcement\" disabled value=\"<p>Maintenance finished on <strong>November 3</strong>.</p>\"></focsd-rich-text>\n  <focsd-button type=\"submit\" variant=\"action\">Publish announcement</focsd-button>\n</form>",
+      "a11y": ["The message is the editor description and is read with it.", "A disabled editor shows its content but takes no focus."]
+    }
+  ],
+  "field": [
+    {
+      "id": "label-start",
+      "title": "Label beside the control",
+      "summary": "`label-position=\"start\"` puts the label before a native control.",
+      "html": "<div class=\"stack\">\n  <focsd-field id=\"field-start-date\" label=\"Start date\" label-position=\"start\">\n    <input type=\"date\" name=\"start\" value=\"2026-12-01\" />\n  </focsd-field>\n</div>",
+      "a11y": [
+        "The label is still a real `label for`, so clicking it focuses the input.",
+        "Layout changes only; reading order stays label, control, hint."
+      ]
+    },
+    {
+      "id": "success",
+      "title": "Success message",
+      "summary": "`success` confirms a good value without blocking anything.",
+      "html": "<div class=\"stack\">\n  <focsd-field id=\"field-success-handle\" label=\"Public handle\" hint=\"Letters and numbers only.\" success=\"That handle is free.\">\n    <input name=\"handle\" value=\"northwind\" />\n  </focsd-field>\n  <focsd-field id=\"field-success-site\" label=\"Website\" required>\n    <input type=\"url\" name=\"site\" value=\"https://northwind.example\" required />\n  </focsd-field>\n</div>",
+      "a11y": [
+        "A message that appears after render is announced politely.",
+        "Set `required` on the control too, so the requirement is in its name."
+      ]
+    }
+  ],
+  "editable": [
+    {
+      "id": "states",
+      "title": "Read-only and disabled",
+      "summary": "`readonly` and `disabled` show the value without letting people edit it.",
+      "html": "<div class=\"stack\">\n  <focsd-editable id=\"editable-states-owner\" label=\"Owner\" value=\"Dana Okafor\" readonly></focsd-editable>\n  <focsd-editable id=\"editable-states-slug\" label=\"Project URL\" value=\"atlas-2026\" disabled></focsd-editable>\n</div>",
+      "a11y": [
+        "A disabled editable is not a button, so Enter does nothing and Tab skips it.",
+        "Use read-only when people should still copy the value."
+      ]
+    },
+    {
+      "id": "empty-error",
+      "title": "Empty with a placeholder and error",
+      "summary": "`placeholder` shows when empty; `error-message` appears when a required edit is blank.",
+      "html": "<div class=\"stack\">\n  <focsd-editable id=\"editable-empty-tagline\" label=\"Tagline\" name=\"tagline\" placeholder=\"Add a tagline\" required error-message=\"A tagline cannot be empty\"></focsd-editable>\n  <focsd-editable id=\"editable-empty-notes\" label=\"Meeting notes\" name=\"notes\" multiline keep-open-on-blur placeholder=\"Add notes\" hint=\"The draft stays open if you leave the field.\"></focsd-editable>\n</div>",
+      "a11y": [
+        "The button is named with the label first, then the value or placeholder.",
+        "`keep-open-on-blur` keeps a draft from being lost when focus moves away."
+      ]
+    }
+  ],
+  "segmented-control": [
+    {
+      "id": "invalid",
+      "title": "Required with an error",
+      "summary": "`required` with `error-message` asks for a choice; the control starts empty.",
+      "html": "<form class=\"stack\" method=\"dialog\">\n  <focsd-segmented-control id=\"segmented-control-invalid-view\" name=\"cadence\" label=\"Report cadence\" required error-message=\"Choose how often to send the report\">\n    <focsd-segment value=\"daily\">Daily</focsd-segment>\n    <focsd-segment value=\"weekly\">Weekly</focsd-segment>\n    <focsd-segment value=\"monthly\">Monthly</focsd-segment>\n  </focsd-segmented-control>\n  <focsd-button type=\"submit\" variant=\"action\">Schedule report</focsd-button>\n</form>",
+      "a11y": [
+        "The message is read with the group when the form is submitted empty.",
+        "Nothing is preselected, so the person makes the choice on purpose."
+      ]
+    }
+  ],
+  "signature-pad": [
+    {
+      "id": "typed",
+      "title": "Typed signature",
+      "summary": "`typed` with `typed-name` starts in typed mode with the name filled in.",
+      "html": "<div class=\"stack\"><focsd-signature-pad id=\"signature-pad-typed-sign\" name=\"signature\" label=\"Signature\" typed typed-name=\"Ana Ortiz\" hint=\"Typed names are saved as a signature image.\"></focsd-signature-pad></div>",
+      "a11y": [
+        "Typed mode is an ordinary text field, so keyboard and screen reader users can sign.",
+        "The hint says the typed name counts as a signature."
+      ]
+    },
+    {
+      "id": "disabled",
+      "title": "Disabled and ink color",
+      "summary": "`disabled` locks the pad; `pen-color` and `pen-width` set the ink.",
+      "html": "<div class=\"stack\"><focsd-signature-pad id=\"signature-pad-disabled-sign\" label=\"Countersignature\" pen-color=\"#1b3a6b\" pen-width=\"3\" disabled hint=\"Available after the first signer signs.\"></focsd-signature-pad></div>",
+      "a11y": [
+        "A disabled pad takes no pointer input and its buttons leave the tab order.",
+        "Keep ink contrast high so a signature stays legible when printed."
+      ]
+    }
+  ],
+  "combobox": [
+    {
+      "id": "states",
+      "title": "Disabled and invalid",
+      "summary": "`disabled` removes the field from the tab order; `error` shows a message and sets `aria-invalid`.",
+      "html": "<div class=\"stack\">\n  <focsd-combobox label=\"Assignee\" value=\"amara\" disabled hint=\"Only the project owner can reassign\">\n    <focsd-option value=\"amara\">Amara Okafor</focsd-option>\n    <focsd-option value=\"lukas\">Lukas Brandt</focsd-option>\n  </focsd-combobox>\n  <focsd-combobox label=\"Reviewer\" required error=\"Choose a reviewer from the list to continue.\">\n    <focsd-option value=\"priya\">Priya Raman</focsd-option>\n    <focsd-option value=\"mei\">Mei Lin</focsd-option>\n    <focsd-option value=\"tomas\">Tomás Herrera</focsd-option>\n  </focsd-combobox>\n</div>",
+      "a11y": [
+        "The error is described with the input and sets `aria-invalid`, so it is read when the field gets focus.",
+        "A disabled combobox is skipped by Tab; its hint explains why, because a disabled control cannot explain itself."
+      ]
+    },
+    {
+      "id": "free-text",
+      "title": "Custom values",
+      "summary": "`allow-custom` keeps text that matches no option, so people can enter a city that is not in the list.",
+      "html": "<div class=\"stack\">\n  <focsd-combobox id=\"combobox-free-text-city\" label=\"Departure city\" allow-custom placeholder=\"Type or choose\" hint=\"Pick a suggestion, or type another city\">\n    <focsd-option value=\"lisbon\">Lisbon</focsd-option>\n    <focsd-option value=\"porto\">Porto</focsd-option>\n    <focsd-option value=\"faro\">Faro</focsd-option>\n  </focsd-combobox>\n</div>",
+      "a11y": [
+        "Typed text that matches no option is kept on blur instead of being discarded.",
+        "The hint tells people free text is welcome, so an empty result list is not read as a dead end."
+      ]
+    }
+  ],
+  "multi-select": [
+    {
+      "id": "invalid-max",
+      "title": "Limit with an error",
+      "summary": "`max` caps the choices and `error` explains what to fix.",
+      "html": "<div class=\"stack\">\n  <focsd-multi-select label=\"Notify teams\" value=\"design,docs,support\" max=\"2\" error=\"Choose up to 2 teams. Remove one to continue.\">\n    <focsd-option value=\"design\">Design</focsd-option>\n    <focsd-option value=\"docs\">Documentation</focsd-option>\n    <focsd-option value=\"support\">Support</focsd-option>\n    <focsd-option value=\"sales\">Sales</focsd-option>\n  </focsd-multi-select>\n</div>",
+      "a11y": [
+        "The error names the limit and the way out, and is read with the field.",
+        "Each tag keeps its \"Remove\" button so the fix is reachable by keyboard."
+      ]
+    },
+    {
+      "id": "disabled-readonly",
+      "title": "Disabled and read-only",
+      "summary": "`disabled` blocks the field; `readonly` keeps the tags readable and focusable but not editable.",
+      "html": "<div class=\"stack\">\n  <focsd-multi-select label=\"Current members\" value=\"amara,priya\" readonly>\n    <focsd-option value=\"amara\">Amara Okafor</focsd-option>\n    <focsd-option value=\"priya\">Priya Raman</focsd-option>\n    <focsd-option value=\"lukas\">Lukas Brandt</focsd-option>\n  </focsd-multi-select>\n  <focsd-multi-select label=\"Archived labels\" value=\"legacy\" disabled hint=\"Archived projects cannot change labels\">\n    <focsd-option value=\"legacy\">Legacy</focsd-option>\n    <focsd-option value=\"beta\">Beta</focsd-option>\n  </focsd-multi-select>\n</div>",
+      "a11y": ["Read-only values stay in the accessibility tree and in `FormData`; disabled ones are left out of the form."]
+    }
+  ],
+  "calendar": [
+    {
+      "id": "range",
+      "title": "Range selection",
+      "summary": "`range` with `value-start` and `value-end` selects every day between two picks.",
+      "html": "<focsd-calendar range value-start=\"2026-03-09\" value-end=\"2026-03-13\" locale=\"en-US\"></focsd-calendar>",
+      "a11y": [
+        "Every day inside the range is `aria-selected`, so the span is not shown by color alone.",
+        "The first pick sets the start and the second sets the end."
+      ]
+    }
+  ],
+  "date-picker": [
+    {
+      "id": "states",
+      "title": "Invalid and disabled",
+      "summary": "`error` explains a rejected date; `disabled` removes the whole field.",
+      "html": "<div class=\"stack\">\n  <focsd-date-picker label=\"Check-in\" value=\"2026-02-27\" min=\"2026-03-01\" error=\"Check-in starts on 1 March.\" locale=\"en-GB\"></focsd-date-picker>\n  <focsd-date-picker label=\"Check-out\" value=\"2026-03-18\" disabled hint=\"Set by your travel policy\" locale=\"en-GB\"></focsd-date-picker>\n</div>",
+      "a11y": ["The error is tied to the input, so it is read with the field.", "The hint says why the field cannot change."]
+    }
+  ],
+  "date-range-picker": [
+    {
+      "id": "states",
+      "title": "Invalid and read-only",
+      "summary": "`error` reports a bad range; `readonly` shows the dates without allowing edits.",
+      "html": "<div class=\"stack\">\n  <focsd-date-range-picker label=\"Leave dates\" value-start=\"2026-08-14\" value-end=\"2026-08-07\" locale=\"en-GB\" error=\"The end date must come after the start date.\"></focsd-date-range-picker>\n  <focsd-date-range-picker label=\"Booked stay\" value-start=\"2026-09-01\" value-end=\"2026-09-05\" locale=\"en-GB\" readonly></focsd-date-range-picker>\n</div>",
+      "a11y": ["One error covers the group and is described with both inputs.", "Read-only dates stay focusable and readable."]
+    },
+    {
+      "id": "bounded",
+      "title": "Limited to one quarter",
+      "summary": "`min` and `max` keep both dates inside the same period.",
+      "html": "<div class=\"stack\">\n  <focsd-date-range-picker label=\"Reporting period\" name=\"period\" min=\"2026-10-01\" max=\"2026-12-31\" locale=\"en-US\" hint=\"Choose dates in Q4 2026\"></focsd-date-range-picker>\n</div>",
+      "a11y": ["Days outside the limits are `aria-disabled` in the dialog.", "The hint states the limit before anyone opens the dialog."]
+    }
+  ],
+  "time-field": [
+    {
+      "id": "states",
+      "title": "Invalid and disabled",
+      "summary": "`error` explains a time outside the allowed window; `disabled` removes the segments from the tab order.",
+      "html": "<div class=\"stack\">\n  <focsd-time-field label=\"Pickup time\" value=\"06:00\" min=\"08:00\" max=\"18:00\" error=\"Pickup is between 08:00 and 18:00.\"></focsd-time-field>\n  <focsd-time-field label=\"Closing time\" value=\"17:30\" disabled hint=\"Set by the store manager\"></focsd-time-field>\n</div>",
+      "a11y": ["The error is described with the group, so it is read when focus enters the field."]
+    },
+    {
+      "id": "label-start",
+      "title": "Label at the start",
+      "summary": "`label-position=\"start\"` puts the label beside the segments to save height in dense forms.",
+      "html": "<div class=\"stack\">\n  <focsd-time-field label=\"From\" label-position=\"start\" value=\"08:00\" hour-cycle=\"h23\" step=\"15\"></focsd-time-field>\n  <focsd-time-field label=\"Until\" label-position=\"start\" value=\"16:45\" hour-cycle=\"h23\" step=\"15\"></focsd-time-field>\n</div>",
+      "a11y": ["The label still names the group, wherever it is drawn.", "Segments stay in hours-then-minutes order."]
+    }
+  ],
+  "color-picker": [
+    {
+      "id": "states",
+      "title": "Invalid and disabled",
+      "summary": "`error` explains a rejected color; `disabled` locks the choice.",
+      "html": "<div class=\"stack\">\n  <focsd-color-picker label=\"Link color\" value=\"#f5f5f0\" contrast-with=\"#ffffff\" error=\"This color is too light on white. Choose a darker one.\"></focsd-color-picker>\n  <focsd-color-picker label=\"Brand color\" value=\"#0a5e73\" disabled hint=\"Managed by your workspace admin\"></focsd-color-picker>\n</div>",
+      "a11y": [
+        "The contrast status and the error together say what to change.",
+        "A disabled picker keeps its value in view but leaves the tab order."
+      ]
+    },
+    {
+      "id": "alpha-hex",
+      "title": "Opacity in hex",
+      "summary": "`alpha` adds the opacity slider and `format=\"hex\"` writes the value with an alpha channel.",
+      "html": "<div class=\"stack\">\n  <focsd-color-picker label=\"Overlay color\" inline alpha format=\"hex\" value=\"#14594f99\"></focsd-color-picker>\n</div>",
+      "a11y": [
+        "The opacity slider is a `role=\"slider\"` with a percentage in `aria-valuetext`.",
+        "Typing any CSS color is still possible, so dragging is never required."
+      ]
+    }
+  ],
+  "tag-input": [
+    {
+      "id": "limit-error",
+      "title": "Limit reached",
+      "summary": "`max` stops new tags and `error` explains why.",
+      "html": "<div class=\"stack\">\n  <focsd-tag-input label=\"Keywords\" value=\"Typography,Color,Layout\" max=\"3\" error=\"You can add up to 3 keywords. Remove one to add another.\"></focsd-tag-input>\n</div>",
+      "a11y": ["The limit is announced in the polite status when someone tries to add one more.", "Each tag keeps its \"Remove\" button."]
+    },
+    {
+      "id": "separator",
+      "title": "Semicolon separator",
+      "summary": "`separator` changes the key that ends a tag, here for values that contain commas.",
+      "html": "<div class=\"stack\">\n  <focsd-tag-input label=\"Mailing addresses\" separator=\";\" value=\"12 Elm Street, Leeds;4 Mill Lane, York\" hint=\"Press Enter or type a semicolon to add\"></focsd-tag-input>\n</div>",
+      "a11y": [
+        "Pasting text split by the separator adds each item as a tag.",
+        "The hint names the key, since the default comma no longer works."
+      ]
+    },
+    {
+      "id": "readonly-disabled",
+      "title": "Read-only and disabled",
+      "summary": "`readonly` keeps tags readable without removal; `disabled` takes the field out of the tab order.",
+      "html": "<div class=\"stack\">\n  <focsd-tag-input label=\"Applied labels\" value=\"Urgent,Billing\" readonly></focsd-tag-input>\n  <focsd-tag-input label=\"Archived labels\" value=\"Legacy\" disabled hint=\"Labels are locked on archived tickets\"></focsd-tag-input>\n</div>",
+      "a11y": ["Read-only tags have no remove buttons, so nothing suggests they can change."]
+    }
+  ],
+  "phone-field": [
+    {
+      "id": "invalid",
+      "title": "Invalid number",
+      "summary": "`error` explains what to fix; the field also reports invalid numbers on its own.",
+      "html": "<div class=\"stack\">\n  <focsd-phone-field label=\"Work phone\" default-country=\"US\" value=\"+1555\" required error=\"Enter a complete US phone number, such as (415) 555-0132.\"></focsd-phone-field>\n</div>",
+      "a11y": [
+        "The error is described together with the example number for the chosen country.",
+        "The country picker and the number input each keep their own accessible name."
+      ]
+    },
+    {
+      "id": "country-list",
+      "title": "Limited countries",
+      "summary": "`countries` limits the picker to the places you ship to, and `country` fixes the choice.",
+      "html": "<div class=\"stack\">\n  <focsd-phone-field label=\"Delivery contact\" countries=\"DE,AT,CH\" default-country=\"DE\" hint=\"We call only to confirm a delivery window\"></focsd-phone-field>\n  <focsd-phone-field label=\"Emergency contact\" country=\"IE\" readonly value=\"+353871234567\"></focsd-phone-field>\n</div>",
+      "a11y": ["A shorter list is quicker to search with a keyboard.", "A read-only field still shows its full international number."]
+    }
+  ],
+  "file-upload": [
+    {
+      "id": "states",
+      "title": "Required and invalid",
+      "summary": "`required` asks for a file and `error` says what went wrong.",
+      "html": "<div class=\"stack\">\n  <focsd-file-upload label=\"Signed contract\" accept=\".pdf\" required error=\"Attach the signed contract as a PDF.\" hint=\"PDF, up to 5 MB\"></focsd-file-upload>\n</div>",
+      "a11y": ["The error is described with the choose button.", "The hint states the type and size limits before anyone chooses a file."]
+    },
+    {
+      "id": "disabled",
+      "title": "Disabled",
+      "summary": "`disabled` blocks the drop zone and the choose button, with a hint saying why.",
+      "html": "<div class=\"stack\">\n  <focsd-file-upload label=\"Cover image\" accept=\"image/*\" disabled hint=\"Uploads are paused while the project is locked\"></focsd-file-upload>\n</div>",
+      "a11y": ["The choose button leaves the tab order."]
+    },
+    {
+      "id": "single-image",
+      "title": "Single image",
+      "summary": "Without `multiple`, one file replaces the previous one; `accept=\"image/*\"` filters the picker.",
+      "html": "<div class=\"stack\">\n  <focsd-file-upload label=\"Profile photo\" accept=\"image/png,image/jpeg\" max-size=\"2000000\" hint=\"JPG or PNG, up to 2 MB\"></focsd-file-upload>\n</div>",
+      "a11y": ["Files that are the wrong type or too large are reported in an alert region and never added."]
+    }
+  ],
+  "command": [
+    {
+      "id": "with-icons",
+      "title": "Icons and disabled items",
+      "summary": "`icon` on a `focsd-command-item` shows a mark and `disabled` dims an unavailable command.",
+      "html": "<focsd-button commandfor=\"command-with-icons-palette\" command=\"show-modal\">Open actions</focsd-button>\n<focsd-command id=\"command-with-icons-palette\" label=\"Document actions\">\n  <focsd-command-item value=\"duplicate\" group=\"Document\" icon=\"copy\">Duplicate document</focsd-command-item>\n  <focsd-command-item value=\"export\" group=\"Document\" icon=\"external\" shortcut=\"E\">Export as PDF</focsd-command-item>\n  <focsd-command-item value=\"publish\" group=\"Document\" icon=\"upload\" disabled>Publish (no changes to publish)</focsd-command-item>\n  <focsd-command-item value=\"share\" group=\"Sharing\" icon=\"user\">Copy share link</focsd-command-item>\n</focsd-command>",
+      "a11y": [
+        "Disabled commands are skipped by the arrow keys and announced as unavailable.",
+        "Icons are decorative; each command is named by its text."
+      ]
+    }
+  ],
+  "date-field": [
+    {
+      "id": "states",
+      "title": "Invalid and read-only",
+      "summary": "`error` reports a date the field cannot accept; `readonly` shows a fixed date.",
+      "html": "<div class=\"stack\">\n  <focsd-date-field label=\"Invoice date\" name=\"invoice-date\" value=\"2026-11-30\" locale=\"en-US\" min=\"2026-12-01\" error=\"Invoice dates start on December 1.\"></focsd-date-field>\n  <focsd-date-field label=\"Signed on\" name=\"signed-on\" value=\"2026-06-02\" locale=\"en-US\" readonly></focsd-date-field>\n</div>",
+      "a11y": ["The error is described with the group of segments.", "Read-only segments stay focusable so the date can be read."]
+    }
+  ],
+  "listbox": [
+    {
+      "id": "states",
+      "title": "Required, invalid and disabled",
+      "summary": "`error` explains a missing choice; `disabled` locks the list.",
+      "html": "<div class=\"stack\">\n  <focsd-listbox label=\"Plan\" name=\"plan\" required error=\"Choose a plan to continue.\">\n    <focsd-option value=\"free\">Free</focsd-option>\n    <focsd-option value=\"team\">Team</focsd-option>\n    <focsd-option value=\"business\">Business</focsd-option>\n  </focsd-listbox>\n  <focsd-listbox label=\"Region\" name=\"region\" value=\"eu\" disabled hint=\"Set when the workspace was created\">\n    <focsd-option value=\"eu\">Europe</focsd-option>\n    <focsd-option value=\"us\">United States</focsd-option>\n  </focsd-listbox>\n</div>",
+      "a11y": ["The error is read with the listbox when it gets focus.", "Disabled options and lists are announced as unavailable."]
+    }
+  ],
+  "date-time-picker": [
+    {
+      "id": "states",
+      "title": "Invalid and disabled",
+      "summary": "`error` reports an unavailable slot; `disabled` locks the whole field.",
+      "html": "<div class=\"stack\">\n  <focsd-date-time-picker label=\"Delivery slot\" name=\"slot\" value=\"2026-03-16T21:00\" max=\"2026-03-16T18:00\" hour-cycle=\"h23\" error=\"Deliveries end at 18:00. Choose an earlier time.\"></focsd-date-time-picker>\n  <focsd-date-time-picker label=\"Published at\" name=\"published\" value=\"2026-03-10T09:00\" hour-cycle=\"h23\" disabled hint=\"Set when the article went live\"></focsd-date-time-picker>\n</div>",
+      "a11y": ["The error is described with the group, so it is read when focus enters it."]
+    },
+    {
+      "id": "twelve-hour",
+      "title": "12-hour clock and locale",
+      "summary": "`hour-cycle=\"h12\"` with `locale` shows AM/PM and a US date order.",
+      "html": "<div class=\"stack\">\n  <focsd-date-time-picker label=\"Appointment\" name=\"appointment\" value=\"2026-04-02T14:15\" locale=\"en-US\" hour-cycle=\"h12\" step=\"15\"></focsd-date-time-picker>\n</div>",
+      "a11y": ["The time field adds an \"AM/PM\" spinbutton.", "The form value is still 24-hour `YYYY-MM-DDTHH:mm`."]
+    }
+  ],
+  "swatch-picker": [
+    {
+      "id": "states",
+      "title": "Required and disabled",
+      "summary": "`error` says a color must be chosen; `disabled` locks the choice.",
+      "html": "<div class=\"stack\">\n  <focsd-swatch-picker label=\"Calendar color\" name=\"calendar-color\" required swatches=\"#0a5e73,#b45309,#7c2d12\" error=\"Choose a color for this calendar.\"></focsd-swatch-picker>\n  <focsd-swatch-picker label=\"Team color\" name=\"team-color\" value=\"#2e8b57\" swatches=\"#2e8b57,#123456\" disabled hint=\"Set by the team owner\"></focsd-swatch-picker>\n</div>",
+      "a11y": ["Swatches are a radio group, so the error is read with the group name.", "The checked swatch shows a mark, not color alone."]
+    }
+  ],
+  "masonry": [
+    {
+      "id": "columns",
+      "title": "Fixed columns and balanced order",
+      "summary": "`columns` sets the column count and `order=\"balanced\"` packs cards into the shortest column.",
+      "html": "<focsd-masonry columns=\"2\" order=\"balanced\" gap=\"1rem\">\n  <focsd-card><p>Short tip.</p></focsd-card>\n  <focsd-card><p>A longer card describing how a team can set up a shared board, name its columns and review it every week.</p></focsd-card>\n  <focsd-card><p>A medium card about keyboard shortcuts.</p></focsd-card>\n  <focsd-card><p>Another short tip.</p></focsd-card>\n</focsd-masonry>",
+      "a11y": ["Balanced order can separate neighbors from the reading order, so use it for cards that need no sequence."]
+    }
+  ],
+  "tree": [
+    {
+      "id": "icons-disabled",
+      "title": "Icons and a disabled item",
+      "summary": "`icon` marks each item and `disabled` shows an item that cannot be opened.",
+      "html": "<focsd-tree label=\"Workspace\">\n  <focsd-tree-item label=\"Documents\" value=\"documents\" icon=\"inbox\" expanded>\n    <focsd-tree-item label=\"Budget 2027.xlsx\" value=\"documents/budget\" icon=\"edit\"></focsd-tree-item>\n    <focsd-tree-item label=\"Contracts\" value=\"documents/contracts\" icon=\"inbox\" disabled></focsd-tree-item>\n  </focsd-tree-item>\n  <focsd-tree-item label=\"Photos\" value=\"photos\" icon=\"star\"></focsd-tree-item>\n</focsd-tree>",
+      "a11y": [
+        "Icons are decorative; each item is named by its label.",
+        "Disabled items are announced as unavailable and skipped by the arrow keys."
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "id": "tones",
+      "title": "Tones and icons",
+      "summary": "`tone` colors the marker and `icon` adds a mark, so each event type is distinct.",
+      "html": "<focsd-timeline>\n  <focsd-timeline-item datetime=\"2026-11-02\" heading=\"Deploy started\" tone=\"info\" icon=\"info\">Version 2.4 went to the staging cluster.</focsd-timeline-item>\n  <focsd-timeline-item datetime=\"2026-11-02T14:20\" heading=\"Checks failed\" tone=\"critical\" icon=\"alert-circle\">Two accessibility checks failed on the billing page.</focsd-timeline-item>\n  <focsd-timeline-item datetime=\"2026-11-03\" heading=\"Deploy finished\" tone=\"positive\" icon=\"check\">All checks passed after the fix.</focsd-timeline-item>\n</focsd-timeline>",
+      "a11y": [
+        "Markers are decorative; the heading carries the meaning, so tone is never the only signal.",
+        "Each `<time datetime>` is machine-readable."
+      ]
+    }
+  ],
+  "empty-state": [
+    {
+      "id": "filtered",
+      "title": "No results",
+      "summary": "A short message with one action fits a search that found nothing.",
+      "html": "<focsd-empty-state headline=\"No invoices match your filters\" icon=\"search\" level=\"3\">\n  <p>Try a wider date range or remove a filter.</p>\n  <focsd-button slot=\"actions\" variant=\"action\">Clear filters</focsd-button>\n</focsd-empty-state>",
+      "a11y": ["`level` keeps the heading order right inside a page that already has headings.", "The action names the outcome."]
+    }
+  ],
+  "code": [
+    {
+      "id": "multi-line",
+      "title": "Multi-line config",
+      "summary": "A longer block scrolls inside a focusable region.",
+      "html": "<div class=\"stack\"><focsd-code label=\"Theme tokens\" language=\"css\">:root {\n  --focsd-color-accent: #0a5e73;\n  --focsd-radius-md: 0.5rem;\n  --focsd-space-4: 1rem;\n}</focsd-code></div>",
+      "a11y": ["The scroll region is labeled and focusable, so long lines can be reached by keyboard."]
+    }
+  ],
+  "scroll-area": [
+    {
+      "id": "tall",
+      "title": "Taller region",
+      "summary": "`max-block-size` sets how much shows before scrolling begins.",
+      "html": "<focsd-scroll-area label=\"Meeting notes\" max-block-size=\"9rem\">\n  <p>Mon: Agreed to freeze the release branch on Friday.</p>\n  <p>Tue: Design review moved to Thursday at 10:00.</p>\n  <p>Wed: Support reported two issues with CSV export.</p>\n  <p>Thu: Accessibility audit passed with no blockers.</p>\n  <p>Fri: Release 2.4 shipped.</p>\n</focsd-scroll-area>",
+      "a11y": ["The label names the region, so people know what the scroll stop contains."]
+    }
+  ],
+  "carousel": [
+    {
+      "id": "autoplay",
+      "title": "Autoplay with controls",
+      "summary": "`autoplay` rotates the slides and shows a Stop control.",
+      "html": "<focsd-carousel label=\"Customer stories\" autoplay>\n  <focsd-carousel-slide><p>A clinic cut booking errors in half.</p></focsd-carousel-slide>\n  <focsd-carousel-slide><p>A school moved its forms to keyboard-first inputs.</p></focsd-carousel-slide>\n  <focsd-carousel-slide><p>A city library redesigned its catalog search.</p></focsd-carousel-slide>\n</focsd-carousel>",
+      "a11y": [
+        "Rotation pauses on hover and focus, and starts paused under reduced motion (WCAG 2.2.2).",
+        "Slide changes are not announced while it rotates."
+      ]
+    }
+  ],
+  "dialog": [
+    {
+      "id": "required-choice",
+      "title": "Required choice",
+      "summary": "`no-close` and `closedby=\"none\"` make the dialog answerable only through its actions.",
+      "html": "<focsd-button commandfor=\"dialog-required-choice-dlg\" command=\"show-modal\">Choose a plan</focsd-button>\n<focsd-dialog id=\"dialog-required-choice-dlg\" headline=\"Pick a plan to continue\" no-close closedby=\"none\">\n  <p>Your trial ended on November 28. Choose a plan to keep editing the 14 shared documents.</p>\n  <focsd-button slot=\"actions\" data-dialog-close value=\"team\" data-autofocus>Continue with Team</focsd-button>\n  <focsd-button slot=\"actions\" variant=\"action\" data-dialog-close value=\"business\">Continue with Business</focsd-button>\n</focsd-dialog>",
+      "a11y": [
+        "Escape and the close button are both off, so every exit is a visible action.",
+        "Use this only when the person must decide; otherwise keep the default close path.",
+        "`data-autofocus` puts focus on the safest action."
+      ]
+    },
+    {
+      "id": "backdrop-dismiss",
+      "title": "Closes on backdrop click",
+      "summary": "`closedby=\"any\"` lets a click outside the dialog dismiss it, as well as Escape.",
+      "html": "<focsd-button commandfor=\"dialog-backdrop-dismiss-dlg\" command=\"show-modal\">View shortcuts</focsd-button>\n<focsd-dialog id=\"dialog-backdrop-dismiss-dlg\" headline=\"Keyboard shortcuts\" closedby=\"any\">\n  <p>Press Shift+? anywhere in the workspace to open this list again.</p>\n  <focsd-button slot=\"actions\" data-dialog-close value=\"done\" variant=\"action\">Back to the workspace</focsd-button>\n</focsd-dialog>",
+      "a11y": [
+        "Suits low-stakes, read-only content; a backdrop click should never lose typed input.",
+        "Escape and the close button still work."
+      ]
+    }
+  ],
+  "alert-dialog": [
+    {
+      "id": "neutral-confirm",
+      "title": "Non-destructive confirmation",
+      "summary": "Use a regular action button when the decision is urgent but not destructive.",
+      "html": "<focsd-button commandfor=\"alert-dialog-neutral-confirm-dlg\" command=\"show-modal\">Publish report</focsd-button>\n<focsd-alert-dialog id=\"alert-dialog-neutral-confirm-dlg\" headline=\"Publish the Q3 report?\">\n  <p>All 42 people in the Finance workspace get an email with a link.</p>\n  <focsd-button slot=\"actions\" data-dialog-close value=\"cancel\" data-autofocus>Keep as draft</focsd-button>\n  <focsd-button slot=\"actions\" variant=\"action\" data-dialog-close value=\"publish\">Publish and notify 42 people</focsd-button>\n</focsd-alert-dialog>",
+      "a11y": [
+        "The role stays `alertdialog` so the body is read on open.",
+        "Focus starts on the least risky action through `data-autofocus`."
+      ]
+    }
+  ],
+  "drawer": [
+    {
+      "id": "bottom-edge",
+      "title": "Opens from the bottom edge",
+      "summary": "`placement=\"bottom\"` suits short actions on narrow screens.",
+      "html": "<focsd-button commandfor=\"drawer-bottom-edge-dlg\" command=\"show-modal\">Share file</focsd-button>\n<focsd-drawer id=\"drawer-bottom-edge-dlg\" headline=\"Share report-q3.pdf\" placement=\"bottom\">\n  <focsd-text-field label=\"Email address\" type=\"email\"></focsd-text-field>\n  <focsd-button slot=\"actions\" data-dialog-close value=\"cancel\">Cancel</focsd-button>\n  <focsd-button slot=\"actions\" data-dialog-close value=\"send\" variant=\"action\">Send link</focsd-button>\n</focsd-drawer>",
+      "a11y": ["The field keeps a visible label inside the drawer.", "Escape and the close button return focus to the opener."]
+    }
+  ],
+  "popover": [
+    {
+      "id": "below-trigger",
+      "title": "Opens below the trigger",
+      "summary": "`placement=\"bottom\"` places the panel under its trigger; the panel can hold a labeled field.",
+      "html": "<focsd-popover label=\"Rename project\" placement=\"bottom\" closable>\n  <focsd-button slot=\"trigger\">Rename</focsd-button>\n  <focsd-text-field label=\"Project name\" value=\"Atlas\"></focsd-text-field>\n  <focsd-button variant=\"action\">Save name</focsd-button>\n</focsd-popover>",
+      "a11y": ["`label` names the panel for screen readers.", "`closable` adds a Close button, so Escape is not the only way out."]
+    }
+  ],
+  "hover-card": [
+    {
+      "id": "slow-open",
+      "title": "Slower open, below the trigger",
+      "summary": "`placement=\"bottom\"`, `open-delay` and `close-delay` keep the card from flashing while the pointer passes.",
+      "html": "<p>Assigned to\n  <focsd-hover-card placement=\"bottom\" open-delay=\"600\" close-delay=\"300\">\n    <a slot=\"trigger\" href=\"#\">Amara Okafor</a>\n    <focsd-avatar name=\"Amara Okafor\"></focsd-avatar>\n    <span>Design lead, Lagos. Last active today.</span>\n  </focsd-hover-card>\n</p>",
+      "a11y": ["The card also opens on keyboard focus of the trigger.", "Never put the only copy of important information in a hover card."]
+    }
+  ],
+  "bottom-sheet": [
+    {
+      "id": "persistent",
+      "title": "Persistent sheet",
+      "summary": "`persistent` stops Escape, backdrop clicks and downward drags from closing the sheet; only its actions do.",
+      "html": "<focsd-button commandfor=\"bottom-sheet-persistent-dlg\" command=\"show-modal\">Review changes</focsd-button>\n<focsd-bottom-sheet id=\"bottom-sheet-persistent-dlg\" label=\"Review changes\" persistent>\n  <div class=\"stack\">\n    <p>You changed 6 settings. Apply them to all 3 workspaces?</p>\n    <focsd-button data-dialog-close value=\"discard\">Discard changes</focsd-button>\n    <focsd-button data-dialog-close value=\"apply\" variant=\"action\">Apply to 3 workspaces</focsd-button>\n  </div>\n</focsd-bottom-sheet>",
+      "a11y": [
+        "The sheet keeps a named Close button, so closing never needs a drag.",
+        "Keep `persistent` for decisions that must not be dismissed by accident."
+      ]
+    }
+  ],
+  "tooltip": [
+    {
+      "id": "below-instant",
+      "title": "Below, no delay",
+      "summary": "`placement=\"bottom\"` and `delay=\"0\"` show the tip at once, under the trigger.",
+      "html": "<focsd-tooltip text=\"Shortcut: Shift+R\" placement=\"bottom\" delay=\"0\">\n  <focsd-button>Refresh data</focsd-button>\n</focsd-tooltip>",
+      "a11y": [
+        "The trigger keeps its own visible name; the tip is its description.",
+        "The tip stays open while hovered and closes on Escape."
+      ]
+    }
+  ],
+  "menu": [
+    {
+      "id": "with-icons",
+      "title": "Icon-only trigger with icons",
+      "summary": "An icon button can be the trigger, and each item takes an `icon`.",
+      "html": "<focsd-menu label=\"File options\">\n  <focsd-icon-button slot=\"trigger\" icon=\"settings\" label=\"File options\"></focsd-icon-button>\n  <focsd-menu-item value=\"copy\" icon=\"copy\">Copy link</focsd-menu-item>\n  <focsd-menu-item value=\"edit\" icon=\"edit\">Rename</focsd-menu-item>\n  <focsd-menu-item value=\"delete\" variant=\"critical\">Move to trash</focsd-menu-item>\n</focsd-menu>",
+      "a11y": [
+        "The icon button needs its own `label`; icons on items are decorative.",
+        "Arrow keys move through items; Escape closes the menu."
+      ]
+    }
+  ],
+  "accordion": [
+    {
+      "id": "multiple-open",
+      "title": "Several panels open",
+      "summary": "`multiple` lets more than one item stay open; `level` sets the heading level.",
+      "html": "<div class=\"full\"><focsd-accordion multiple>\n  <focsd-accordion-item heading=\"Shipping\" level=\"2\" open><p>Orders ship within 2 business days.</p></focsd-accordion-item>\n  <focsd-accordion-item heading=\"Returns\" level=\"2\" open><p>Return items within 30 days for a refund.</p></focsd-accordion-item>\n  <focsd-accordion-item heading=\"Warranty\" level=\"2\"><p>Every device carries a 2-year warranty.</p></focsd-accordion-item>\n</focsd-accordion></div>",
+      "a11y": ["Pick `level` so the headings continue the page outline.", "Each button reports `aria-expanded`."]
+    }
+  ],
+  "disclosure": [
+    {
+      "id": "exclusive-group",
+      "title": "Exclusive group",
+      "summary": "Disclosures that share a `name` open one at a time, like `<details name>`.",
+      "html": "<div class=\"stack\">\n  <focsd-disclosure summary=\"What is included?\" name=\"disclosure-exclusive-group\" open><p>Unlimited projects and 10 seats.</p></focsd-disclosure>\n  <focsd-disclosure summary=\"Can I change plans?\" name=\"disclosure-exclusive-group\"><p>Yes. Changes apply on your next billing date.</p></focsd-disclosure>\n  <focsd-disclosure summary=\"How do I cancel?\" name=\"disclosure-exclusive-group\"><p>Open Billing and choose Cancel plan.</p></focsd-disclosure>\n</div>",
+      "a11y": ["Opening one closes the others in the group.", "Each summary is a real button with `aria-expanded`."]
+    },
+    {
+      "id": "disabled",
+      "title": "Disabled",
+      "summary": "`disabled` blocks toggling while the summary stays readable.",
+      "html": "<focsd-disclosure summary=\"Audit log (Business plan)\" disabled><p>Every change, with who made it and when.</p></focsd-disclosure>",
+      "a11y": ["Say why it is unavailable in the summary text, not only through the dimmed style."]
+    }
+  ],
+  "toggletip": [
+    {
+      "id": "side-placement",
+      "title": "Open to the side",
+      "summary": "`placement=\"right\"` and `\"left\"` open the note beside the button.",
+      "html": "<p>\n  Seats\n  <focsd-toggletip label=\"About seats\" placement=\"right\">Each member uses one seat. Guests are free.</focsd-toggletip>\n</p>\n<p>\n  Region\n  <focsd-toggletip label=\"About regions\" placement=\"bottom\">Data stays in the region you pick when you create the workspace.</focsd-toggletip>\n</p>",
+      "a11y": [
+        "The sides are physical, so `left` stays left in right-to-left text.",
+        "`label` gives each button a name that says what it explains."
+      ]
+    }
+  ],
+  "tabs": [
+    {
+      "id": "with-icons",
+      "title": "Tabs with icons",
+      "summary": "`icon` adds a glyph before each tab label.",
+      "html": "<div class=\"full\"><focsd-tabs label=\"Account\">\n  <focsd-tab icon=\"user\">Profile</focsd-tab>\n  <focsd-tab icon=\"settings\">Preferences</focsd-tab>\n  <focsd-tab icon=\"star\">Favorites</focsd-tab>\n  <focsd-tab-panel><p>Your name, photo and email address.</p></focsd-tab-panel>\n  <focsd-tab-panel><p>Language, time zone and notification settings.</p></focsd-tab-panel>\n  <focsd-tab-panel><p>Projects you starred appear here.</p></focsd-tab-panel>\n</focsd-tabs></div>",
+      "a11y": ["Icons are decorative; the text names each tab."]
+    }
+  ],
+  "breadcrumb": [
+    {
+      "id": "with-icon-long",
+      "title": "Home icon and long labels",
+      "summary": "`icon` on the first item and long labels show how the trail wraps.",
+      "html": "<focsd-breadcrumb label=\"You are here\">\n  <focsd-breadcrumb-item href=\"#\" icon=\"home\">Home</focsd-breadcrumb-item>\n  <focsd-breadcrumb-item href=\"#\">Customer research archive</focsd-breadcrumb-item>\n  <focsd-breadcrumb-item href=\"#\">2026 interview recordings</focsd-breadcrumb-item>\n  <focsd-breadcrumb-item current>Onboarding study, round two</focsd-breadcrumb-item>\n</focsd-breadcrumb>",
+      "a11y": [
+        "`current` marks the last item with `aria-current=\"page\"`.",
+        "Keep the icon paired with text so the first link has a name."
+      ]
+    }
+  ],
+  "pagination": [
+    {
+      "id": "link-mode",
+      "title": "Links with wider range",
+      "summary": "`href` with `{page}` renders real links; `siblings` shows more numbers around the current page.",
+      "html": "<focsd-pagination total=\"40\" page=\"20\" siblings=\"2\" href=\"?page={page}\" label=\"Search results\"></focsd-pagination>",
+      "a11y": [
+        "Links work without script, open in new tabs and are announced as links.",
+        "`label` distinguishes this control from other navigation."
+      ]
+    }
+  ],
+  "nav-menu": [
+    {
+      "id": "vertical",
+      "title": "Vertical orientation",
+      "summary": "`orientation=\"vertical\"` stacks the items for a side panel.",
+      "html": "<focsd-nav-menu label=\"Help center\" orientation=\"vertical\">\n  <focsd-nav-item href=\"#\" current>Getting started</focsd-nav-item>\n  <focsd-nav-item label=\"Billing\">\n    <a href=\"#\">Invoices</a>\n    <a href=\"#\">Payment methods</a>\n  </focsd-nav-item>\n  <focsd-nav-item href=\"#\">Contact support</focsd-nav-item>\n</focsd-nav-menu>",
+      "a11y": ["Submenu buttons report `aria-expanded`.", "`current` marks the page with `aria-current`."]
+    }
+  ],
+  "sidebar": [
+    {
+      "id": "collapsed",
+      "title": "Collapsed to icons",
+      "summary": "`collapsed` shows only the icons; each item still keeps its text name.",
+      "html": "<focsd-sidebar label=\"Workspace\" collapsed>\n  <focsd-sidebar-item href=\"#\" icon=\"home\" current>Overview</focsd-sidebar-item>\n  <focsd-sidebar-item href=\"#\" icon=\"inbox\">Inbox</focsd-sidebar-item>\n  <focsd-sidebar-item href=\"#\" icon=\"user\">Members</focsd-sidebar-item>\n</focsd-sidebar>",
+      "a11y": [
+        "The toggle button reports whether the sidebar is collapsed.",
+        "Names stay available to screen readers while hidden visually."
+      ]
+    }
+  ],
+  "menubar": [
+    {
+      "id": "icons-disabled",
+      "title": "Icons and a disabled item",
+      "summary": "Menu items take an `icon`, and `disabled` items stay visible but inert.",
+      "html": "<focsd-menubar label=\"Document\">\n  <focsd-menubar-item label=\"File\">\n    <focsd-menu-item value=\"edit\" icon=\"edit\">Rename</focsd-menu-item>\n    <focsd-menu-item value=\"copy\" icon=\"copy\">Make a copy</focsd-menu-item>\n    <focsd-menu-item value=\"export\" disabled>Export (needs a paid plan)</focsd-menu-item>\n  </focsd-menubar-item>\n  <focsd-menubar-item label=\"Help\">\n    <focsd-menu-item value=\"shortcuts\">Keyboard shortcuts</focsd-menu-item>\n  </focsd-menubar-item>\n</focsd-menubar>",
+      "a11y": ["Left and Right Arrow move between menus; Down Arrow opens one.", "Explain why an item is disabled in its text."]
+    }
+  ],
+  "stepper": [
+    {
+      "id": "five-steps",
+      "title": "Five steps, long labels",
+      "summary": "A longer flow with `current=\"3\"`; earlier steps are marked complete.",
+      "html": "<focsd-stepper label=\"Application progress\" current=\"3\">\n  <focsd-step>Personal details</focsd-step>\n  <focsd-step>Work history</focsd-step>\n  <focsd-step>Portfolio upload</focsd-step>\n  <focsd-step>References</focsd-step>\n  <focsd-step>Review and send</focsd-step>\n</focsd-stepper>",
+      "a11y": ["Progress is exposed through the list and `aria-current=\"step\"`, not color alone."]
+    }
+  ],
+  "header": [
+    {
+      "id": "always-compact",
+      "title": "Always compact",
+      "summary": "A very large `collapse-below` keeps the menu button visible, and `menu-label` names it.",
+      "html": "<focsd-header collapse-below=\"9999\" menu-label=\"Site menu\">\n  <strong slot=\"brand\">Northwind</strong>\n  <focsd-nav-menu label=\"Main\">\n    <focsd-nav-item href=\"#\" current>Home</focsd-nav-item>\n    <focsd-nav-item href=\"#\">Pricing</focsd-nav-item>\n    <focsd-nav-item href=\"#\">Contact</focsd-nav-item>\n  </focsd-nav-menu>\n  <focsd-button slot=\"actions\" variant=\"action\">Sign in</focsd-button>\n</focsd-header>",
+      "a11y": ["The menu button reports `aria-expanded` and `aria-controls`.", "Give `menu-label` a name that says what the menu holds."]
+    }
+  ],
+  "footer": [
+    {
+      "id": "minimal",
+      "title": "Legal row only",
+      "summary": "A footer needs no link sections when it only carries legal text.",
+      "html": "<focsd-footer>\n  <small slot=\"legal\">© 2026 Northwind Ltd. All rights reserved.</small>\n  <a slot=\"legal\" href=\"#\">Terms</a>\n  <a slot=\"legal\" href=\"#\">Privacy</a>\n</focsd-footer>",
+      "a11y": ["The footer is a `contentinfo` landmark only once per page."]
+    }
+  ],
+  "app-shell": [
+    {
+      "id": "compact-drawer",
+      "title": "Sidebar in a drawer",
+      "summary": "A large `collapse-below` forces the compact layout, where the sidebar opens as a drawer named by `nav-label`.",
+      "html": "<focsd-app-shell nav-label=\"Workspace menu\" collapse-below=\"9999\">\n  <focsd-header slot=\"header\" collapse-below=\"0\"><a href=\"#\" slot=\"brand\">Northwind</a></focsd-header>\n  <focsd-sidebar slot=\"sidebar\" label=\"Workspace\">\n    <focsd-sidebar-item href=\"#\" icon=\"home\" current>Projects</focsd-sidebar-item>\n    <focsd-sidebar-item href=\"#\" icon=\"settings\">Settings</focsd-sidebar-item>\n  </focsd-sidebar>\n  <h2>Projects</h2>\n  <p>Twelve projects, three due this week.</p>\n</focsd-app-shell>",
+      "a11y": [
+        "The drawer traps focus and returns it to the menu button on close.",
+        "A skip link to the main region comes first in the tab order."
+      ]
+    }
+  ],
+  "table-of-contents": [
+    {
+      "id": "top-level-only",
+      "title": "Top-level headings only",
+      "summary": "`levels=\"2\"` lists only h2 headings, and `label` names the navigation.",
+      "html": "<focsd-table-of-contents for=\"#table-of-contents-top-level-only-doc\" levels=\"2\" label=\"In this guide\"></focsd-table-of-contents>\n<article id=\"table-of-contents-top-level-only-doc\">\n  <h2>Install</h2>\n  <p>Add the package to your project.</p>\n  <h3>With npm</h3>\n  <p>Run npm install @focsd-dev/components.</p>\n  <h2>Usage</h2>\n  <p>Write the elements in your HTML.</p>\n</article>",
+      "a11y": [
+        "The section in view gets `aria-current`.",
+        "Give each page region its own `label` when there are several tables of contents."
+      ]
+    }
+  ],
+  "dock": [
+    {
+      "id": "icons-only",
+      "title": "Icons only",
+      "summary": "`label-display=\"hidden\"` hides the text but keeps it as the accessible name.",
+      "html": "<focsd-dock label=\"View mode\" label-display=\"hidden\" value=\"grid\">\n  <focsd-dock-item value=\"grid\" icon=\"menu\">Grid view</focsd-dock-item>\n  <focsd-dock-item value=\"search\" icon=\"search\">Search view</focsd-dock-item>\n  <focsd-dock-item value=\"favorites\" icon=\"star\">Favorites</focsd-dock-item>\n</focsd-dock>",
+      "a11y": ["Item text stays in the accessibility tree.", "Consider a tooltip when icons are not obvious."]
+    },
+    {
+      "id": "disabled-item",
+      "title": "Disabled item and read-only",
+      "summary": "`disabled` on one item, and `readonly` on the whole dock.",
+      "html": "<div class=\"stack\">\n  <focsd-dock label=\"Sort by\" value=\"date\">\n    <focsd-dock-item value=\"date\" icon=\"calendar\">Date</focsd-dock-item>\n    <focsd-dock-item value=\"name\" icon=\"edit\">Name</focsd-dock-item>\n    <focsd-dock-item value=\"rating\" icon=\"star\" disabled>Rating (unavailable)</focsd-dock-item>\n  </focsd-dock>\n  <focsd-dock label=\"Current view\" value=\"date\" readonly>\n    <focsd-dock-item value=\"date\" icon=\"calendar\">Date</focsd-dock-item>\n    <focsd-dock-item value=\"name\" icon=\"edit\">Name</focsd-dock-item>\n  </focsd-dock>\n</div>",
+      "a11y": ["Read-only keeps the value visible and focusable but not changeable."]
+    }
+  ]
+}

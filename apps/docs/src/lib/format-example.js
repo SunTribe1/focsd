@@ -18,3 +18,37 @@ export async function formatExampleHtml(html) {
     return html;
   }
 }
+
+/** Prettier settings shared by every snippet the gallery drawer shows (it fits about 100 columns). */
+const SNIPPET = { printWidth: 90, singleQuote: true, htmlWhitespaceSensitivity: 'css', bracketSameLine: true };
+
+/**
+ * Formats code with one Prettier parser, at build time; on any failure the code is returned as written.
+ * @param {string} code
+ * @param {string} parser
+ */
+async function formatWith(code, parser) {
+  try {
+    return (await format(code, { ...SNIPPET, parser })).trimEnd();
+  } catch {
+    return code;
+  }
+}
+
+/**
+ * Formats the framework usage snippets for the gallery drawer, so long one-line tags break one
+ * attribute per line instead of scrolling sideways. Angular's template part is formatted with the
+ * Angular template parser; Svelte has no parser here, so its markup keeps the formatted element.
+ * @param {{ html: string, react: string, vue: string, angular: string, svelte: string }} usage
+ */
+export async function formatUsage(usage) {
+  const [head, template] = usage.angular.split('// template\n');
+
+  return {
+    html: await formatWith(usage.html, 'html'),
+    react: await formatWith(usage.react, 'babel'),
+    vue: await formatWith(usage.vue, 'vue'),
+    angular: template === undefined ? usage.angular : `${head}// template\n${await formatWith(template, 'angular')}`,
+    svelte: usage.svelte,
+  };
+}

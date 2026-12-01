@@ -1,0 +1,414 @@
+---
+import { galleryScripts } from '../../data/gallery.js';
+---
+
+<focsd-drawer class="gd-drawer" data-gd-drawer headline="Code">
+  <div class="gd-body" data-gd-body></div>
+</focsd-drawer>
+
+<script type="application/json" id="gd-scripts" set:html={JSON.stringify(galleryScripts).replaceAll('<', '\\u003c')} />
+<script>
+  type Drawer = HTMLElement & { headline: string; open: boolean; show(opener?: HTMLElement): void; requestClose(): void };
+
+  const drawer = document.querySelector<Drawer>('[data-gd-drawer]');
+  const body = drawer?.querySelector<HTMLElement>('[data-gd-body]');
+  const HASH = '#code-';
+
+  /** Scripts of the live examples, by key; parsed once, run on each stamp. */
+  const scripts: Record<string, string> = (() => {
+    try {
+      return JSON.parse(document.getElementById('gd-scripts')?.textContent ?? '{}');
+    } catch {
+      return {};
+    }
+  })();
+
+  const codeButton = (slug: string) => document.querySelector<HTMLElement>(`[data-gp-code="${CSS.escape(slug)}"]`);
+
+  /** Replace the URL's hash without a jump or a history entry. */
+  const setHash = (hash: string) => {
+    if (location.hash === hash) return;
+    history.replaceState(history.state, '', `${location.pathname}${location.search}${hash}`);
+  };
+
+  /**
+   * Each component's drawer content is its own small page (/gallery/<slug>/), fetched on first use
+   * and kept for the visit, so the gallery itself stays light.
+   */
+  const fragments = new Map<string, Promise<string>>();
+
+  const fragmentFor = (slug: string) => {
+    let pending = fragments.get(slug);
+
+    if (!pending) {
+      pending = fetch(`/gallery/${encodeURIComponent(slug)}/`).then((response) => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+        return response.text();
+      });
+      // A failed load is tried again next time.
+      pending.catch(() => fragments.delete(slug));
+      fragments.set(slug, pending);
+    }
+
+    return pending;
+  };
+
+  /** Shown in place of the content when it could not be loaded. */
+  const failure = (slug: string) => {
+    const note = document.createElement('p');
+    const link = document.createElement('a');
+    link.href = `/components/${encodeURIComponent(slug)}/`;
+    link.textContent = 'open the component page';
+    note.append('The code could not be loaded. Check your connection, or ', link, '.');
+
+    return note;
+  };
+
+  /**
+   * Packages kept out of the components bundle (see Register.astro): the gallery page may not have
+   * loaded them, so drawer content that uses one loads it.
+   */
+  const LAZY_PACKAGES: [string, () => Promise<void>][] = [
+    ['focsd-rich-text', () => import('@focsd-dev/editor').then(() => undefined)],
+    ['focsd-chart, focsd-sparkline, focsd-gauge', () => import('@focsd-dev/charts').then(() => undefined)],
+    [
+      'focsd-chat-thread, focsd-chat-message, focsd-composer, focsd-streaming-text, focsd-tool-call, focsd-reasoning, focsd-prompt-suggestions, focsd-message-actions, focsd-attachment-tile, focsd-source-chip, focsd-file-changes',
+      () => import('@focsd-dev/ai').then(() => undefined),
+    ],
+  ];
+
+  const loadPackagesFor = (root: ParentNode) => {
+    for (const [selector, load] of LAZY_PACKAGES) {
+      if (root.querySelector(selector)) load().catch(() => {});
+    }
+  };
+
+  /** Put a component's content in the drawer and run its examples' scripts. */
+  const stamp = (html: string) => {
+    if (!body) return;
+    // Parsed through a template: scripts in it never run; the examples' own scripts run below.
+    const template = document.createElement('template');
+    template.innerHTML = html;
+    body.replaceChildren(template.content);
+    loadPackagesFor(body);
+
+    for (const frame of body.querySelectorAll('iframe')) {
+      frame.addEventListener('load', () => frame.setAttribute('data-loaded', ''), { once: true });
+    }
+
+    for (const preview of body.querySelectorAll<HTMLElement>('[data-gd-run]')) {
+      const code = scripts[preview.dataset.gdRun ?? ''];
+
+      if (!code) continue;
+      const script = document.createElement('script');
+      script.type = 'module';
+      script.textContent = code;
+      preview.after(script);
+    }
+  };
+
+  let current = '';
+
+  const cardName = (slug: string) =>
+    document.querySelector(`[data-gp-card="${CSS.escape(slug)}"] .gp-name`)?.textContent?.trim() ?? slug;
+
+  /** How long the drawer waits for its content before opening with a skeleton instead. */
+  const SKELETON_DELAY = 120;
+
+  /** Placeholder content in the drawer's layout: title line, demo box, tabs and code lines. */
+  const skeleton = () => {
+    const wrap = document.createElement('div');
+    wrap.className = 'gd gd-loading';
+    wrap.innerHTML =
+      '<focsd-skeleton lines="2"></focsd-skeleton><focsd-skeleton shape="rect"></focsd-skeleton>' +
+      '<focsd-skeleton lines="1"></focsd-skeleton><focsd-skeleton lines="6"></focsd-skeleton>';
+
+    return wrap;
+  };
+
+  /** Open the drawer (once), titled for `slug`, with focus returning to its Code button on close. */
+  const reveal = (slug: string, opener?: HTMLElement | null) => {
+    if (!drawer) return;
+    drawer.headline = cardName(slug);
+
+    if (!drawer.open) drawer.show(opener ?? codeButton(slug) ?? undefined);
+  };
+
+  const openFor = async (slug: string, opener?: HTMLElement | null) => {
+    if (!drawer || !body) return;
+    current = slug;
+
+    // Content usually arrives at once (it is prefetched); on a slow network the drawer opens with a
+    // skeleton rather than leaving the click without a response.
+    const slow = window.setTimeout(() => {
+      if (current !== slug) return;
+      body.replaceChildren(skeleton());
+      body.setAttribute('aria-busy', 'true');
+      reveal(slug, opener);
+    }, SKELETON_DELAY);
+
+    try {
+      const html = await fragmentFor(slug);
+
+      // Another component was chosen while this one loaded.
+      if (current !== slug) return;
+      stamp(html);
+    } catch {
+      if (current !== slug) return;
+      body.replaceChildren(failure(slug));
+    } finally {
+      clearTimeout(slow);
+    }
+
+    body.removeAttribute('aria-busy');
+    reveal(slug, opener);
+    body.scrollTo?.({ top: 0 });
+    setHash(`${HASH}${slug}`);
+  };
+
+  // Start loading as soon as a Code button is pointed at or focused, so the drawer opens at once.
+  const prefetch = (event: Event) => {
+    const { target } = event;
+    const slug = target instanceof Element ? target.closest<HTMLElement>('[data-gp-code]')?.dataset.gpCode : undefined;
+
+    if (slug) fragmentFor(slug).catch(() => {});
+  };
+
+  document.addEventListener('pointerover', prefetch);
+
+  document.addEventListener('focusin', prefetch);
+
+  /**
+   * Cards on screen fetch their drawer content while the browser is idle (about 2.4 KB each), so a
+   * click opens the drawer without waiting on the network. Data savers and slow connections skip it.
+   */
+  type NetworkInfo = { saveData?: boolean; effectiveType?: string };
+
+  // SAFETY: navigator.connection is the Network Information API; it is optional and only read here.
+  const connection = (navigator as Navigator & { connection?: NetworkInfo }).connection;
+
+  const thrifty = connection?.saveData === true || /(^|-)2g$/.test(connection?.effectiveType ?? '');
+
+  const whenIdle = (task: () => void) =>
+    'requestIdleCallback' in window ? requestIdleCallback(task, { timeout: 2000 }) : setTimeout(task, 300);
+
+  if (!thrifty && 'IntersectionObserver' in window) {
+    const seen = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const slug = entry.isIntersecting && entry.target instanceof HTMLElement ? entry.target.dataset.gpCode : undefined;
+
+          if (!slug) continue;
+          seen.unobserve(entry.target);
+          whenIdle(() => fragmentFor(slug).catch(() => {}));
+        }
+      },
+      { rootMargin: '200px' },
+    );
+
+    whenIdle(() => {
+      for (const button of document.querySelectorAll('[data-gp-code]')) seen.observe(button);
+    });
+  }
+
+  /**
+   * Copy buttons of the highlighted code blocks. Their own script only loads on pages that render a
+   * code block, which the gallery does not, so the drawer handles them: the button carries the code
+   * with line breaks stored as U+007F, and a polite live region next to it says it worked.
+   */
+  body?.addEventListener('click', async (event) => {
+    const { target } = event;
+    const button = target instanceof Element ? target.closest<HTMLButtonElement>('.expressive-code .copy button') : null;
+
+    if (!button?.dataset.code) return;
+    const live = button.parentElement?.querySelector('[aria-live]');
+
+    try {
+      await navigator.clipboard.writeText(button.dataset.code.replaceAll('\u007f', '\n'));
+
+      if (live) live.textContent = button.dataset.copied ?? 'Copied!';
+    } catch {
+      if (live) live.textContent = 'Copy failed. Select the code and copy it.';
+    }
+
+    setTimeout(() => {
+      if (live) live.textContent = '';
+    }, 2000);
+  });
+
+  const fromHash = () => (location.hash.startsWith(HASH) ? decodeURIComponent(location.hash.slice(HASH.length)) : '');
+
+  document.addEventListener('click', (event) => {
+    const { target } = event;
+    const button = target instanceof Element ? target.closest<HTMLElement>('[data-gp-code]') : null;
+
+    if (button?.dataset.gpCode) openFor(button.dataset.gpCode, button);
+  });
+
+  drawer?.addEventListener('close', () => {
+    current = '';
+
+    if (location.hash.startsWith(HASH)) setHash('');
+    // Only one live example at a time: the content goes with the drawer.
+    body?.replaceChildren();
+  });
+
+  const syncHash = () => {
+    const slug = fromHash();
+
+    if (slug && slug !== current) openFor(slug);
+    else if (!slug && current) drawer?.requestClose();
+  };
+
+  addEventListener('hashchange', syncHash);
+
+  customElements.whenDefined('focsd-drawer').then(syncHash);
+</script>
+
+<style is:global>
+  /* The drawer is a top-layer dialog: keep its host out of the stage's grid flow. */
+  .gd-drawer {
+    position: absolute;
+  }
+  .gd-drawer::part(dialog) {
+    inline-size: min(68rem, 100%);
+    max-inline-size: 100%;
+  }
+  .gd {
+    /* Contains the visually hidden table caption (position: absolute), which otherwise escapes the
+       body's scroll area and makes the whole drawer scroll as well. */
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--focsd-space-4);
+    min-inline-size: 0;
+    font-family: var(--focsd-font-sans);
+    font-size: var(--focsd-text-body-size);
+    line-height: var(--focsd-text-body-line-height);
+  }
+  .gd > * {
+    margin: 0;
+    min-inline-size: 0;
+  }
+  .gd-lede {
+    color: var(--focsd-ink-muted);
+  }
+  .gd-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--focsd-space-2);
+    padding: 0;
+    list-style: none;
+    font-size: var(--focsd-text-small-size);
+  }
+  .gd-meta li {
+    margin: 0;
+    padding: 2px var(--focsd-space-2);
+    border: var(--focsd-border-width) solid var(--focsd-edge-quiet);
+    border-radius: var(--focsd-radius-tag);
+  }
+  .gd a {
+    color: var(--focsd-route);
+  }
+  .gd code {
+    font-family: var(--focsd-font-mono);
+    font-size: 0.875em;
+    overflow-wrap: anywhere;
+  }
+  .gd-h {
+    margin-block-start: var(--focsd-space-3) !important;
+    color: var(--focsd-ink);
+    font-size: var(--focsd-text-subheading-size, 1.375rem);
+  }
+  .gd-count {
+    color: var(--focsd-ink-muted);
+    font-family: var(--focsd-font-mono);
+    font-size: var(--focsd-text-small-size);
+    font-weight: normal;
+  }
+  .gd-demo {
+    overflow: hidden;
+    border: var(--focsd-border-width) solid var(--focsd-edge-quiet);
+    border-radius: var(--focsd-radius-surface);
+  }
+  .gd-preview.focsd-example-preview {
+    min-block-size: 8rem;
+    padding: var(--focsd-space-5) var(--focsd-space-4);
+  }
+  /* Until the framed example loads, a pulsing placeholder; the loaded page paints over it. */
+  .gd-frame {
+    display: block;
+    inline-size: 100%;
+    block-size: 20rem;
+    border: 0;
+    background: var(--focsd-surface-sunk);
+    animation: gd-frame-loading 1.6s var(--focsd-ease-move) infinite;
+  }
+  .gd-frame[data-loaded] {
+    background: var(--focsd-surface);
+    animation: none;
+  }
+  @keyframes gd-frame-loading {
+    50% {
+      background-color: var(--focsd-surface);
+    }
+  }
+  .gd-loading focsd-skeleton[shape="rect"]::part(skeleton) {
+    block-size: 12rem;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .gd-frame {
+      animation: none;
+    }
+  }
+  .gd-tabs focsd-tab-panel {
+    padding-block-start: var(--focsd-space-3);
+  }
+  .gd-variant {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--focsd-space-3);
+    padding-block-start: var(--focsd-space-4);
+    border-block-start: var(--focsd-border-width) solid var(--focsd-edge-quiet);
+  }
+  .gd-variant > * {
+    margin: 0;
+  }
+  .gd-variant-title {
+    color: var(--focsd-ink);
+    font-size: var(--focsd-text-body-size);
+    font-weight: var(--focsd-text-label-weight);
+  }
+  .gd-variant-summary {
+    color: var(--focsd-ink-muted);
+    font-size: var(--focsd-text-small-size);
+  }
+  .gd-table-wrap {
+    overflow-x: auto;
+  }
+  .gd-table {
+    display: table;
+    inline-size: 100%;
+    border-collapse: collapse;
+    font-size: var(--focsd-text-small-size);
+  }
+  .gd-table :is(th, td) {
+    padding: var(--focsd-space-2);
+    border: 0;
+    border-block-end: var(--focsd-border-width) solid var(--focsd-edge-quiet);
+    text-align: start;
+    vertical-align: top;
+  }
+  .gd-table thead th {
+    color: var(--focsd-ink-muted);
+    font-weight: var(--focsd-text-label-weight);
+  }
+  .gd-table tbody th {
+    font-weight: normal;
+  }
+  .gd-note {
+    font-size: var(--focsd-text-small-size);
+  }
+</style>

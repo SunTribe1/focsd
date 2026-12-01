@@ -1,24 +1,30 @@
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { dirname, join } from 'node:path';
 import { expect, test } from './fixtures/test.js';
-import * as lucide from 'lucide';
-import { generateLucidePaths, LUCIDE_NAMES } from '../../../packages/primitives/scripts/build-icons.mjs';
+import { generateTablerPaths, TABLER_NAMES } from '../../../packages/primitives/scripts/build-icons.mjs';
+
+const require = createRequire(new URL('../../../packages/primitives/package.json', import.meta.url));
+const tablerDir = join(dirname(require.resolve('@tabler/icons/package.json')), 'icons/outline');
 
 const ATTRS =
   'xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
 
-const toMarkup = ([tag, attrs]) =>
-  `<${tag} ${Object.entries(attrs)
-    .map(([k, v]) => `${k}="${v}"`)
-    .join(' ')}/>`;
+/** Tabler's own file, drawn in black (its bounding-box path has stroke="none"). */
+const tablerMarkup = (tablerName) =>
+  readFileSync(join(tablerDir, `${tablerName}.svg`), 'utf8')
+    .replace(/<svg\b[^>]*>/, `<svg ${ATTRS}>`)
+    .replaceAll('currentColor', 'black');
 
-test('default icons draw exactly what Lucide draws', async ({ page, browserName }) => {
+test('default icons draw exactly what Tabler draws', async ({ page, browserName }) => {
   test.skip(browserName !== 'chromium', 'Geometry check: one engine is enough');
-  const paths = await generateLucidePaths();
+  const paths = generateTablerPaths();
 
-  const pairs = Object.entries(LUCIDE_NAMES).map(([name, lucideName]) => {
-    const node = lucide[lucideName][0] === 'svg' ? lucide[lucideName][2] : lucide[lucideName];
-
-    return { name, ours: `<svg ${ATTRS}><path d="${paths[name]}"/></svg>`, theirs: `<svg ${ATTRS}>${node.map(toMarkup).join('')}</svg>` };
-  });
+  const pairs = Object.entries(TABLER_NAMES).map(([name, tablerName]) => ({
+    name,
+    ours: `<svg ${ATTRS}><path d="${paths[name]}"/></svg>`,
+    theirs: tablerMarkup(tablerName),
+  }));
 
   await page.goto('/icons.html');
 

@@ -17,8 +17,8 @@ import { ArrivalAnnouncer, badgeText, cleanNotifications, isoTime, unreadIds } f
 /** The attributes a slotted notification is read from. */
 const ITEM_ATTRIBUTES = ['id', 'title', 'body', 'time', 'read', 'href', 'tone'];
 
-/** The "bell" icon, drawn inline: the default icon set has no bell. From Lucide icons, ISC License, Copyright (c) 2026 Lucide Icons and Contributors (some derived from Feather, MIT, Copyright (c) 2013-present Cole Bemis); full text in LICENSE-lucide.txt in this package. */
-const BELL = html`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" part="icon"><path d="M10.268 21a2 2 0 0 0 3.464 0M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"></path></svg>`;
+/** The "bell" icon, drawn inline: the default icon set has no bell. From Tabler Icons, MIT License, Copyright (c) 2020-2026 Paweł Kuna; full text in LICENSE-tabler.txt in this package. */
+const BELL = html`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" part="icon"><path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2-3v-3a7 7 0 0 1 4-6M9 17v1a3 3 0 0 0 6 0v-1"></path></svg>`;
 
 /** The tones that say so with a shape and a word: the icon, and the term read before the title. */
 const TONES = /** @type {const} */ ({

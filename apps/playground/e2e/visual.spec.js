@@ -7,10 +7,11 @@ import { addThemeInitScript, expectTheme } from './fixtures/axe.js';
 // system (e2e/__screenshots__/<platform>/). Update after an intended visual change with:
 //   pnpm exec playwright test --project=visual --update-snapshots
 // ai.html streams on a timer: ai-visual.spec.js covers its states instead.
+// autoloader.html defines its elements on demand, after load: autoloader.spec.js covers it.
 // Linux baselines (used by CI) come from the "Update visual baselines" workflow.
 
 const PAGES = readdirSync(new URL('..', import.meta.url))
-  .filter((f) => f.endsWith('.html') && !['ssr.html', 'ai.html'].includes(f))
+  .filter((f) => f.endsWith('.html') && !['ssr.html', 'ai.html', 'autoloader.html'].includes(f))
   .toSorted();
 
 test.use({ contextOptions: { reducedMotion: 'reduce' } });

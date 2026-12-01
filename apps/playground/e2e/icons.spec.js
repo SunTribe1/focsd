@@ -82,7 +82,7 @@ test('slotted content replaces the icon in focsd-icon, icon button and disclosur
 test('system icons can be overridden one at a time and reset', async ({ page }) => {
   // A system `x` drawn inside a component: the combobox's clear button.
   const close = page.locator('#i-combo [part~="clear"] svg');
-  await expect(close.locator('path')).toHaveAttribute('d', 'M18 6 6 18M6 6l12 12');
+  await expect(close.locator('path')).toHaveAttribute('d', 'M18 6l-12 12M6 6l12 12');
   await page.evaluate(() => window.focsd.setSystemIcons({ x: '<svg data-custom viewBox="0 0 10 10"><path d="M1 1l8 8"/></svg>' }));
   await expect(close).toHaveAttribute('data-custom');
   await expect(close).toHaveAttribute('part', /icon/);
@@ -90,7 +90,7 @@ test('system icons can be overridden one at a time and reset', async ({ page }) 
   await expect(close).toHaveAttribute('stroke', 'currentColor');
   await expect(close.locator('path')).toHaveCount(2);
   await page.evaluate(() => window.focsd.resetSystemIcons());
-  await expect(close.locator('path')).toHaveAttribute('d', 'M18 6 6 18M6 6l12 12');
+  await expect(close.locator('path')).toHaveAttribute('d', 'M18 6l-12 12M6 6l12 12');
   expect(await page.evaluate(() => window.focsd.systemIconNames.includes('x'))).toBe(true);
 });
 

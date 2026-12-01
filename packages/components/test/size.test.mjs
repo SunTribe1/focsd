@@ -22,9 +22,9 @@ const KB = 1024;
 describe('bundle size budgets (gzip, Lit included)', () => {
   // F5: 14315 B with minified CSS under 14 KB; 14409 B with CSS as written, so raised to the next 0.25 KB.
   // 2026-11-27: `icon="name"` on buttons brings the icon registry and built-in paths: 18142 B, so
-  // 18.25 KB (accepted by the owner, 2026-11-27). 2026-11-27, 1.0 review items (signature terms in the shared table, strict index checks): 18772 B, so 18.35 KB.
-  it('a single button costs no more than 18.35 KB', async () => {
-    expect(await gzipSize(`${dist}focsd-button.js`)).toBeLessThanOrEqual(18.35 * KB);
+  // 2026-12-01, wave 22 (range slider, banner, countdown, activity feed: four terms in the shared table, owner raised budgets): 18815 B, so 18.45 KB. 18.25 KB (accepted by the owner, 2026-11-27). 2026-11-27, 1.0 review items (signature terms in the shared table, strict index checks): 18772 B, so 18.35 KB.
+  it('a single button costs no more than 18.45 KB', async () => {
+    expect(await gzipSize(`${dist}focsd-button.js`)).toBeLessThanOrEqual(18.45 * KB);
   });
 
   it('every single-component module stays under 32 KB', async () => {
@@ -61,7 +61,7 @@ describe('bundle size budgets (gzip, Lit included)', () => {
 // re-based to the new measure + 25 %; the other rows still pass with their headroom and are unchanged.
 const BUDGETS = {
   // 14a-9: measured 1.7 KB (1756 B); 14c-8: 2050 B after the 14a review fixes, so raised to 2.25 KB (ruling)
-  'focsd-field.js': 2.3 * KB, // 2026-11-27, 1.0 review items (signature terms in the shared table, strict index checks): 2349 B
+  'focsd-field.js': 2.31 * KB, // 2026-12-01, Tabler icons: 2356 B (the shared icon paths compress 1 B differently next to the field); 2026-11-27, 1.0 review items (signature terms in the shared table, strict index checks): 2349 B
   'focsd-date-field.js': 3.5 * KB, // 14a-9: measured 1.6 KB (1663 B)
   'focsd-listbox.js': 3 * KB, // 14a-9: measured 2.0 KB (2098 B)
   'focsd-date-time-picker.js': 2.5 * KB, // 14a-9: measured 1.1 KB (1168 B)
@@ -70,7 +70,7 @@ const BUDGETS = {
   'focsd-split-button.js': 1.5 * KB, // 14b-10: measured 0.6 KB (565 B)
   'focsd-tour.js': 4 * KB, // 14b-10: measured 2.0 KB (2048 B)
   'focsd-toggletip.js': 1.5 * KB, // 14b-10: measured 0.5 KB (502 B)
-  'focsd-qr-code.js': 6.1 * KB, // encoder included; 14b-10: measured 5.4 KB (5525 B); 2026-11-27, 1.0 review items (signature terms in the shared table, strict index checks): 6207 B
+  'focsd-qr-code.js': 6.15 * KB, // 2026-12-01, wave 22 (range slider, banner, countdown, activity feed: four terms in the shared table, owner raised budgets): 6266 B; encoder included; 14b-10: measured 5.4 KB (5525 B); 2026-11-27, 1.0 review items (signature terms in the shared table, strict index checks): 6207 B
   'focsd-copy-button.js': 1.5 * KB, // 14b-10: measured 0.6 KB (643 B, the code block's use included)
   'focsd-loading-overlay.js': 1.5 * KB, // 14b-10: measured 0.5 KB (468 B)
   'focsd-format-number.js': 1.5 * KB, // 14b-10: measured 0.6 KB (635 B)
@@ -136,18 +136,18 @@ const TAG_INPUT_BASE = 21211;
 
 /** Upgrade budgets: growth of a host module over its gzip size before the upgrade (bytes). Ruling C13. */
 const GROWTH = {
-  'focsd-text-field.js': { base: TEXT_FIELD_BASE, budget: 3.2 * KB }, // 2026-11-27, 1.0 review items (signature terms in the shared table, strict index checks): +3251 B; 14.0 shared messages; 2026-11-26: +3074 B with the empty-label rule (no gap above a control without a label)
+  'focsd-text-field.js': { base: TEXT_FIELD_BASE, budget: 3.25 * KB }, // 2026-12-01, wave 22 (range slider, banner, countdown, activity feed: four terms in the shared table, owner raised budgets): +3295 B; 2026-11-27, 1.0 review items (signature terms in the shared table, strict index checks): +3251 B; 14.0 shared messages; 2026-11-26: +3074 B with the empty-label rule (no gap above a control without a label)
   // R13 refactor and the 14a-9 segment CSS extraction
-  'focsd-time-field.js': { base: TIME_FIELD_BASE, budget: 0.85 * KB }, // 2026-11-27, 1.0 review items (signature terms in the shared table, strict index checks): +853 B (date parts default to empty); 2026-11-26 size pass: +648 B, the built-in validation every form control gained (error-message, warning-pattern), +5%; // 14a-9: measured +207 B; 14a-10 M-6 (Arabic-Indic digits): +265 B; B14 m34 (the defineElement import, every module pays it): +326 B
+  'focsd-time-field.js': { base: TIME_FIELD_BASE, budget: 0.9 * KB }, // 2026-12-01, wave 22 (range slider, banner, countdown, activity feed: four terms in the shared table, owner raised budgets): +897 B; 2026-11-27, 1.0 review items (signature terms in the shared table, strict index checks): +853 B (date parts default to empty); 2026-11-26 size pass: +648 B, the built-in validation every form control gained (error-message, warning-pattern), +5%; // 14a-9: measured +207 B; 14a-10 M-6 (Arabic-Indic digits): +265 B; B14 m34 (the defineElement import, every module pays it): +326 B
   // U1 panes, with its part focsd-splitter-pane.js; raised from 2 KB after the 14c-3 review fixes (controller ruling)
-  'focsd-splitter.js': { base: SPLITTER_BASE, budget: 2.85 * KB }, // 2026-11-27, 1.0 review items (signature terms in the shared table, strict index checks): +2890 B (1 % / 10 % steps in both modes); 14c-8: measured +2331 B; 2026-11-26 size pass: +2696 B with the 2px line and grips, +5%
+  'focsd-splitter.js': { base: SPLITTER_BASE, budget: 2.9 * KB }, // 2026-12-01, wave 22 (range slider, banner, countdown, activity feed: four terms in the shared table, owner raised budgets): +2944 B; 2026-11-27, 1.0 review items (signature terms in the shared table, strict index checks): +2890 B (1 % / 10 % steps in both modes); 14c-8: measured +2331 B; 2026-11-26 size pass: +2696 B with the 2px line and grips, +5%
   'focsd-progress.js': { base: PROGRESS_BASE, budget: KB }, // U2 ring; 14c-8: measured +570 B
-  'focsd-badge.js': { base: BADGE_BASE, budget: 1.05 * KB }, // U3 indicator; 14c-8: measured +709 B; 2026-11-27, 1.0 review items (signature terms in the shared table, strict index checks): +1058 B
+  'focsd-badge.js': { base: BADGE_BASE, budget: 1.1 * KB }, // 2026-12-01, wave 22 (range slider, banner, countdown, activity feed: four terms in the shared table, owner raised budgets): +1102 B; U3 indicator; 14c-8: measured +709 B; 2026-11-27, 1.0 review items (signature terms in the shared table, strict index checks): +1058 B
   // U4 sortable: host code only; internal/sortable.js is an ALLOWANCES row (14c-7 ruling)
   'focsd-list.js': { base: LIST_BASE, budget: 2 * KB }, // with its part focsd-list-item.js; 14c-8: measured +737 B (with the item `label`)
   // 14c-8: measured +736 B; 2026-11-26 size pass: +1159 B with built-in validation, +5%. 2026-11-27: its
   // tags gained icons, sizes, category colors and a shared label reader: +1654 B, so 1.65 KB (accepted by the owner, 2026-11-27).
-  'focsd-tag-input.js': { base: TAG_INPUT_BASE, budget: 1.8 * KB }, // 2026-11-27, 1.0 review items (signature terms in the shared table, strict index checks): +1804 B
+  'focsd-tag-input.js': { base: TAG_INPUT_BASE, budget: 1.85 * KB }, // 2026-12-01, wave 22 (range slider, banner, countdown, activity feed: four terms in the shared table, owner raised budgets): +1848 B; 2026-11-27, 1.0 review items (signature terms in the shared table, strict index checks): +1804 B
 };
 
 const modules = () =>
@@ -190,7 +190,7 @@ async function gzipOf(source, ...excluded) {
 
 /** Shared bytes no marginal or growth measure sees, itemized. */
 const ALLOWANCES = {
-  'grip system icon': 0.25 * KB, // 14c-6: the grip path in internal/lucide-paths.js; measured 34 B
+  'grip system icon': 0.25 * KB, // 14c-6: the grip path in internal/tabler-paths.js; measured 34 B
   // 14c-7: internal/sortable.js, shared by focsd-list.js and focsd-tag-input.js; measured 2814 B alone.
   // 14c-9: re-measured as its own minified + gzipped file (the test below): 2856 B at 77f8736, 2853 B
   // after the review fixes; raised from 2.75 KB to the next 0.25 KB, guarded on its own now.
@@ -262,6 +262,26 @@ it('the lazily loaded icon sanitizer stays under 1.75 KB', async () => {
 
   expect(lazy).toBeGreaterThan(0);
   expect(lazy).toBeLessThanOrEqual(LAZY_LIMIT);
+});
+
+/**
+ * The autoloader alone (src/autoloader.js): its loader map, observer and warnings, without the element modules
+ * it imports on demand, which stay `import('./focsd-x.js')` calls as in a page without a build step. A bundler
+ * adds a content hash to each chunk name, so its map is about 1 KB larger. 2026-12-01: measured 1965 B, of which
+ * the map of 141 rows is about 1.2 KB, so 2 KB (each new element adds about 9 B).
+ */
+const AUTOLOADER_LIMIT = 2 * KB;
+
+/** Leaves the element modules out of the build as external imports. */
+const elementModulesExternal = {
+  name: 'element-modules-external',
+  setup(b) {
+    b.onResolve({ filter: /^\.\/focsd-[a-z-]+\.js$/ }, (args) => ({ path: args.path, external: true }));
+  },
+};
+
+it('the autoloader without the elements stays under 2 KB', async () => {
+  expect(await initialGzipSize(build, `${dist}autoloader.js`, [elementModulesExternal])).toBeLessThanOrEqual(AUTOLOADER_LIMIT);
 });
 
 /** Rows whose element needs a part module to work: the budget covers both, so the rows add up to what a page pays (wave 21 review M10). */

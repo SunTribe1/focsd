@@ -30,7 +30,13 @@ export async function gzipSizes(build, entry, plugins = []) {
 
   const outputs = /** @type {import('esbuild').Metafile} */ (result.metafile).outputs;
   const byPath = new Map(result.outputFiles.map((f) => [f.path, f.contents]));
-  const entryOut = Object.keys(outputs).find((p) => outputs[p].entryPoint);
+
+  // Lazily imported modules are entry points too (their own chunks), so match the entry by path.
+  const entryOut = Object.keys(outputs).find((p) => {
+    const entryPoint = outputs[p].entryPoint;
+
+    return entryPoint !== undefined && resolve(process.cwd(), entryPoint) === resolve(entry);
+  });
 
   if (!entryOut) throw new Error(`no entry chunk for ${entry}`);
 

@@ -1,6 +1,6 @@
 import { css, noChange, svg } from 'lit';
 import { AsyncDirective, directive } from 'lit/async-directive.js';
-import { lucidePaths } from './lucide-paths.js';
+import { tablerPaths } from './tabler-paths.js';
 import { finish, SVG_NS } from './icon-svg.js';
 import { warnOnce } from './warn.js';
 
@@ -9,7 +9,7 @@ import { warnOnce } from './warn.js';
  *
  * - `registerIconLibrary(name, { resolve, mutate })`: `resolve(iconName)` returns SVG markup, a URL
  *   (fetched once; `url#id` renders a sprite `<use>`), an SVGElement, null, or a Promise of these.
- * - `setDefaultIconLibrary(name)`: the library `<focsd-icon name>` uses (initially `default`: Lucide icons).
+ * - `setDefaultIconLibrary(name)`: the library `<focsd-icon name>` uses (initially `default`: Tabler icons).
  * - `setSystemIcons(record)`: override some or all of the icons components draw internally, by
  *   system name, with markup, an SVGElement or `{ library, name }`. The rest keep ours.
  *
@@ -28,8 +28,8 @@ import { warnOnce } from './warn.js';
  * @typedef {IconRequest & { part: string }} IconSpec
  */
 
-/** The default icon set (Lucide, ISC: see lucide-paths.js), as one path per icon, by system name. */
-export const iconPaths = lucidePaths;
+/** The default icon set (Tabler Icons, MIT: see tabler-paths.js), as one path per icon, by system name. */
+export const iconPaths = tablerPaths;
 
 /**
  * The same paths, indexable by any name.
@@ -460,7 +460,7 @@ export function resetSystemIcons() {
 }
 
 /**
- * Libraries of stroke path data (`d` strings) drawn by Focsd itself: the built-in `default` (Lucide)
+ * Libraries of stroke path data (`d` strings) drawn by Focsd itself: the built-in `default` (Tabler)
  * and the editor's toolbar icons. Path data only ever becomes the `d` attribute of a <path> we
  * create, so these skip the sanitizer and never load it (quality B11).
  * @type {WeakSet<IconLibrary>}

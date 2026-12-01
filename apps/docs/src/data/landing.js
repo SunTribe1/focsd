@@ -7,7 +7,7 @@ import { components } from './catalogue.js';
 import vesperLight from '../vesper-light.json' with { type: 'json' };
 import { readRepoJson, readRepoText } from '../lib/repo.js';
 
-/** Built components in docs/components-catalogue.md (DESIGN.md: "128 components"). */
+/** Built components in docs/components-catalogue.md (DESIGN.md: "132 components"). */
 export const COMPONENT_COUNT = components.length;
 
 /** The brand presets, in the order @focsd-dev/tokens lists them. */

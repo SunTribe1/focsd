@@ -1,0 +1,52 @@
+---
+import { iconPaths } from '@focsd-dev/primitives/internal';
+import Register from './Register.astro';
+
+const names = Object.keys(iconPaths);
+---
+
+<Register />
+<ul class="focsd-icon-grid not-content" aria-label={`${names.length} built-in icons`}>
+  {names.map((name) => (
+    <li>
+      <focsd-icon name={name} />
+      <code>{name}</code>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .focsd-icon-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+    gap: var(--focsd-space-2);
+    margin-block: var(--focsd-space-4) 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .focsd-icon-grid li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--focsd-space-2);
+    margin: 0;
+    padding: var(--focsd-space-4) var(--focsd-space-2) var(--focsd-space-3);
+    border: var(--focsd-border-width) solid var(--focsd-docs-card-border);
+    border-radius: var(--focsd-docs-card-radius);
+    background: var(--focsd-surface);
+    color: var(--focsd-ink);
+  }
+
+  .focsd-icon-grid focsd-icon {
+    font-size: 1.5rem;
+  }
+
+  .focsd-icon-grid code {
+    padding: 0;
+    background: none;
+    color: var(--focsd-ink-muted);
+    font-size: 0.8125rem;
+    overflow-wrap: anywhere;
+  }
+</style>

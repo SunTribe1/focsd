@@ -3,7 +3,8 @@ import sansLatin from '@focsd-dev/tokens/fonts/atkinson-hyperlegible-next-latin-
 import monoLatin from '@focsd-dev/tokens/fonts/atkinson-hyperlegible-mono-latin-wght-normal.woff2?url';
 import AgentTools from '../AgentTools.astro';
 import { components } from '../../data/catalogue.js';
-import { OG_IMAGE, REPO_URL, SITE } from '../../data/site.js';
+import { NPM_URL, OG_IMAGE, REPO_URL, SITE } from '../../data/site.js';
+import { homeStructuredData } from '../../lib/structured-data.js';
 
 interface Props {
   title: string;
@@ -14,25 +15,7 @@ const { title, description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const pages = JSON.stringify(components.map((c) => c.slug));
 
-const structuredData = JSON.stringify({
-  '@context': 'https://schema.org',
-  '@graph': [
-    { '@type': 'WebSite', name: 'Focsd', url: `${SITE}/`, description },
-    {
-      '@type': 'SoftwareSourceCode',
-      name: 'Focsd',
-      description,
-      url: `${SITE}/`,
-      codeRepository: REPO_URL,
-      license: 'https://opensource.org/license/mit',
-      programmingLanguage: ['JavaScript', 'TypeScript', 'CSS'],
-      runtimePlatform: 'Web browsers',
-      keywords: 'web components, design system, component library, UI library, framework agnostic, accessibility, WCAG 2.2, front end',
-      isAccessibleForFree: true,
-      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    },
-  ],
-});
+const structuredData = JSON.stringify(homeStructuredData({ site: SITE, repo: REPO_URL, npm: NPM_URL, description }));
 ---
 
 <meta charset="utf-8" />
@@ -46,6 +29,9 @@ const structuredData = JSON.stringify({
 <meta property="og:url" content={canonical} />
 <meta property="og:description" content={description} />
 <meta property="og:site_name" content="Focsd" />
+<meta property="og:locale" content="en" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
 <meta property="og:image" content={OG_IMAGE} />
 <meta property="og:image:alt" content="Focsd: free, accessible web components that work everywhere." />
 <meta name="twitter:card" content="summary_large_image" />

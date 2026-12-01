@@ -34,3 +34,6 @@ docs/design/
 docs/PLAN.md
 docs/LAUNCH.md
 docs/PRE-LAUNCH-CHECKLIST.md
+
+# Drafts from scripts/ai/gen-variants.mjs, reviewed before merge
+scripts/ai/out/

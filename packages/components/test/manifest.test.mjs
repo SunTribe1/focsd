@@ -85,6 +85,8 @@ const wave21a = ['focsd-segmented-control', 'focsd-segment', 'focsd-bottom-nav',
 
 const dock = ['focsd-dock', 'focsd-dock-item'];
 
+const wave22 = ['focsd-range-slider', 'focsd-banner', 'focsd-countdown', 'focsd-activity-feed', 'focsd-activity-item'];
+
 const wave21bcd = ['focsd-lightbox', 'focsd-image-compare', 'focsd-signature-pad', 'focsd-notification-center', 'focsd-notification'];
 
 describe('custom-elements.json', () => {
@@ -182,6 +184,7 @@ describe('custom-elements.json', () => {
         ...wave21a,
         ...wave21bcd,
         ...dock,
+        ...wave22,
       ].toSorted(),
     );
   });

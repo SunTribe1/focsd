@@ -16,7 +16,7 @@ packages/tokens/src/presets
 *.md
 *.mdx
 packages/tokens/src/floor.css
-packages/primitives/src/internal/lucide-paths.js
+packages/primitives/src/internal/tabler-paths.js
 apps/playground/e2e/fixtures/webmcp-polyfill.js
 packages/react/src/index.js
 packages/react/src/index.d.ts

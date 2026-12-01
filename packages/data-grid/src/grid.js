@@ -589,16 +589,35 @@ export class FocsdDataGrid extends EditingMixin(ApiMixin(GroupingMixin(FiltersMi
     if (pos === 0 && this.#onHeaderKey(event, col)) return;
 
     if (event.key === 'Enter' && displayRow?.type === 'row') {
-      /** @type {RowActivateDetail} */
-      const detail = { id: this.getRowId(displayRow.row), row: displayRow.row };
-
-      this.dispatchEvent(new CustomEvent('focsd-row-activate', { bubbles: true, detail }));
+      this.#activateRow(displayRow, pos, col);
 
       return;
     }
 
     this.#navigateKey(event, pos, col);
   };
+
+  /**
+   * Enter on a body row: a link cell (`display: 'link'`) follows its link, as the link is out of the
+   * tab order; any other cell fires `focsd-row-activate`.
+   * @param {DisplayRow & { type: 'row' }} displayRow
+   * @param {number} pos
+   * @param {number} col
+   */
+  #activateRow(displayRow, pos, col) {
+    const link = /** @type {HTMLElement | null} */ (this.renderRoot.querySelector(`[data-pos="${pos}:${col}"] [part~="cell-link"]`));
+
+    if (link) {
+      link.click();
+
+      return;
+    }
+
+    /** @type {RowActivateDetail} */
+    const detail = { id: this.getRowId(displayRow.row), row: displayRow.row };
+
+    this.dispatchEvent(new CustomEvent('focsd-row-activate', { bubbles: true, detail }));
+  }
 
   /**
    * Header-cell shortcuts: Enter sorts, Alt+ArrowDown / ContextMenu / Shift+F10 open the column menu.

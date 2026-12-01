@@ -1,6 +1,6 @@
 ---
 title: Keyboard shortcuts
-description: Register app-level shortcuts such as Ctrl or Command + K with registerShortcut(), without stealing keys from text fields, IME input or open dialogs, and list them in a help dialog.
+description: Register app shortcuts such as Ctrl or Command + K with registerShortcut(), without stealing keys from text fields or open dialogs, and list them.
 ---
 
 `registerShortcut()` and `listShortcuts()` in `@focsd-dev/primitives/utils` give an app one place to bind keyboard shortcuts that stay out of text fields, IME input and open dialogs. Apart from `focsd-command`'s `shortcut` attribute, no Focsd component binds app shortcuts for you, so this is how your app opens the command palette, starts a new item or shows a help dialog.

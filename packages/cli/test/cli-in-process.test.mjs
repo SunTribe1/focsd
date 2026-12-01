@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -42,7 +42,8 @@ describe('focsd init --agent (in process)', () => {
   it('writes the files, prints the connect lines, and skips them on a second run', async () => {
     const first = await run('init', '--agent');
     expect(first.code).toBe(0);
-    expect(first.out).toContain('✓ wrote AGENTS.md');
+    expect(first.out).toContain('✓ created AGENTS.md');
+    expect(first.out).toContain('✓ created CLAUDE.md');
     expect(first.out).toContain('claude mcp add --transport http focsd');
     expect(existsSync(join(root, '.claude/skills/focsd/SKILL.md'))).toBe(true);
     expect(existsSync(join(root, 'focsd.json'))).toBe(false);
@@ -51,7 +52,7 @@ describe('focsd init --agent (in process)', () => {
     stdout.length = 0;
     vi.resetModules();
     const second = await run('init', '--agent');
-    expect(second.out).toContain('skipped AGENTS.md (exists)');
+    expect(second.out).toContain('unchanged AGENTS.md');
     expect(readFileSync(join(root, 'AGENTS.md'), 'utf8')).toBe(text);
   });
 
@@ -59,6 +60,23 @@ describe('focsd init --agent (in process)', () => {
     const result = await run('init', '--agent', '--dir', 'x');
     expect(result.code).toBe(1);
     expect(result.err).toContain('--agent cannot be combined');
+  });
+});
+
+describe('focsd validate (in process)', () => {
+  it('sets exit code 1 on findings and 0 without', async () => {
+    writeFileSync(join(root, 'a.html'), '<a onclick="go()">Go</a>');
+    const found = await run('validate');
+    expect(found.code).toBe(1);
+    expect(found.out).toContain('a.html:1:1  focsd/anchor-button');
+
+    stdout.length = 0;
+    process.exitCode = undefined;
+    vi.resetModules();
+    writeFileSync(join(root, 'a.html'), '<focsd-link href="/">Go</focsd-link>');
+    const clean = await run('validate', 'a.html');
+    expect(clean.code).toBe(0);
+    expect(clean.out).toContain('✓ No hand-rolled UI found');
   });
 });
 

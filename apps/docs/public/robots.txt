@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+# HTML fragments the components gallery loads into its drawer: no <head>, not pages of their own.
+Disallow: /gallery/
 
 Sitemap: https://focsd.dev/sitemap-index.xml

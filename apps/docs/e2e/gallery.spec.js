@@ -71,6 +71,9 @@ test('a card opens its component page', async ({ page }) => {
 
 for (const scheme of ['dark', 'light']) {
   test(`no WCAG 2.2 AA violations, ${scheme} color scheme`, async ({ page }) => {
+    // Axe over all 132 live cards takes 12–16 s alone in Firefox and WebKit; under a full parallel run
+    // that can pass the default limit, so this one test gets the slow allowance.
+    test.slow();
     await page.emulateMedia({ colorScheme: scheme });
     await page.reload();
     await page.waitForFunction(() => customElements.get('focsd-button'));

@@ -1,56 +1,87 @@
 /**
- * Generates src/internal/lucide-paths.js: the default icon set, drawn from Lucide (ISC). Each icon
- * becomes one path `d` string under our system icon name, so the default library has no runtime
- * dependency and stays tree-shakable. Run after upgrading `lucide`:
+ * Generates src/internal/tabler-paths.js: the default icon set, drawn from Tabler Icons (MIT,
+ * outline set, 24×24, 2px stroke, round caps and joins). Each icon becomes one path `d` string under
+ * our system icon name, so the default library has no runtime dependency and stays tree-shakable.
+ * Run after upgrading `@tabler/icons`:
  *   node scripts/build-icons.mjs
+ *
+ * `TABLER_NAMES` maps each system icon name (the public names apps pass to `icon=` and
+ * `setSystemIcons`) to the Tabler icon drawn for it. `INLINE_ICONS` lists the Tabler icons copied
+ * inline elsewhere (icons a component draws that the system set lacks); the test checks every copy
+ * still matches this script's output.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-/** Our system icon name → Lucide icon name. */
-export const LUCIDE_NAMES = {
-  check: 'Check',
-  x: 'X',
-  'chevron-down': 'ChevronDown',
-  'chevron-up': 'ChevronUp',
-  'chevron-left': 'ChevronLeft',
-  'chevron-right': 'ChevronRight',
-  plus: 'Plus',
-  minus: 'Minus',
-  pipette: 'Pipette',
-  search: 'Search',
-  info: 'Info',
-  'alert-circle': 'CircleAlert',
-  'alert-triangle': 'TriangleAlert',
-  external: 'ExternalLink',
-  menu: 'Menu',
-  more: 'Ellipsis',
-  copy: 'Copy',
-  eye: 'Eye',
-  'eye-off': 'EyeOff',
-  calendar: 'Calendar',
-  upload: 'Upload',
-  trash: 'Trash2',
-  edit: 'Pencil',
-  'arrow-up': 'ArrowUp',
-  'arrow-down': 'ArrowDown',
-  'arrow-left': 'ArrowLeft',
-  'arrow-right': 'ArrowRight',
-  star: 'Star',
-  move: 'Move',
-  grip: 'GripVertical',
+/** Our system icon name → Tabler outline icon name. */
+export const TABLER_NAMES = {
+  check: 'check',
+  x: 'x',
+  'chevron-down': 'chevron-down',
+  'chevron-up': 'chevron-up',
+  'chevron-left': 'chevron-left',
+  'chevron-right': 'chevron-right',
+  plus: 'plus',
+  minus: 'minus',
+  pipette: 'color-picker',
+  search: 'search',
+  info: 'info-circle',
+  'alert-circle': 'alert-circle',
+  'alert-triangle': 'alert-triangle',
+  external: 'external-link',
+  menu: 'menu-2',
+  more: 'dots',
+  copy: 'copy',
+  eye: 'eye',
+  'eye-off': 'eye-off',
+  calendar: 'calendar',
+  upload: 'upload',
+  trash: 'trash',
+  edit: 'pencil',
+  'arrow-up': 'arrow-up',
+  'arrow-down': 'arrow-down',
+  'arrow-left': 'arrow-left',
+  'arrow-right': 'arrow-right',
+  star: 'star',
+  move: 'arrows-move',
+  grip: 'grip-vertical',
   // Navigation and app sections (review items 107 and 150).
-  home: 'House',
-  inbox: 'Inbox',
-  user: 'User',
-  users: 'Users',
-  package: 'Package',
-  settings: 'Settings',
+  home: 'home',
+  inbox: 'inbox',
+  user: 'user',
+  users: 'users',
+  package: 'package',
+  settings: 'settings',
 };
 
-const n = (v) => String(Number(v));
+/**
+ * Tabler icons copied inline, by file (relative to `packages/`) → key in that file → Tabler name.
+ * Copy the generated path for a key with `tablerPath(name)`.
+ */
+export const INLINE_ICONS = {
+  'primitives/src/display/stat-base.js': { up: 'arrow-up', down: 'arrow-down', flat: 'minus' },
+  'primitives/src/overlays/notification-center-base.js': { bell: 'bell' },
+  'primitives/src/display/theme-toggle-base.js': { light: 'sun', dark: 'moon', system: 'device-desktop', contrast: 'contrast' },
+  'ai/src/input-icons.js': { attach: 'paperclip', file: 'file', image: 'photo', stop: 'player-stop' },
+  'ai/src/message-actions.js': { retry: 'reload', up: 'thumb-up', down: 'thumb-down' },
+  'editor/src/toolbar.js': {
+    bold: 'bold',
+    italic: 'italic',
+    underline: 'underline',
+    strike: 'strikethrough',
+    code: 'code',
+    'heading-2': 'h-2',
+    'heading-3': 'h-3',
+    'bullet-list': 'list',
+    'numbered-list': 'list-numbers',
+    quote: 'blockquote',
+    link: 'link',
+    undo: 'arrow-back-up',
+    redo: 'arrow-forward-up',
+  },
+};
 
 /** A leading relative moveto becomes absolute (its implicit pairs stay relative), so paths can be joined. */
 function absoluteStart(d) {
@@ -64,102 +95,98 @@ function absoluteStart(d) {
   return /^[-\d.]/.test(rest) ? `M${x} ${y}l${rest}` : `M${x} ${y}${rest}`;
 }
 
+/** Shorter path data, same shape: no space before a minus sign or after a command letter. */
+const compact = (d) =>
+  d
+    .replaceAll(/\s+/g, ' ')
+    .replaceAll(/ ?([a-zA-Z]) ?/g, '$1')
+    .replaceAll(' -', '-')
+    .trim();
+
+/** Tabler's transparent 24×24 bounding box, drawn with `stroke="none"`: not part of the glyph. */
+const isBoundingBox = (attrs) => /\bstroke="none"/.test(attrs);
+
 /**
- * A polyline's or polygon's `points` as path data.
- * @param {string} points
- * @param {boolean} closed
+ * One outline SVG's drawing as a single path `d` string. Tabler's outline set draws everything with
+ * `<path>`; anything else is an error, so a format change in an upgrade cannot slip through.
+ * @param {string} source SVG markup.
  */
-function pointsPath(points, closed) {
-  // Lucide writes points as numbers separated by spaces and/or commas: pair them up.
-  const numbers = String(points)
-    .trim()
-    .split(/[\s,]+/)
-    .map(n);
+export function svgToPath(source) {
+  const body = source.replace(/^[\s\S]*?<svg\b[^>]*>/, '').replace(/<\/svg>\s*$/, '');
+  const parts = [];
 
-  const pairs = numbers.flatMap((value, i) => (i % 2 ? [] : [`${value} ${numbers[i + 1]}`]));
+  for (const [, tag, attrs] of body.matchAll(/<([a-z]+)\b([^>]*?)\/?>/g)) {
+    if (tag !== 'path') throw new Error(`build-icons: unsupported Tabler element <${tag}>`);
 
-  return `M${pairs.join('L')}${closed ? 'z' : ''}`;
-}
+    if (isBoundingBox(attrs)) continue;
+    const d = /\sd="([^"]*)"/.exec(attrs)?.[1];
 
-/** One Lucide element (`[tag, attrs]`) as path data. */
-export function nodeToPath([tag, a]) {
-  switch (tag) {
-    case 'path':
-      return absoluteStart(a.d);
-    case 'line':
-      return `M${n(a.x1)} ${n(a.y1)}L${n(a.x2)} ${n(a.y2)}`;
-    case 'circle': {
-      const r = Number(a.r);
-
-      return `M${n(a.cx - r)} ${n(a.cy)}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0-${2 * r} 0`;
-    }
-
-    case 'rect': {
-      const [x, y, w, h] = [a.x ?? 0, a.y ?? 0, a.width, a.height].map(Number);
-      const rx = Number(a.rx ?? a.ry ?? 0);
-      const ry = Number(a.ry ?? a.rx ?? 0);
-
-      if (!rx) return `M${x} ${y}h${w}v${h}h-${w}z`;
-
-      return (
-        `M${x + rx} ${y}h${w - 2 * rx}a${rx} ${ry} 0 0 1 ${rx} ${ry}v${h - 2 * ry}a${rx} ${ry} 0 0 1-${rx} ${ry}` +
-        `h-${w - 2 * rx}a${rx} ${ry} 0 0 1-${rx}-${ry}v-${h - 2 * ry}a${rx} ${ry} 0 0 1 ${rx}-${ry}z`
-      );
-    }
-
-    case 'polyline':
-    case 'polygon':
-      return pointsPath(a.points, tag === 'polygon');
-
-    default:
-      throw new Error(`build-icons: unsupported Lucide element <${tag}>`);
+    if (!d) throw new Error('build-icons: a Tabler <path> without d');
+    parts.push(absoluteStart(compact(d)));
   }
+
+  return parts.join('');
 }
 
-/** Every system icon as one path `d` string, from the installed `lucide` package. */
-export async function generateLucidePaths() {
-  const lucide = await import('lucide');
+const require = createRequire(import.meta.url);
+const tablerRoot = () => dirname(require.resolve('@tabler/icons/package.json'));
 
-  return Object.fromEntries(
-    Object.entries(LUCIDE_NAMES).map(([name, lucideName]) => {
-      let node = lucide[lucideName];
+/**
+ * A Tabler outline icon as one path `d` string. Tabler's `brand-*` icons draw third-party logos and
+ * trademarks, so they are refused: only generic icons ship.
+ * @param {string} name
+ */
+export function tablerPath(name) {
+  if (name.startsWith('brand-')) throw new Error(`build-icons: "${name}" is a brand logo; use a generic icon`);
+  let source;
 
-      if (!node) throw new Error(`build-icons: Lucide has no icon "${lucideName}"`);
+  try {
+    source = readFileSync(join(tablerRoot(), 'icons/outline', `${name}.svg`), 'utf8');
+  } catch {
+    throw new Error(`build-icons: Tabler has no outline icon "${name}"`);
+  }
 
-      if (node[0] === 'svg') node = node[2];
+  return svgToPath(source);
+}
 
-      return [name, node.map(nodeToPath).join('')];
-    }),
-  );
+/** Every system icon as one path `d` string, from the installed `@tabler/icons` package. */
+export function generateTablerPaths() {
+  return Object.fromEntries(Object.entries(TABLER_NAMES).map(([name, tablerName]) => [name, tablerPath(tablerName)]));
 }
 
 const here = dirname(fileURLToPath(import.meta.url));
 
-/** The file's source, with Lucide's license notice. */
-export async function lucidePathsSource() {
-  const require = createRequire(import.meta.url);
-  const pkgPath = require.resolve('lucide/package.json');
-  const { version } = JSON.parse(readFileSync(pkgPath, 'utf8'));
-  const license = readFileSync(join(dirname(pkgPath), 'LICENSE'), 'utf8').trim();
-  const paths = await generateLucidePaths();
+/** The file's source, with Tabler's license notice. */
+export function tablerPathsSource() {
+  const { version } = JSON.parse(readFileSync(join(tablerRoot(), 'package.json'), 'utf8'));
+  const license = readFileSync(join(tablerRoot(), 'LICENSE'), 'utf8').trim();
+  const paths = generateTablerPaths();
 
   const body = Object.entries(paths)
     .map(([name, d]) => `  ${JSON.stringify(name)}: ${JSON.stringify(d)},`)
     .join('\n');
 
-  return `// Generated by scripts/build-icons.mjs from lucide@${version}. Do not edit.
+  return `// Generated by scripts/build-icons.mjs from @tabler/icons@${version}. Do not edit.
 /*
+Tabler Icons (https://tabler.io/icons), outline set.
+
 ${license}
 */
 
-/** The default icon set: Lucide icons (24×24, 2px stroke, round caps), by system icon name. */
-export const lucidePaths = {
+/** The default icon set: Tabler icons (24×24, 2px stroke, round caps and joins), by system icon name. */
+export const tablerPaths = {
 ${body}
 };
 `;
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  writeFileSync(join(here, '../src/internal/lucide-paths.js'), await lucidePathsSource());
-  console.log('✓ wrote src/internal/lucide-paths.js');
+  writeFileSync(join(here, '../src/internal/tabler-paths.js'), tablerPathsSource());
+  console.log('✓ wrote src/internal/tabler-paths.js');
+
+  for (const [file, icons] of Object.entries(INLINE_ICONS)) {
+    console.log(`\n${file}:`);
+
+    for (const [key, name] of Object.entries(icons)) console.log(`  ${key} (${name}): ${tablerPath(name)}`);
+  }
 }

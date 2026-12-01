@@ -66,3 +66,17 @@ test('resetting the form while a combobox list is open closes it and restores th
   await expect(page.locator('#cr').getByRole('listbox')).toBeHidden();
   await expect(input).toHaveValue('Apple');
 });
+
+test('an error set in markup before the first render does not throw and marks the input invalid', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await openFromMinorsInputs(page);
+  await mount(
+    page,
+    '<focsd-combobox id="ce" label="Reviewer" required error="Choose a reviewer."><focsd-option value="p">Priya Raman</focsd-option></focsd-combobox>' +
+      '<focsd-multi-select id="me" label="Teams" error="Choose up to 2 teams."><focsd-option value="d">Design</focsd-option></focsd-multi-select>',
+  );
+  await expect(page.getByRole('combobox', { name: 'Reviewer' })).toHaveAttribute('aria-invalid', 'true');
+  await expect(page.locator('#me').getByRole('combobox')).toHaveAttribute('aria-invalid', 'true');
+  expect(errors).toEqual([]);
+});

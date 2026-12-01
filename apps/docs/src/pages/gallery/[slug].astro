@@ -1,0 +1,18 @@
+---
+import DrawerContent from '../../components/gallery/DrawerContent.astro';
+import { galleryEntries, type GalleryEntry } from '../../data/gallery.js';
+
+export const partial = true;
+
+interface Props {
+  entry: GalleryEntry;
+}
+
+export function getStaticPaths() {
+  return galleryEntries.map((entry) => ({ params: { slug: entry.slug }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+---
+
+<DrawerContent entry={entry} />

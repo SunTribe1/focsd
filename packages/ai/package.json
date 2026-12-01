@@ -15,6 +15,7 @@
   "keywords": [
     "a11y",
     "accessibility",
+    "accessible",
     "ai",
     "chat",
     "component-library",
@@ -73,7 +74,7 @@
     "vscode.css-custom-data.json",
     "vscode.html-custom-data.json",
     "web-types.json",
-    "LICENSE-lucide.txt"
+    "LICENSE-tabler.txt"
   ],
   "customElements": "custom-elements.json",
   "scripts": {
