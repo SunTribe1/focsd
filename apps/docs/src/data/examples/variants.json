@@ -1368,5 +1368,360 @@
       "html": "<div class=\"stack\">\n  <focsd-dock label=\"Sort by\" value=\"date\">\n    <focsd-dock-item value=\"date\" icon=\"calendar\">Date</focsd-dock-item>\n    <focsd-dock-item value=\"name\" icon=\"edit\">Name</focsd-dock-item>\n    <focsd-dock-item value=\"rating\" icon=\"star\" disabled>Rating (unavailable)</focsd-dock-item>\n  </focsd-dock>\n  <focsd-dock label=\"Current view\" value=\"date\" readonly>\n    <focsd-dock-item value=\"date\" icon=\"calendar\">Date</focsd-dock-item>\n    <focsd-dock-item value=\"name\" icon=\"edit\">Name</focsd-dock-item>\n  </focsd-dock>\n</div>",
       "a11y": ["Read-only keeps the value visible and focusable but not changeable."]
     }
+  ],
+  "visually-hidden": [
+    {
+      "id": "icon-only-link",
+      "title": "Name for an icon-only link",
+      "summary": "Hidden text inside a link gives an icon-only control its accessible name.",
+      "html": "<a href=\"#settings\"><focsd-icon name=\"settings\"></focsd-icon><focsd-visually-hidden>Account settings</focsd-visually-hidden></a>",
+      "a11y": [
+        "The icon is decorative, so the link is announced as \"Account settings, link\".",
+        "Sighted people see only the gear; keep the hidden text short and specific."
+      ]
+    },
+    {
+      "id": "table-context",
+      "title": "Context for repeated links",
+      "summary": "Repeated \"Edit\" links get the row name in hidden text, so each one is distinct out of context.",
+      "html": "<ul class=\"stack\">\n  <li>Amara Okafor <a href=\"#edit-amara\">Edit<focsd-visually-hidden> Amara Okafor</focsd-visually-hidden></a></li>\n  <li>Lukas Brandt <a href=\"#edit-lukas\">Edit<focsd-visually-hidden> Lukas Brandt</focsd-visually-hidden></a></li>\n  <li>Priya Raman <a href=\"#edit-priya\">Edit<focsd-visually-hidden> Priya Raman</focsd-visually-hidden></a></li>\n</ul>",
+      "a11y": [
+        "A links list in a screen reader shows \"Edit Amara Okafor\" and so on, not three identical \"Edit\" links.",
+        "The visible label still starts with \"Edit\", so voice control users can say what they see (WCAG 2.5.3)."
+      ]
+    },
+    {
+      "id": "unit-expansion",
+      "title": "Spelled-out abbreviations",
+      "summary": "Short visible units sit next to a full spoken form, hidden from view.",
+      "html": "<p>Upload limit: <span aria-hidden=\"true\">25 MB</span><focsd-visually-hidden>25 megabytes</focsd-visually-hidden> per file</p>",
+      "a11y": [
+        "Screen readers read \"25 megabytes\" instead of guessing at \"MB\"; the visible abbreviation is hidden from them so it is not read twice."
+      ]
+    }
+  ],
+  "icon": [
+    {
+      "id": "slotted-svg",
+      "title": "Your own SVG",
+      "summary": "Slotted markup replaces the built-in icon, and `label` still names it.",
+      "html": "<div class=\"row\">\n  <focsd-icon label=\"Pinned\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15 4.5 9 10.5l-4-1.5-1.5 1.5 9 9 1.5-1.5-1.5-4 6-6\"/><path d=\"M9 15l-4.5 4.5\"/></svg></focsd-icon>\n  <focsd-icon><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 3\"/></svg></focsd-icon>\n</div>",
+      "a11y": [
+        "The first icon has `label`, so it is `role=\"img\"` named \"Pinned\"; the second has none and is hidden from assistive technology."
+      ]
+    },
+    {
+      "id": "beside-text",
+      "title": "Next to visible text",
+      "summary": "Icons that sit beside a text label stay decorative, so the label is read once.",
+      "html": "<ul class=\"stack\">\n  <li><focsd-icon name=\"inbox\"></focsd-icon> Inbox (4)</li>\n  <li><focsd-icon name=\"star\"></focsd-icon> Starred</li>\n  <li><focsd-icon name=\"trash\"></focsd-icon> Trash</li>\n</ul>",
+      "a11y": ["Without `label` each icon is `aria-hidden`, so a screen reader reads \"Inbox (4)\", not \"image, Inbox (4)\"."]
+    }
+  ],
+  "skip-link": [
+    {
+      "id": "several-targets",
+      "title": "Skip to search and to content",
+      "summary": "Two skip links at the top of a page let keyboard users choose where to start.",
+      "html": "<div class=\"stack\">\n  <focsd-skip-link href=\"#skip-demo-search\">Skip to search</focsd-skip-link>\n  <focsd-skip-link href=\"#skip-demo-content\">Skip to main content</focsd-skip-link>\n  <p>Press Tab twice to reveal both skip links.</p>\n  <form role=\"search\" id=\"skip-demo-search\" tabindex=\"-1\"><focsd-search-field label=\"Search the help center\"></focsd-search-field></form>\n  <section id=\"skip-demo-content\" tabindex=\"-1\" aria-label=\"Help articles\"><p>Getting started with shared workspaces</p></section>\n</div>",
+      "a11y": [
+        "Each link is the next Tab stop in source order and moves focus to its own target.",
+        "Targets that are not focusable on their own take `tabindex=\"-1\"`, so focus lands there and the next Tab continues from that point."
+      ]
+    },
+    {
+      "id": "skip-long-list",
+      "title": "Skip past a long list",
+      "summary": "A skip link inside the page jumps over a long run of links, not only the site navigation.",
+      "html": "<div class=\"stack\">\n  <focsd-skip-link href=\"#skip-demo-after-filters\">Skip filters</focsd-skip-link>\n  <nav aria-label=\"Filters\">\n    <ul class=\"row\">\n      <li><a href=\"#filter-design\">Design</a></li>\n      <li><a href=\"#filter-engineering\">Engineering</a></li>\n      <li><a href=\"#filter-marketing\">Marketing</a></li>\n      <li><a href=\"#filter-sales\">Sales</a></li>\n      <li><a href=\"#filter-support\">Support</a></li>\n    </ul>\n  </nav>\n  <h3 id=\"skip-demo-after-filters\" tabindex=\"-1\">12 open roles</h3>\n</div>",
+      "a11y": ["Keyboard users skip five Tab stops with one Enter; the link stays hidden until it has focus."]
+    }
+  ],
+  "context-menu": [
+    {
+      "id": "with-icons-critical",
+      "title": "Icons and a destructive item",
+      "summary": "Items take an `icon`, and `variant=\"critical\"` marks the one that deletes.",
+      "html": "<focsd-context-menu label=\"Photo actions\">\n  <div slot=\"target\" tabindex=\"0\" class=\"focsd-docs-target\">team-offsite-lisbon.jpg (right-click or Shift+F10)</div>\n  <focsd-menu-item value=\"view\" icon=\"eye\">View</focsd-menu-item>\n  <focsd-menu-item value=\"copy-link\" icon=\"copy\">Copy link</focsd-menu-item>\n  <focsd-menu-item value=\"rename\" icon=\"edit\">Rename</focsd-menu-item>\n  <focsd-menu-item value=\"delete\" icon=\"trash\" variant=\"critical\">Delete</focsd-menu-item>\n</focsd-context-menu>",
+      "a11y": [
+        "Icons are decorative; each item is named by its text alone.",
+        "The critical style is visual, so the item text itself says \"Delete\"."
+      ]
+    },
+    {
+      "id": "disabled-items",
+      "title": "Unavailable actions",
+      "summary": "`disabled` items stay in the menu, so people can see an action exists but is not available here.",
+      "html": "<focsd-context-menu label=\"Message actions\">\n  <div slot=\"target\" tabindex=\"0\" class=\"focsd-docs-target\">Message from Mei Lin, 9:42 AM (right-click or Shift+F10)</div>\n  <focsd-menu-item value=\"reply\">Reply</focsd-menu-item>\n  <focsd-menu-item value=\"forward\">Forward</focsd-menu-item>\n  <focsd-menu-item value=\"edit\" disabled>Edit (only your own messages)</focsd-menu-item>\n  <focsd-menu-item value=\"pin\">Pin to channel</focsd-menu-item>\n</focsd-context-menu>",
+      "a11y": [
+        "The disabled item is announced as unavailable (`aria-disabled`) and can still be reached with the arrow keys.",
+        "Say why in the item text, since a disabled item cannot show a tooltip to keyboard users."
+      ]
+    }
+  ],
+  "description-list": [
+    {
+      "id": "shipping-details",
+      "title": "Order details",
+      "summary": "Longer values, such as an address, sit under their term like any short value.",
+      "html": "<focsd-description-list class=\"stack\">\n  <focsd-description-item term=\"Order\">#40718</focsd-description-item>\n  <focsd-description-item term=\"Ship to\">Lukas Brandt, Kastanienallee 12, 10435 Berlin, Germany</focsd-description-item>\n  <focsd-description-item term=\"Delivery\">Standard, arrives December 8, 2026</focsd-description-item>\n  <focsd-description-item term=\"Total\">€84.50</focsd-description-item>\n</focsd-description-list>",
+      "a11y": ["Each item is its own `<dl>` with one term and one description, so screen readers announce the pairs together."]
+    },
+    {
+      "id": "rich-values",
+      "title": "Values with links and status",
+      "summary": "A description can hold any markup, such as a link or a status badge.",
+      "html": "<focsd-description-list class=\"stack\">\n  <focsd-description-item term=\"Owner\"><a href=\"#people/priya-raman\">Priya Raman</a></focsd-description-item>\n  <focsd-description-item term=\"Status\"><focsd-badge tone=\"caution\">In review</focsd-badge></focsd-description-item>\n  <focsd-description-item term=\"Repository\"><code>focsd/billing-service</code></focsd-description-item>\n  <focsd-description-item term=\"Last deploy\">November 28, 2026 at 4:15 PM</focsd-description-item>\n</focsd-description-list>",
+      "a11y": ["Links inside a description are normal Tab stops; their text should make sense on its own in a links list."]
+    }
+  ],
+  "image": [
+    {
+      "id": "square-contain",
+      "title": "Square frame, whole image",
+      "summary": "`ratio=\"1/1\"` with `fit=\"contain\"` shows the whole image inside a square, as for product photos or logos.",
+      "html": "<div class=\"row\">\n  <focsd-image src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 90'%3E%3Crect width='160' height='90' fill='%23F4EFE6'/%3E%3Crect x='50' y='20' width='60' height='50' rx='6' fill='%230A5E73'/%3E%3Crect x='60' y='30' width='40' height='6' rx='3' fill='%23F4EFE6'/%3E%3C/svg%3E\" alt=\"Teal canvas tote bag\" ratio=\"1/1\" fit=\"contain\" width=\"160\"></focsd-image>\n  <focsd-image src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 90'%3E%3Crect width='160' height='90' fill='%23F4EFE6'/%3E%3Crect x='50' y='20' width='60' height='50' rx='6' fill='%230A5E73'/%3E%3Crect x='60' y='30' width='40' height='6' rx='3' fill='%23F4EFE6'/%3E%3C/svg%3E\" alt=\"Teal canvas tote bag, cropped\" ratio=\"1/1\" fit=\"cover\" width=\"160\"></focsd-image>\n</div>",
+      "a11y": ["The frame and fit are visual; each image is announced by its `alt` alone."]
+    },
+    {
+      "id": "load-error",
+      "title": "Fallback when loading fails",
+      "summary": "When the file cannot load, the frame keeps its size and shows a fallback named by `alt`.",
+      "html": "<div class=\"row\">\n  <focsd-image src=\"/images/missing/amara-okafor-headshot.jpg\" alt=\"Amara Okafor, head of research\" ratio=\"4/3\" width=\"200\"></focsd-image>\n  <focsd-image src=\"/images/missing/divider-pattern.png\" alt=\"\" ratio=\"4/3\" width=\"200\"></focsd-image>\n</div>",
+      "a11y": [
+        "The first fallback is `role=\"img\"` with the same name as the image, so nothing is lost when the file is missing.",
+        "With `alt=\"\"` the image is decorative, and its fallback is hidden from assistive technology too."
+      ]
+    },
+    {
+      "id": "above-the-fold",
+      "title": "Hero image that loads first",
+      "summary": "`loading=\"eager\"` with `fetchpriority=\"high\"` loads a page's main image right away instead of lazily.",
+      "html": "<focsd-image src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 90'%3E%3Crect width='160' height='90' fill='%23141A18'/%3E%3Ccircle cx='40' cy='30' r='10' fill='%23F2B705'/%3E%3Cpath d='M0 90 60 35l40 35 20-15 40 35z' fill='%230A5E73'/%3E%3C/svg%3E\" alt=\"Evening view over the hills where the team retreat takes place\" ratio=\"21/9\" loading=\"eager\" fetchpriority=\"high\" width=\"320\"></focsd-image>",
+      "a11y": ["Loading options change only timing; `alt` still describes what the image shows, in a sentence."]
+    }
+  ],
+  "floating-panel": [
+    {
+      "id": "help-from-icon-button",
+      "title": "Help panel from an icon button",
+      "summary": "An icon button can be the `trigger`; the panel holds help that stays open while people work.",
+      "html": "<div class=\"row\">\n  <focsd-text-field label=\"Cost center\" value=\"CC-2041\"></focsd-text-field>\n  <focsd-icon-button id=\"cost-center-help\" icon=\"info\" label=\"Help with cost centers\"></focsd-icon-button>\n</div>\n<focsd-floating-panel label=\"Cost centers\" trigger=\"cost-center-help\">\n  <p>A cost center is the budget an expense is charged to. Ask your manager if you do not know yours.</p>\n  <p>Format: CC, a hyphen, then four digits.</p>\n</focsd-floating-panel>",
+      "a11y": [
+        "The icon button gets `aria-expanded` and `aria-haspopup=\"dialog\"`; the panel is a non-modal dialog named \"Cost centers\".",
+        "People can still type in the field while the panel is open; Escape from inside the panel closes it and returns focus to the button."
+      ]
+    },
+    {
+      "id": "two-panels",
+      "title": "Two panels at once",
+      "summary": "Several panels can be open together; the one you touch comes to the front.",
+      "html": "<div class=\"row\">\n  <focsd-button id=\"panel-demo-layers\">Layers</focsd-button>\n  <focsd-button id=\"panel-demo-properties\">Properties</focsd-button>\n</div>\n<focsd-floating-panel label=\"Layers\" trigger=\"panel-demo-layers\">\n  <ul class=\"stack\">\n    <li>Header</li>\n    <li>Hero image</li>\n    <li>Pricing table</li>\n  </ul>\n</focsd-floating-panel>\n<focsd-floating-panel label=\"Properties\" trigger=\"panel-demo-properties\">\n  <div class=\"stack\">\n    <focsd-text-field label=\"Width\" value=\"1200\"></focsd-text-field>\n    <focsd-checkbox checked>Lock aspect ratio</focsd-checkbox>\n  </div>\n</focsd-floating-panel>",
+      "a11y": [
+        "Each panel is its own labeled dialog, so a screen reader names the one focus is in.",
+        "Each panel returns focus to its own trigger when it closes."
+      ]
+    }
+  ],
+  "loading-overlay": [
+    {
+      "id": "active-card",
+      "title": "Shown while a panel loads",
+      "summary": "With `active` set, the overlay covers a card while its content loads and makes it inert.",
+      "html": "<focsd-loading-overlay active label=\"Loading invoices\">\n  <focsd-card>\n    <h3 slot=\"header\">Recent invoices</h3>\n    <ul class=\"stack\">\n      <li>INV-2291, Okafor Design, $1,240.00</li>\n      <li>INV-2290, Brandt and Partners, $860.00</li>\n    </ul>\n    <focsd-button slot=\"footer\">View all</focsd-button>\n  </focsd-card>\n</focsd-loading-overlay>",
+      "a11y": [
+        "The covered content is `inert` and `aria-busy`, so the button cannot be reached until loading ends.",
+        "The status region announces \"Loading invoices\" when the overlay turns on."
+      ]
+    },
+    {
+      "id": "progress-indicator",
+      "title": "Progress bar and custom label",
+      "summary": "A progress bar in `slot=\"indicator\"` and text in `slot=\"label\"` replace the spinner and the default text.",
+      "html": "<focsd-loading-overlay active>\n  <focsd-progress slot=\"indicator\" value=\"60\" label=\"Upload progress\" show-value></focsd-progress>\n  <span slot=\"label\">Uploading 3 of 5 files</span>\n  <div class=\"stack\">\n    <focsd-text-field label=\"Album name\" value=\"Lisbon offsite 2026\"></focsd-text-field>\n    <focsd-button variant=\"action\">Publish album</focsd-button>\n  </div>\n</focsd-loading-overlay>",
+      "a11y": [
+        "The slotted label text, \"Uploading 3 of 5 files\", is what the status region announces.",
+        "The progress bar keeps its own label and value, so people who reach it hear how far the upload is."
+      ]
+    }
+  ],
+  "format-number": [
+    {
+      "id": "fraction-digits",
+      "title": "Fraction digits",
+      "summary": "Pins decimals with `minimum-fraction-digits` and rounds with `maximum-fraction-digits`.",
+      "html": "<p>Subtotal: <focsd-format-number value=\"12.5\" type=\"currency\" currency=\"USD\" minimum-fraction-digits=\"2\"></focsd-format-number></p>\n<p>Refund: <focsd-format-number value=\"-42.5\" type=\"currency\" currency=\"USD\"></focsd-format-number></p>\n<p>Average rating: <focsd-format-number value=\"4.6667\" maximum-fraction-digits=\"1\"></focsd-format-number> of 5</p>\n<p>Seats left: <focsd-format-number value=\"18.4\" maximum-fraction-digits=\"0\"></focsd-format-number></p>",
+      "a11y": [
+        "Screen readers read the formatted text, so \"$12.50\" is spoken as a price, not as 12.5.",
+        "The raw number stays in the `<data>` element's `value` for scripts and search."
+      ]
+    },
+    {
+      "id": "regional-grouping",
+      "title": "Regional grouping and currencies",
+      "summary": "The same kind of amount set with `locale`, which changes digit grouping, symbols and decimals.",
+      "html": "<div class=\"stack\">\n  <p>India: <focsd-format-number value=\"12500000\" type=\"currency\" currency=\"INR\" locale=\"en-IN\"></focsd-format-number></p>\n  <p>Japan: <focsd-format-number value=\"1250000\" type=\"currency\" currency=\"JPY\" locale=\"ja\"></focsd-format-number></p>\n  <p>Switzerland: <focsd-format-number value=\"1250000\" type=\"currency\" currency=\"CHF\" locale=\"de-CH\"></focsd-format-number></p>\n</div>",
+      "a11y": [
+        "Set `locale` only when the number belongs to another region; otherwise the page's `lang` decides.",
+        "The output carries the locale's own digits and separators, which a screen reader set to that language reads correctly."
+      ]
+    },
+    {
+      "id": "scientific-notation",
+      "title": "Scientific and engineering notation",
+      "summary": "Very large and very small measurements with `notation=\"scientific\"` and `notation=\"engineering\"`.",
+      "html": "<p>Avogadro constant: <focsd-format-number value=\"602214076000000000000000\" notation=\"scientific\" maximum-fraction-digits=\"3\"></focsd-format-number> per mole</p>\n<p>Distance to the Moon: <focsd-format-number value=\"384400000\" notation=\"engineering\"></focsd-format-number> meters</p>\n<p>Capacitor: <focsd-format-number value=\"0.000047\" notation=\"engineering\"></focsd-format-number> farads</p>",
+      "a11y": ["Screen readers read the exponent text as written (\"6.022E23\"); keep the unit in the surrounding sentence."]
+    }
+  ],
+  "relative-time": [
+    {
+      "id": "frozen",
+      "title": "Frozen text",
+      "summary": "`frozen` keeps the text as first shown, for a summary that should not change while it is read.",
+      "html": "<focsd-card>\n  <p>Quarterly report exported <focsd-relative-time datetime=\"2026-11-30T08:15:00Z\" frozen></focsd-relative-time> by Priya Raman.</p>\n  <p>Data refreshed <focsd-relative-time datetime=\"2026-11-30T07:00:00Z\" frozen></focsd-relative-time>.</p>\n</focsd-card>",
+      "a11y": [
+        "Text that never changes on its own is calmer for screen reader and magnifier users reading slowly.",
+        "The full date is still in the visually hidden text and the `title`."
+      ]
+    },
+    {
+      "id": "date-only",
+      "title": "Dates without a time",
+      "summary": "An ISO date with no time, and `format=\"auto\"` showing the date once it is more than 7 days away.",
+      "html": "<p>Contract signed <focsd-relative-time datetime=\"2026-03-14\" format=\"auto\"></focsd-relative-time></p>\n<p>Account opened <focsd-relative-time datetime=\"2024-09-02\" format=\"auto\"></focsd-relative-time></p>",
+      "a11y": ["Past 7 days `auto` shows the date itself, which is easier to check than \"8 months ago\"."]
+    }
+  ],
+  "theme-toggle": [
+    {
+      "id": "icons-only",
+      "title": "Icons only",
+      "summary": "`label-display=\"hidden\"` shows icons only for a compact header, with `label` naming the group.",
+      "html": "<div class=\"row\">\n  <focsd-theme-toggle label=\"Color theme\" label-display=\"hidden\" target=\"#theme-toggle-icons-demo\" storage-key-prefix=\"docs-demo-icons-\"></focsd-theme-toggle>\n</div>\n<focsd-card id=\"theme-toggle-icons-demo\">\n  <p>Signed in as Mei Lin. Use the toggle above to change this panel.</p>\n</focsd-card>",
+      "a11y": [
+        "Each option keeps its text for assistive technology, so the icons are still read as Light, Dark, System and High contrast.",
+        "Icons only suits a header where people expect the control; keep the text shown elsewhere."
+      ]
+    },
+    {
+      "id": "set-value",
+      "title": "Starting theme",
+      "summary": "A `value` attribute chooses the theme on the first visit, here `dark` for a code preview.",
+      "html": "<focsd-theme-toggle value=\"dark\" label=\"Preview theme\" target=\"#theme-toggle-value-demo\" storage-key-prefix=\"docs-demo-value-\"></focsd-theme-toggle>\n<focsd-card id=\"theme-toggle-value-demo\">\n  <p>Build 4.2.1 passed all checks. Lukas Brandt approved the release.</p>\n  <focsd-button variant=\"action\">Deploy</focsd-button>\n</focsd-card>",
+      "a11y": [
+        "The radio group reports Dark as checked from the start.",
+        "High contrast stays one of the choices, so nobody is locked into the starting theme."
+      ]
+    }
+  ],
+  "theme-picker": [
+    {
+      "id": "chosen-preset",
+      "title": "Chosen preset",
+      "summary": "Two presets after the default with `presets`, and `value` choosing one on the first visit.",
+      "html": "<focsd-theme-picker label=\"Report style\" presets=\"harbor mineral\" value=\"mineral\" target=\"#theme-picker-chosen-demo\" storage-key-prefix=\"docs-demo-chosen-\"></focsd-theme-picker>\n<focsd-card id=\"theme-picker-chosen-demo\">\n  <p>Invoice 1042 for Northwind Studio is ready to send.</p>\n  <focsd-button variant=\"action\">Send invoice</focsd-button>\n</focsd-card>",
+      "a11y": [
+        "The group is named by `label`, and the chosen card is the checked radio button.",
+        "Each card is named by its preset, so the swatch is never the only way to tell them apart."
+      ]
+    },
+    {
+      "id": "with-theme-toggle",
+      "title": "With a theme toggle",
+      "summary": "A theme toggle and a theme picker on the same `target`: the swatches follow the light or dark scheme.",
+      "html": "<div class=\"stack\">\n  <focsd-theme-toggle label=\"Theme\" target=\"#theme-picker-pair-demo\" storage-key-prefix=\"docs-demo-pair-\"></focsd-theme-toggle>\n  <focsd-theme-picker label=\"Preset\" presets=\"harbor signal mineral\" target=\"#theme-picker-pair-demo\" storage-key-prefix=\"docs-demo-pair-\"></focsd-theme-picker>\n</div>\n<focsd-card id=\"theme-picker-pair-demo\">\n  <p>Amara Okafor shared the Q4 budget with you.</p>\n  <focsd-button variant=\"action\">Open budget</focsd-button>\n</focsd-card>",
+      "a11y": [
+        "Two separate radio groups, each with its own name, so people hear which choice they are changing.",
+        "High contrast from the toggle wins over the preset's colors."
+      ]
+    }
+  ],
+  "animated-number": [
+    {
+      "id": "count-on-load",
+      "title": "Count on load",
+      "summary": "`from=\"0\"` counts up when the page loads; without it the first value shows at once.",
+      "html": "<p>Paid this month: <focsd-animated-number value=\"18420\" from=\"0\" format=\"currency EUR 0\" duration=\"1200\"></focsd-animated-number></p>\n<p>Open tickets: <focsd-animated-number value=\"37\" from=\"0\" duration=\"600\"></focsd-animated-number></p>",
+      "a11y": ["Screen readers get only the final value, never the counting frames.", "Under reduced motion the final value shows at once."]
+    },
+    {
+      "id": "formats",
+      "title": "Formats",
+      "summary": "Short `format` forms for a percentage, a compact count and a unit.",
+      "html": "<div class=\"stack\">\n  <p>Tasks done: <focsd-animated-number value=\"0.875\" from=\"0\" format=\"percent 1\"></focsd-animated-number></p>\n  <p>Page views: <focsd-animated-number value=\"248000\" from=\"0\" format=\"compact\"></focsd-animated-number></p>\n  <p>Distance: <focsd-animated-number value=\"42.2\" from=\"0\" format=\"unit kilometer 1\"></focsd-animated-number></p>\n</div>",
+      "a11y": [
+        "The hidden copy uses the same format, so \"87.5%\" is read as a percentage.",
+        "Tabular figures keep the width steady, so the text around the number does not move while it counts."
+      ]
+    }
+  ],
+  "lightbox": [
+    {
+      "id": "before-after",
+      "title": "Two captioned pictures",
+      "summary": "A pair of figures named by `label`, each caption read with its picture in the viewer.",
+      "html": "<focsd-lightbox label=\"Harbor bridge restoration\">\n  <div class=\"row\">\n    <figure>\n      <a href=\"/media/bridge-1990.svg\"><img src=\"/media/bridge-1990.svg\" alt=\"The harbor bridge with rusted steel\" width=\"160\" height=\"120\" /></a>\n      <figcaption>Before, 1990</figcaption>\n    </figure>\n    <figure>\n      <a href=\"/media/bridge-today.svg\"><img src=\"/media/bridge-today.svg\" alt=\"The harbor bridge freshly painted\" width=\"160\" height=\"120\" /></a>\n      <figcaption>After restoration</figcaption>\n    </figure>\n  </div>\n</focsd-lightbox>",
+      "a11y": [
+        "The viewer is a dialog named \"Harbor bridge restoration\"; moving between pictures announces \"Image 2 of 2\" and the caption."
+      ]
+    },
+    {
+      "id": "single-image",
+      "title": "One picture",
+      "summary": "A single thumbnail in running text: the viewer opens without previous and next.",
+      "html": "<focsd-lightbox label=\"Route photo\">\n  <p>The trail starts where the road meets the hills.</p>\n  <a href=\"/media/road.svg\"><img src=\"/media/road.svg\" alt=\"A road leading into green hills\" width=\"200\" height=\"150\" /></a>\n</focsd-lightbox>",
+      "a11y": ["With one picture, focus moves to Close when the viewer opens.", "Without a figure, the image's alt is the caption."]
+    }
+  ],
+  "bottom-nav": [
+    {
+      "id": "five-items",
+      "title": "Five destinations",
+      "summary": "The most items a bar should hold, with a `badge` count and a `label` that names the landmark.",
+      "html": "<focsd-bottom-nav position=\"static\" hide-above=\"0\" label=\"Store\">\n  <focsd-bottom-nav-item href=\"#shop\" icon=\"home\" label=\"Shop\"></focsd-bottom-nav-item>\n  <focsd-bottom-nav-item href=\"#find\" icon=\"search\" label=\"Find\"></focsd-bottom-nav-item>\n  <focsd-bottom-nav-item href=\"#saved\" icon=\"star\" label=\"Saved\" current></focsd-bottom-nav-item>\n  <focsd-bottom-nav-item href=\"#orders\" icon=\"package\" label=\"Orders\" badge=\"1\"></focsd-bottom-nav-item>\n  <focsd-bottom-nav-item href=\"#account\" icon=\"user\" label=\"Account\"></focsd-bottom-nav-item>\n</focsd-bottom-nav>",
+      "a11y": [
+        "The landmark is \"Store navigation\", told apart from the page's main navigation.",
+        "The badge joins the link name, so Orders is read as \"Orders, 1 new\"."
+      ]
+    },
+    {
+      "id": "slotted-icons",
+      "title": "Your own icons",
+      "summary": "SVG icons in `slot=\"icon\"` and labels as slotted text instead of `icon` and `label`.",
+      "html": "<focsd-bottom-nav position=\"static\" hide-above=\"0\" label=\"Main\">\n  <focsd-bottom-nav-item href=\"#today\" icon=\"calendar\" current>Today</focsd-bottom-nav-item>\n  <focsd-bottom-nav-item href=\"#favorites\"><svg slot=\"icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M19.5 12.572l-7.5 7.428l-7.5-7.428a5 5 0 1 1 7.5-6.566a5 5 0 1 1 7.5 6.572\" /></svg>Favorites</focsd-bottom-nav-item>\n  <focsd-bottom-nav-item href=\"#alerts\" badge=\"2\"><svg slot=\"icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2-3v-3a7 7 0 0 1 4-6M9 17v1a3 3 0 0 0 6 0v-1\" /></svg>Alerts</focsd-bottom-nav-item>\n</focsd-bottom-nav>",
+      "a11y": ["Slotted icons are hidden with `aria-hidden=\"true\"`; the visible text names each link."]
+    }
+  ],
+  "countdown": [
+    {
+      "id": "ended",
+      "title": "After the end",
+      "summary": "A `datetime` already past shows zero in its smallest unit and announces nothing.",
+      "html": "<div class=\"stack\">\n  <focsd-countdown datetime=\"2026-11-01T17:00:00Z\" label=\"Early registration\"></focsd-countdown>\n  <focsd-countdown datetime=\"2026-11-01T17:00:00Z\" label=\"Early registration\" precision=\"minute\" unit-display=\"short\"></focsd-countdown>\n</div>\n<p>Early registration has closed. Standard tickets are still available.</p>",
+      "a11y": [
+        "The timer is not announced as it ticks, and a time already past fires no \"time is up\".",
+        "Say in text what the end means; the zero alone does not tell people what to do next."
+      ]
+    }
+  ],
+  "activity-feed": [
+    {
+      "id": "tones",
+      "title": "Deploy log",
+      "summary": "Every `tone` on the event icons, for a release history with a failure.",
+      "html": "<focsd-activity-feed label=\"Release history\">\n  <focsd-activity-item actor=\"Priya Raman\" datetime=\"2026-11-29T16:05:00Z\" icon=\"upload\" tone=\"info\">\n    deployed <a href=\"#\">release 4.2.1</a> to staging\n  </focsd-activity-item>\n  <focsd-activity-item datetime=\"2026-11-29T15:48:00Z\" icon=\"x\" tone=\"critical\">\n    Checks failed on <a href=\"#\">release 4.2.0</a>\n  </focsd-activity-item>\n  <focsd-activity-item actor=\"Lukas Brandt\" datetime=\"2026-11-29T11:20:00Z\" icon=\"check\" tone=\"positive\">\n    approved <a href=\"#\">release 4.1.9</a>\n  </focsd-activity-item>\n  <focsd-activity-item actor=\"Mei Lin\" datetime=\"2026-11-28T09:02:00Z\" icon=\"edit\">\n    edited the <a href=\"#\">release notes</a>\n  </focsd-activity-item>\n</focsd-activity-feed>",
+      "a11y": ["The tone is color only; the sentence says what happened, so \"Checks failed\" is never left to red alone."]
+    },
+    {
+      "id": "custom-icon",
+      "title": "Your own icon",
+      "summary": "An SVG in `slot=\"icon\"` for an event the default icons do not cover.",
+      "html": "<focsd-activity-feed label=\"Notifications\">\n  <focsd-activity-item actor=\"Amara Okafor\" datetime=\"2026-11-30T10:30:00Z\">\n    <svg slot=\"icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2-3v-3a7 7 0 0 1 4-6M9 17v1a3 3 0 0 0 6 0v-1\" /></svg>\n    turned on reminders for <a href=\"#\">Invoice 1042</a>\n  </focsd-activity-item>\n  <focsd-activity-item actor=\"Lukas Brandt\" datetime=\"2026-11-27\" icon=\"users\">\n    added Mei Lin to <a href=\"#\">Northwind Studio</a>\n  </focsd-activity-item>\n</focsd-activity-feed>",
+      "a11y": [
+        "Hide the slotted icon with `aria-hidden=\"true\"`; the sentence already says what happened.",
+        "A date without a time, as in the second item, still reads as relative time."
+      ]
+    }
   ]
 }
