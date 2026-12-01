@@ -13,7 +13,18 @@ const blocksDir = fileURLToPath(new URL('../blocks/', import.meta.url));
 const resolvedPath = fileURLToPath(new URL('../../tokens/lib/resolved.mjs', import.meta.url));
 const BLOCKS = listBlocks(blocksDir);
 const read = (...parts) => readFileSync(join(blocksDir, ...parts), 'utf8');
-const stripHtmlComments = (html) => html.replaceAll(/<!--[\s\S]*?-->/g, '');
+
+/** Remove HTML comments until none is left (one pass could join `<!-` and `-->` around a removed comment). */
+const stripHtmlComments = (html) => {
+  let out = html;
+
+  for (let before = ''; before !== out;) {
+    before = out;
+    out = out.replaceAll(/<!--[\s\S]*?-->/g, '');
+  }
+
+  return out;
+};
 
 /** Elements a package entry point defines, for imports that are not one file per element. */
 const BUNDLES = {
@@ -120,7 +131,7 @@ describe('the real blocks', () => {
 
     it('carries the no-flash snippet from @focsd-dev/tokens, byte for byte', async () => {
       const { NO_FLASH_SCRIPT } = await import(resolvedPath);
-      const inline = [...read(name, 'index.html').matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+      const inline = [...read(name, 'index.html').matchAll(/<script>([\s\S]*?)<\/script[^>]*>/gi)].map((m) => m[1]);
 
       expect(inline).toEqual([NO_FLASH_SCRIPT]);
     });

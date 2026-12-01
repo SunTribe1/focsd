@@ -38,7 +38,17 @@ async function mount(/** @type {string} */ markup) {
 }
 
 /** The rendered text of a shadow root, attributes included (labels and values both count). */
-const output = (/** @type {any} */ el) => el.shadowRoot.innerHTML.replaceAll(/<!--[^>]*-->/g, '');
+const output = (/** @type {any} */ el) => {
+  let html = el.shadowRoot.innerHTML;
+
+  // Lit's markers are comments; remove until none is left, as one pass could join the pieces of another.
+  for (let before = ''; before !== html;) {
+    before = html;
+    html = html.replaceAll(/<!--[^>]*-->/g, '');
+  }
+
+  return html;
+};
 
 describe('setLocale re-renders the elements that format with it (minor 18)', () => {
   it.each([

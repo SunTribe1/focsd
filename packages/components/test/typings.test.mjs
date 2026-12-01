@@ -28,6 +28,13 @@ afterEach(() => {
   for (const dir of fixtures.splice(0)) rmSync(dir, { recursive: true, force: true });
 });
 
+/** The first line break only, so a probe mixes line endings on purpose. */
+const firstBreakAs = (/** @type {string} */ text, /** @type {string} */ ending) => {
+  const at = text.indexOf('\n');
+
+  return `${text.slice(0, at)}${ending}${text.slice(at + 1)}`;
+};
+
 describe('underscoreMembers', () => {
   test('counts typed, untyped, private and protected `_x` members and public `ids` fields', () => {
     const dir = fixture({
@@ -167,7 +174,7 @@ describe('stripInternalMembers', () => {
     ['a doubled ;', probe('    /** @internal */', '    _x: number;;')],
     ['a second comment before the member', probe('    /** @internal */', '    /** pub doc */', '    pub0: string;')],
     ['two comments on the tag line', probe('    /** @internal */ /** pub */', '    _x: number;')],
-    ['mixed line endings', probe('    /** @internal */', '    _x: number;').replace('\n', '\r\n')],
+    ['mixed line endings', firstBreakAs(probe('    /** @internal */', '    _x: number;'), '\r\n')],
   ])('throws with file:line for %s', (_name, source) => {
     expect(() => stripInternalMembers(source, 'f.d.ts')).toThrow(/^f\.d\.ts:\d+: /);
   });
@@ -212,7 +219,7 @@ describe('stripInternalMembers', () => {
     ['a comma in a generic type', probe(I, '    _x: Map<string, number>;')],
     ['a conditional type', probe(I, '    _x: A extends B ? C : D;')],
     ['no-break-space indentation', probe('\u00a0\u00a0/** @internal */', '\u00a0\u00a0_x: number;')],
-    ['a bare CR', probe(I, '    _x: number;').replace('\n', '\r')],
+    ['a bare CR', firstBreakAs(probe(I, '    _x: number;'), '\r')],
     ['an unterminated tagged comment', probe('    /** @internal', '    _x: number;')],
     ['@internalized', probe('    /** @internalized */', '    _x: number;')],
     ['@internal-ish', probe('    /** @internal-ish */', '    _x: number;')],
