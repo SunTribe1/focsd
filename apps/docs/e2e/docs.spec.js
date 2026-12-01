@@ -124,7 +124,9 @@ test('sandbox buttons appear exactly when the packages are published', async ({ 
   // 0.0.0 until the first release; after `changeset version` the default build shows them.
   const { version } = JSON.parse(readFileSync(new URL('../../../packages/components/package.json', import.meta.url), 'utf8'));
   await page.goto('/components/select/');
-  await expect(page.getByRole('button', { name: /^Open in (CodePen|StackBlitz)/ })).toHaveCount(version === '0.0.0' ? 0 : 2);
+  // Each example carries its own pair (none before a release); the page's main example comes first.
+  const main = page.locator('.focsd-example').first().locator('~ .focsd-example-sandboxes').first();
+  await expect(main.getByRole('button', { name: /^Open in (CodePen|StackBlitz)/ })).toHaveCount(version === '0.0.0' ? 0 : 2);
 });
 
 // docs.css hides Starlight's "On this page" column until its sibling content exists. It selects

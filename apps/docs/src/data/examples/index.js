@@ -7,6 +7,7 @@ import data from './data.js';
 import display from './display.js';
 import ai from './ai.js';
 import charts from './charts.js';
+import variants from './variants.json' with { type: 'json' };
 
 /**
  * @typedef {{ id: string, title: string, summary: string, html: string, script?: string, frame?: boolean,
@@ -18,4 +19,18 @@ import charts from './charts.js';
  *   a11y: string[], keyboard?: [string, string][], more?: MoreExample[] }} Example
  * @type {Record<string, Example>}
  */
-export const examples = { ...actions, ...forms, ...inputs, ...overlays, ...navigation, ...data, ...display, ...ai, ...charts };
+const authored = { ...actions, ...forms, ...inputs, ...overlays, ...navigation, ...data, ...display, ...ai, ...charts };
+
+/**
+ * Reviewed variants drafted by scripts/ai/gen-variants.mjs (its `merge` step writes variants.json and
+ * rejects unknown tags and attributes). Hand-written `more` examples come first.
+ */
+const generatedVariants = /** @type {Record<string, MoreExample[]>} */ (variants);
+
+export const examples = Object.fromEntries(
+  Object.entries(authored).map(([slug, ex]) => {
+    const extra = generatedVariants[slug] ?? [];
+
+    return [slug, extra.length ? { ...ex, more: [...(ex.more ?? []), ...extra] } : ex];
+  }),
+);

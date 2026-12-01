@@ -4,7 +4,7 @@ import { icon } from './icons.js';
 /**
  * One icon API for every component that shows an icon next to its label:
  *
- * - `icon="name"`: an icon from the default library (built-in Lucide, or the one set with
+ * - `icon="name"`: an icon from the default library (built-in Tabler icons, or the one set with
  *   `setDefaultIconLibrary`), or from `icon-library="…"`, any library registered with
  *   `registerIconLibrary`.
  * - `slot="icon"`: any markup, so any icon kit works without registering it: an inline SVG, a React,

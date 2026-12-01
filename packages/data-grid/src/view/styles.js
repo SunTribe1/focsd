@@ -218,6 +218,68 @@ const gridRules = css`
   [part~='chip'] {
     vertical-align: middle;
   }
+  /* Typed displays: a decorative mark (status dot, meter bar, check or cross) before the text. */
+  [part~='status'],
+  [part~='progress'],
+  [part~='boolean'] {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--focsd-space-2);
+    max-inline-size: 100%;
+    vertical-align: middle;
+  }
+  [part~='status-dot'] {
+    flex: none;
+    inline-size: 0.625rem;
+    block-size: 0.625rem;
+    border-radius: 50%;
+    background: var(--focsd-ink-muted);
+  }
+  [part~='status-dot'][data-tone='positive'] {
+    background: var(--focsd-positive);
+  }
+  [part~='status-dot'][data-tone='caution'] {
+    background: var(--focsd-caution);
+  }
+  [part~='status-dot'][data-tone='critical'] {
+    background: var(--focsd-critical);
+  }
+  [part~='progress-bar'] {
+    flex: none;
+    inline-size: 4rem;
+    block-size: 0.375rem;
+    overflow: hidden;
+    border-radius: var(--focsd-radius-tag);
+    background: var(--focsd-surface-sunk);
+    box-shadow: inset 0 0 0 var(--focsd-border-width) var(--focsd-edge);
+  }
+  [part~='progress-fill'] {
+    display: block;
+    block-size: 100%;
+    background: var(--focsd-action);
+  }
+  @media (forced-colors: active) {
+    [part~='status-dot'],
+    [part~='progress-fill'] {
+      forced-color-adjust: none;
+      background: CanvasText;
+    }
+    [part~='progress-bar'] {
+      border: 1px solid CanvasText;
+    }
+  }
+  [part~='boolean-icon'] {
+    display: inline-flex;
+    color: var(--focsd-ink-muted);
+  }
+  [part~='boolean'][data-value='true'] [part~='boolean-icon'] {
+    color: var(--focsd-positive);
+  }
+  [part~='cell-link'] {
+    color: var(--focsd-route);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
   [part~='group-label'] {
     /* One indent step per nesting level below the first (--_group-level is set per row). */
     padding-inline-start: calc(var(--_group-level, 0) * var(--focsd-data-grid-indent, var(--focsd-space-4)));

@@ -1,0 +1,118 @@
+---
+import { Code } from '@astrojs/starlight/components';
+import type { GalleryEntry } from '../../data/gallery.js';
+import Demo from './Demo.astro';
+
+interface Props {
+  entry: GalleryEntry;
+}
+
+const { entry: e } = Astro.props;
+---
+
+<div class="gd" data-name={e.name}>
+  <p class="gd-lede">{e.summary}</p>
+  <ul class="gd-meta">
+    <li>
+      <code>{e.tag}</code>
+    </li>
+    <li>{e.category}</li>
+    <li>
+      <a href={`/components/${e.slug}/`} data-autofocus>
+        Open the full page
+      </a>
+    </li>
+  </ul>
+
+  <h3 class="gd-h">Example</h3>
+  <Demo demo={e.demo} title={e.name} />
+  <focsd-tabs class="gd-tabs" label={`${e.name} code`}>
+    <focsd-tab>Example</focsd-tab>
+    <focsd-tab>HTML</focsd-tab>
+    <focsd-tab>React</focsd-tab>
+    <focsd-tab>Vue</focsd-tab>
+    <focsd-tab>Angular</focsd-tab>
+    <focsd-tab>Svelte</focsd-tab>
+    <focsd-tab-panel>
+      <Code code={e.demo.code} lang="html" wrap />
+    </focsd-tab-panel>
+    <focsd-tab-panel>
+      <Code code={e.usage.html} lang="html" wrap />
+    </focsd-tab-panel>
+    <focsd-tab-panel>
+      <Code code={e.usage.react} lang="jsx" wrap />
+    </focsd-tab-panel>
+    <focsd-tab-panel>
+      <Code code={e.usage.vue} lang="vue" wrap />
+    </focsd-tab-panel>
+    <focsd-tab-panel>
+      <Code code={e.usage.angular} lang="ts" wrap />
+    </focsd-tab-panel>
+    <focsd-tab-panel>
+      <Code code={e.usage.svelte} lang="svelte" wrap />
+    </focsd-tab-panel>
+  </focsd-tabs>
+
+  {e.variants.length > 0 && (
+    <>
+      <h3 class="gd-h">
+        Variants <span class="gd-count">{e.variants.length}</span>
+      </h3>
+      {e.variants.map((v) => (
+        <section class="gd-variant" aria-label={v.title}>
+          <h4 class="gd-variant-title">{v.title}</h4>
+          <p class="gd-variant-summary" set:html={v.summaryHtml} />
+          <Demo demo={v.demo} title={`${e.name}: ${v.title}`} />
+          <Code code={v.demo.code} lang="html" wrap />
+        </section>
+      ))}
+    </>
+  )}
+
+  <h3 class="gd-h">API</h3>
+  {e.attributes.length > 0 ? (
+    <div class="gd-table-wrap">
+      <table class="gd-table">
+        <caption class="sr-only">{`${e.name} attributes`}</caption>
+        <thead>
+          <tr>
+            <th scope="col">Attribute</th>
+            <th scope="col">Type</th>
+            <th scope="col">Default</th>
+          </tr>
+        </thead>
+        <tbody>
+          {e.attributes.map((a) => (
+            <tr>
+              <th scope="row">
+                <code>{a.name}</code>
+              </th>
+              <td>
+                <code>{a.type || '–'}</code>
+              </td>
+              <td>{a.default ? <code>{a.default}</code> : '–'}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  ) : (
+    <p class="gd-note">No attributes.</p>
+  )}
+  <p class="gd-note">
+    <strong>Events:</strong>{' '}
+    {e.events.length > 0
+      ? e.events.map((name, i) => (
+          <>
+            {i > 0 && ', '}
+            <code>{name}</code>
+          </>
+        ))
+      : 'none'}
+  </p>
+  <p class="gd-note">
+    <a href={`/components/${e.slug}/#api`}>
+      {e.moreAttributes > 0 ? `Full API, with ${e.moreAttributes} more attributes` : 'Full API: slots, parts and methods'}
+    </a>
+  </p>
+</div>

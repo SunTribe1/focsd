@@ -9,6 +9,8 @@ import { examples } from '../../data/examples/index.js';
 import { inline, primaryElement } from '../../data/markup.js';
 import previewHeights from '../../data/preview-heights.json';
 import { pascalCase, usageSnippets } from '../../lib/usage-snippets.js';
+import { componentDescription, componentStructuredData, componentTitle } from '../../lib/structured-data.js';
+import { SITE } from '../../data/site.js';
 import '@focsd-dev/tokens/presets.css';
 
 const heights: Record<string, { desktop: number; mobile: number } | undefined> = previewHeights;
@@ -27,6 +29,21 @@ const usage = usageSnippets({ tag: c.tag, slug: c.slug, module: c.module, elemen
 
 const more = ex.more ?? [];
 
+const seoTitle = componentTitle(c.name);
+const description = componentDescription(ex.summary);
+
+const structuredData = JSON.stringify(
+  componentStructuredData({ site: SITE, name: c.name, slug: c.slug, tag: c.tag, category: c.category, description }),
+);
+
+const head = [
+  { tag: 'title' as const, content: seoTitle },
+  { tag: 'meta' as const, attrs: { property: 'og:title', content: seoTitle } },
+  { tag: 'meta' as const, attrs: { name: 'twitter:title', content: seoTitle } },
+  { tag: 'meta' as const, attrs: { name: 'twitter:description', content: description } },
+  { tag: 'script' as const, attrs: { type: 'application/ld+json' }, content: structuredData },
+];
+
 const headings = [
   { depth: 2, slug: 'example', text: 'Example' },
   ...more.map((m) => ({ depth: 3, slug: `example-${m.id}`, text: m.title })),
@@ -37,7 +54,7 @@ const headings = [
 ];
 ---
 
-<StarlightPage frontmatter={{ title: c.name, description: ex.summary }} headings={headings}>
+<StarlightPage frontmatter={{ title: c.name, description, head }} headings={headings}>
   <ul class="focsd-component-meta">
     <li>
       Tag: <code>{c.tag}</code>

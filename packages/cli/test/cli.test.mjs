@@ -140,9 +140,9 @@ describe('focsd command', () => {
 });
 
 describe('focsd init --agent', () => {
-  const files = ['AGENTS.md', '.claude/skills/focsd/SKILL.md'];
+  const files = ['AGENTS.md', 'CLAUDE.md', '.claude/skills/focsd/SKILL.md'];
 
-  it('writes both files, prints the MCP connect lines and leaves focsd.json alone', () => {
+  it('writes the three files, prints the MCP connect lines and leaves focsd.json alone', () => {
     const result = run('init', '--agent');
     expect(result.status).toBe(0);
 
@@ -153,22 +153,36 @@ describe('focsd init --agent', () => {
     expect(readFileSync(join(root, '.claude/skills/focsd/SKILL.md'), 'utf8')).toMatch(/^---\nname: focsd\n/);
   });
 
-  it('a second run is a byte-identical no-op that says what it skipped', () => {
+  it('--ai is the same command', () => {
+    expect(run('init', '--ai').stdout).toContain('✓ created AGENTS.md');
+  });
+
+  it('a second run is a byte-identical no-op that says so', () => {
     run('init', '--agent');
     const before = files.map((f) => readFileSync(join(root, f), 'utf8'));
     const again = run('init', '--agent');
     expect(again.status).toBe(0);
-    expect(again.stdout).toContain('skipped AGENTS.md (exists)');
-    expect(again.stdout).toContain('skipped .claude/skills/focsd/SKILL.md (exists)');
+    expect(again.stdout).toContain('unchanged AGENTS.md');
+    expect(again.stdout).toContain('unchanged .claude/skills/focsd/SKILL.md');
     expect(files.map((f) => readFileSync(join(root, f), 'utf8'))).toEqual(before);
   });
 
-  it('never overwrites a file that exists, and writes the other one', () => {
+  it('appends its section to an existing AGENTS.md without changing the rest', () => {
     writeFileSync(join(root, 'AGENTS.md'), 'mine\n');
     const result = run('init', '--agent');
-    expect(result.stdout).toContain('skipped AGENTS.md (exists)');
-    expect(readFileSync(join(root, 'AGENTS.md'), 'utf8')).toBe('mine\n');
-    expect(existsSync(join(root, '.claude/skills/focsd/SKILL.md'))).toBe(true);
+    expect(result.stdout).toContain('✓ added the Focsd section to AGENTS.md');
+    const text = readFileSync(join(root, 'AGENTS.md'), 'utf8');
+    expect(text.startsWith('mine\n\n<!-- focsd:start -->')).toBe(true);
+    expect(text.trimEnd().endsWith('<!-- focsd:end -->')).toBe(true);
+  });
+
+  it('--dry-run writes nothing', () => {
+    const result = run('init', '--agent', '--dry-run');
+    expect(result.status).toBe(0);
+    expect(result.stdout).toContain('would create AGENTS.md');
+    expect(result.stdout).toContain('Dry run: nothing was written.');
+
+    for (const file of files) expect(existsSync(join(root, file))).toBe(false);
   });
 
   it('works next to an existing focsd.json without changing it', () => {
@@ -178,10 +192,57 @@ describe('focsd init --agent', () => {
     expect(readFileSync(join(root, 'focsd.json'), 'utf8')).toBe(state);
   });
 
-  it('refuses --dir and --install with --agent, and lists the flag in --help', () => {
+  it('refuses --dir and --install with --agent, --dry-run without it, and lists the flags in --help', () => {
     expect(run('init', '--agent', '--dir', 'x').status).toBe(1);
     expect(run('init', '--agent', '--install').stderr).toContain('--agent');
-    expect(run('--help').stdout).toContain('--agent');
+    expect(run('init', '--dry-run').stderr).toContain('--dry-run only works with `init --agent`');
+    expect(existsSync(join(root, 'focsd.json'))).toBe(false);
+    const help = run('--help').stdout;
+    expect(help).toContain('--agent');
+    expect(help).toContain('--ai');
+    expect(help).toContain('--dry-run');
+  });
+});
+
+describe('focsd validate', () => {
+  const put = (rel, text) => {
+    mkdirSync(join(root, rel, '..'), { recursive: true });
+    writeFileSync(join(root, rel), text);
+  };
+
+  it('exits 0 and says so when nothing is found', () => {
+    put('src/a.html', '<focsd-button>Go</focsd-button>');
+    const result = run('validate');
+    expect(result.status).toBe(0);
+    expect(result.stdout).toContain('✓ No hand-rolled UI found (1 file(s) scanned).');
+  });
+
+  it('exits 1 and lists file:line, rule and the element to use', () => {
+    put('src/App.jsx', 'export const A = () => (\n  <div onClick={go}>Go</div>\n);\n');
+    const result = run('validate', 'src');
+    expect(result.status).toBe(1);
+    expect(result.stdout).toMatch(/^src\/App\.jsx:2:3 {2}focsd\/clickable-div {2}.+Use <focsd-button>\.$/m);
+  });
+
+  it('--json prints the findings, --quiet prints nothing; both keep the exit code', () => {
+    put('a.html', '<div class="modal">');
+    const json = run('validate', '--json');
+    expect(json.status).toBe(1);
+    expect(JSON.parse(json.stdout).findings[0]).toMatchObject({
+      file: 'a.html',
+      line: 1,
+      rule: 'focsd/custom-dialog',
+      suggest: 'focsd-dialog',
+    });
+    const quiet = run('validate', '--quiet');
+    expect(quiet.status).toBe(1);
+    expect(quiet.stdout).toBe('');
+    expect(run('validate', '--json', '--quiet').stderr).toContain('cannot be combined');
+  });
+
+  it("refuses a missing path and other commands' flags", () => {
+    expect(run('validate', 'missing').stderr).toContain('"missing" does not exist.');
+    expect(run('validate', '--all').status).toBe(1);
   });
 });
 

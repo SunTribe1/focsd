@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Autoloader · Focsd test bench</title>
+    <!-- Loads no element module itself: @focsd-dev/components/autoloader.js imports each one on demand (e2e/autoloader.spec.js). -->
+    <script type="module" src="/src/autoloader.js"></script>
+  </head>
+  <body>
+    <pg-header heading="Autoloader"></pg-header>
+    <main class="pg-stack">
+      <focsd-switch id="at-load">Notifications</focsd-switch>
+      <focsd-tabs id="tabs" label="Plans">
+        <focsd-tab>Monthly</focsd-tab>
+        <focsd-tab>Yearly</focsd-tab>
+        <focsd-tab-panel>Billed every month.</focsd-tab-panel>
+        <focsd-tab-panel>Billed once a year.</focsd-tab-panel>
+      </focsd-tabs>
+      <section id="later" aria-label="Added later"></section>
+      <pg-shadow-host id="shadow-host"></pg-shadow-host>
+    </main>
+  </body>
+</html>

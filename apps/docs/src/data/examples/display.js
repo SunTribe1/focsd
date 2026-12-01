@@ -35,19 +35,19 @@ export default {
     html: `<div class="stack">
   <div class="row">
     <focsd-tag tone="caution" shape="pill">
-      <svg slot="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg>
+      <svg slot="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0-18 0" /><path d="M12 7v5l3 3" /></svg>
       Waiting
     </focsd-tag>
     <focsd-tag tone="info" shape="pill">
-      <svg slot="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /><path d="M15 18H9" /><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /><circle cx="17" cy="18" r="2" /><circle cx="7" cy="18" r="2" /></svg>
+      <svg slot="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0" /><path d="M15 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0" /><path d="M5 17h-2v-11a1 1 0 0 1 1-1h9v12m-4 0h6m4 0h2v-6h-8m0-5h5l3 5" /></svg>
       Shipped
     </focsd-tag>
     <focsd-tag tone="positive" shape="pill">
-      <svg slot="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="m9 12 2 2 4-4" /></svg>
+      <svg slot="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0" /><path d="M9 12l2 2l4-4" /></svg>
       Delivered
     </focsd-tag>
     <focsd-tag shape="pill">
-      <svg slot="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /><path d="M15 18H9" /><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /><circle cx="17" cy="18" r="2" /><circle cx="7" cy="18" r="2" /></svg>
+      <svg slot="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0" /><path d="M15 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0" /><path d="M5 17h-2v-11a1 1 0 0 1 1-1h9v12m-4 0h6m4 0h2v-6h-8m0-5h5l3 5" /></svg>
       Canceled
     </focsd-tag>
   </div>
@@ -86,15 +86,15 @@ export default {
           '`size` takes `s`, `m` (default) or `l`; `shape="pill"` gives fully round ends. Use `icon` for a built-in icon or `slot="icon"` for your own.',
         html: `<div class="row">
   <focsd-tag size="s" shape="pill" tone="info" removable>
-    <svg slot="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /><path d="M15 18H9" /><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /><circle cx="17" cy="18" r="2" /><circle cx="7" cy="18" r="2" /></svg>
+    <svg slot="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0" /><path d="M15 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0" /><path d="M5 17h-2v-11a1 1 0 0 1 1-1h9v12m-4 0h6m4 0h2v-6h-8m0-5h5l3 5" /></svg>
     Small
   </focsd-tag>
   <focsd-tag shape="pill" tone="info" removable>
-    <svg slot="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /><path d="M15 18H9" /><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /><circle cx="17" cy="18" r="2" /><circle cx="7" cy="18" r="2" /></svg>
+    <svg slot="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0" /><path d="M15 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0" /><path d="M5 17h-2v-11a1 1 0 0 1 1-1h9v12m-4 0h6m4 0h2v-6h-8m0-5h5l3 5" /></svg>
     Medium
   </focsd-tag>
   <focsd-tag size="l" shape="pill" tone="info" removable>
-    <svg slot="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /><path d="M15 18H9" /><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /><circle cx="17" cy="18" r="2" /><circle cx="7" cy="18" r="2" /></svg>
+    <svg slot="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0" /><path d="M15 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0" /><path d="M5 17h-2v-11a1 1 0 0 1 1-1h9v12m-4 0h6m4 0h2v-6h-8m0-5h5l3 5" /></svg>
     Large
   </focsd-tag>
 </div>`,
@@ -471,5 +471,66 @@ document.getElementById('count-demo-button').addEventListener('click', () => {
         ],
       },
     ],
+  },
+  banner: {
+    summary: 'A page-level message in a tone, such as scheduled maintenance, as a named region with optional actions and a dismiss button.',
+    html: `<div class="stack">
+  <focsd-banner tone="info" headline="Scheduled maintenance" closable>
+    Billing is read-only on Sunday, January 10, from 02:00 to 03:00 UTC.
+  </focsd-banner>
+  <focsd-banner tone="caution" headline="Your trial ends in 3 days">
+    Add a payment method to keep your projects.
+    <focsd-button slot="actions">Add payment method</focsd-button>
+  </focsd-banner>
+  <focsd-banner tone="critical" label="Service status">Payments are delayed. We are working on it.</focsd-banner>
+</div>`,
+    a11y: [
+      'A region landmark named by `label`, else its headline, else "Announcement", so people can jump to it from the landmarks list.',
+      'Not a live region: it is part of the page when it loads. If a banner appears later and people must hear it, call `announce()` from your code.',
+      'Tones match `focsd-alert` and each has its own icon, so color is never the only signal.',
+      '`closable` adds a dismiss button named "Close" plus the banner\'s name. It fires a cancelable `focsd-dismiss` (it bubbles), then hides the banner. Remembering the dismissal is up to the app; cancel the event to keep the banner or remove it yourself.',
+      'When the banner hides, the dismiss button had focus: move focus to a sensible place, such as the main heading, if the page needs it.',
+    ],
+    keyboard: [['Enter / Space (dismiss button)', 'Dismiss the banner']],
+  },
+  countdown: {
+    summary: "The time left until a moment, in days, hours, minutes and seconds, with unit names in the reader's language.",
+    html: `<div class="stack">
+  <focsd-countdown id="countdown-demo" label="Sale ends"></focsd-countdown>
+  <focsd-countdown id="countdown-short" label="Launch" unit-display="short" precision="minute"></focsd-countdown>
+</div>`,
+    script: `const inThreeDays = new Date(Date.now() + 3 * 86_400_000 + 4 * 3_600_000).toISOString();
+
+document.getElementById('countdown-demo').datetime = new Date(Date.now() + 90_000).toISOString();
+document.getElementById('countdown-short').datetime = inThreeDays;`,
+    a11y: [
+      'A `role="timer"`, which is not announced as it ticks: a screen reader never hears every second. When it reaches zero it announces "Sale ends ended" once, through the shared announcer, and fires `focsd-finish`.',
+      'Numbers and unit names come from `Intl.NumberFormat` in the nearest `lang` (or `locale`). With `unit-display="short"` or `"narrow"` the abbreviations are hidden from assistive technology and the long form ("3 days, 4 hours") is read instead.',
+      'It ticks only while it is on screen and the page is visible, and keeps a single timer for the end while paused, so `focsd-finish` still fires on time.',
+      'The digits change in place, without animation, so it looks the same under `prefers-reduced-motion`.',
+      'A `datetime` already in the past shows zero and fires nothing.',
+    ],
+    keyboard: [],
+  },
+  'activity-feed': {
+    summary: 'A list of recent events: who did what to which item, and when, with an avatar and relative time.',
+    html: `<focsd-activity-feed label="Recent activity" style="max-inline-size: 32rem">
+  <focsd-activity-item actor="Amara Okafor" datetime="2026-11-30T14:12:00Z" icon="edit">
+    commented on <a href="#">Invoice 1042</a>
+  </focsd-activity-item>
+  <focsd-activity-item actor="Lukas Brandt" datetime="2026-11-30T09:40:00Z" icon="check" tone="positive">
+    marked <a href="#">Invoice 1039</a> as paid
+  </focsd-activity-item>
+  <focsd-activity-item datetime="2026-11-28T07:00:00Z" icon="alert-triangle" tone="caution">
+    Payment reminder sent for <a href="#">Invoice 1031</a>
+  </focsd-activity-item>
+</focsd-activity-feed>`,
+    a11y: [
+      'A list (`role="list"` and `role="listitem"`), named by `label` or "Activity", so screen readers give the number of events and list navigation. It is not the APG feed pattern, which is for streams that load more as you scroll.',
+      'Each item reads as one sentence: the actor, the action and target in the slot, then the time ("Amara Okafor commented on Invoice 1042, 2 hours ago, November 30, 2026 at 2:12 PM").',
+      "The avatar and icon are decorative; the actor's name is in the text. The time is a `focsd-relative-time` that keeps itself current without announcing.",
+      'Links in the slot are ordinary links in the tab order.',
+    ],
+    keyboard: [],
   },
 };

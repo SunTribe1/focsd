@@ -117,7 +117,7 @@ const GUIDE_TOPICS = [
   { slug: 'foundations/accessibility', keywords: ['accessibility', 'accessible', 'a11y', 'wcag', 'aria', 'screen reader', 'keyboard'] },
   { slug: 'guides/accessibility-conformance', keywords: ['wcag', 'conformance', 'vpat', 'audit', 'compliance'] },
   { slug: 'guides/screen-reader-testing', keywords: ['screen reader', 'nvda', 'voiceover', 'jaws', 'testing'] },
-  { slug: 'foundations/icons', keywords: ['icon', 'icons', 'lucide', 'svg'] },
+  { slug: 'foundations/icons', keywords: ['icon', 'icons', 'tabler', 'lucide', 'svg'] },
   { slug: 'foundations/localization', keywords: ['localization', 'translate', 'translation', 'i18n', 'language', 'rtl', 'locale'] },
   {
     slug: 'getting-started/ai-assistants',

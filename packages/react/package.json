@@ -1,7 +1,7 @@
 {
   "name": "@focsd-dev/react",
   "version": "1.0.0",
-  "description": "React wrappers for Focsd components.",
+  "description": "React wrappers for the Focsd web components: typed props and events for the accessible custom elements.",
   "license": "MIT",
   "homepage": "https://focsd.dev",
   "repository": {
@@ -15,6 +15,7 @@
   "keywords": [
     "a11y",
     "accessibility",
+    "accessible",
     "component-library",
     "custom-elements",
     "design-system",

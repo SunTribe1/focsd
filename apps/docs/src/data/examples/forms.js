@@ -165,6 +165,27 @@ export default {
       ['Home / End', 'Jump to min / max'],
     ],
   },
+  'range-slider': {
+    summary: 'A lower and an upper value on one track, set with two thumbs that cannot cross.',
+    html: `<div class="stack">
+  <focsd-range-slider label="Price" name="price" min="0" max="500" step="10" value-low="80" value-high="320" value-text="\${value}"></focsd-range-slider>
+  <focsd-range-slider label="Guests" min="1" max="12" value-low="2" value-high="6" hint="Rooms sleep up to 12."></focsd-range-slider>
+</div>`,
+    a11y: [
+      'Follows the APG multi-thumb slider: each thumb is `role="slider"`, named "Minimum Price" and "Maximum Price", with `aria-valuenow`, `aria-valuemin`, `aria-valuemax` and `aria-valuetext` from the `value-text` template.',
+      "A thumb's `aria-valuemin` and `aria-valuemax` stop at the other thumb, so the thumbs cannot cross and screen readers announce the real limits.",
+      'Arrow keys follow the reading direction: in right-to-left pages Arrow Right lowers the value.',
+      'In a form it submits two entries under its `name`, low then high, as `focsd-slider[range]` does: read them with `formData.getAll(name)`.',
+      READONLY_NOTE,
+      FORM_NOTE,
+    ],
+    keyboard: [
+      ['Arrow keys', 'Move the focused thumb by `step`'],
+      ['Page Up / Down', 'Move it by 10 × `step`'],
+      ['Home / End', 'Move it to its lowest / highest allowed value (the minimum, or the other thumb)'],
+      ['Tab', 'Move between the two thumbs'],
+    ],
+  },
   'otp-field': {
     summary: 'One-time code entry split into single-digit cells.',
     html: `<div class="stack">

@@ -118,6 +118,20 @@ New elements and upgrades follow the rule from the start, so none of these was r
 - The notification center never keeps the data: the app listens for `focsd-read` and
   `focsd-dismiss`, updates its list and sets `notifications` again.
 
+## Events added in wave 22
+
+| Element           | Event           | `detail`                                                                  |
+| ----------------- | --------------- | ------------------------------------------------------------------------- |
+| `focsd-banner`    | `focsd-dismiss` | none (plain `Event`), cancelable: cancel it to keep the banner            |
+| `focsd-countdown` | `focsd-finish`  | none (plain `Event`), once, when the countdown reaches zero while it runs |
+
+- `focsd-banner` reuses the notification center's `focsd-dismiss` name. It fires before the banner
+  hides; the app remembers the dismissal (in storage or on the server) if it should last.
+- `focsd-countdown` does not fire `focsd-finish` for a `datetime` already in the past when it is
+  set: nothing ended while it was on screen (rule 6).
+- `focsd-range-slider` fires `input` and `change` like `focsd-slider`. `focsd-activity-feed` and
+  `focsd-activity-item` fire no events.
+
 ## Renamed events (quality batch B9)
 
 Nothing was published under the old names, so there are no aliases.

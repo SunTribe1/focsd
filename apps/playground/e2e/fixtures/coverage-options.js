@@ -29,7 +29,7 @@ export const coverageOptions = {
   name: 'Focsd end-to-end coverage',
   outputDir: './coverage',
   reports: ['v8', 'console-summary', 'json-summary'],
-  entryFilter: (entry) => /\/packages\/[^/]+\/src\//.test(entry.url) && !/phone-data|lucide-paths/.test(entry.url),
+  entryFilter: (entry) => /\/packages\/[^/]+\/src\//.test(entry.url) && !/phone-data|tabler-paths/.test(entry.url),
   sourcePath: sourceKey,
   cleanCache: false,
 };

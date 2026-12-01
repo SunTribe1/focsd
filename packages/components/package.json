@@ -1,7 +1,7 @@
 {
   "name": "@focsd-dev/components",
   "version": "1.0.0",
-  "description": "Focsd styled web components (Wayfinding theme).",
+  "description": "Focsd web component library: free, accessible UI components (Lit custom elements) for HTML, React, Vue, Angular and Svelte, tested against WCAG 2.2 AA.",
   "license": "MIT",
   "homepage": "https://focsd.dev",
   "repository": {
@@ -15,6 +15,7 @@
   "keywords": [
     "a11y",
     "accessibility",
+    "accessible",
     "angular",
     "component-library",
     "custom-elements",
@@ -30,6 +31,7 @@
     "ui-library",
     "vue",
     "wcag",
+    "web-component-library",
     "web-components"
   ],
   "type": "module",
@@ -85,7 +87,8 @@
     "build": "node ../../scripts/build-dist.mjs && pnpm analyze && pnpm types",
     "analyze": "cd ../.. && cem analyze --globs \"packages/primitives/src/**/*.js\" \"packages/components/src/**/*.js\" --litelement --outdir packages/components",
     "test": "vitest run && tsc -p test/types && tsc -p test/types/per-file",
-    "types": "node ../../scripts/emit-types.mjs && node ../../scripts/type-integrations.mjs"
+    "types": "node ../../scripts/emit-types.mjs && node ../../scripts/type-integrations.mjs",
+    "generate:autoloader": "node scripts/gen-autoloader.mjs"
   },
   "dependencies": {
     "@focsd-dev/primitives": "workspace:*",
@@ -106,6 +109,8 @@
     "./src/focsd-*.js",
     "./dist/index.js",
     "./dist/focsd-*.js",
+    "./src/autoloader.js",
+    "./dist/autoloader.js",
     "./src/upgrade.css",
     "./dist/upgrade.css"
   ],

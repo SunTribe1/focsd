@@ -5,9 +5,11 @@ import { examples } from '../data/examples/index.js';
 import { FORM_GROUPS } from '../data/sidebar.js';
 import { THUMBS } from '../data/thumbnails.js';
 import Register from './Register.astro';
+import CodeDrawer from './gallery/CodeDrawer.astro';
+import { categoryKey, searchText } from '../data/gallery.js';
 import '@focsd-dev/tokens/presets.css';
 
-type Item = { name: string; slug: string; tag: string };
+type Item = { name: string; slug: string; tag: string; category: string };
 
 const missing = byCategory.flatMap(({ items }) => items).filter((c) => !THUMBS[c.slug]);
 
@@ -25,10 +27,36 @@ const sections = byCategory.flatMap(({ category, items }) =>
 
 const props = Object.fromEntries(Object.entries(THUMBS).flatMap(([slug, t]) => (t.props ? [[slug, t.props]] : [])));
 
+const total = new Set(sections.flatMap(({ items }) => items.map((c: Item) => c.slug))).size;
+const categories = byCategory.map(({ category }) => [categoryKey(category), category]);
+
 const presets = [['', presetData.default.label], ...Object.entries(presetData.presets).map(([id, p]) => [id, p.label])];
 ---
 
-<div class="gp not-content">
+<div class="gp not-content" data-gp-root>
+  <div class="gp-filters" role="search" aria-label="Components">
+    <focsd-search-field
+      class="gp-search"
+      data-gp-search
+      label="Search"
+      placeholder="Name, tag or purpose"
+      autocomplete="off"
+    ></focsd-search-field>
+    <focsd-select class="gp-category" data-gp-category label="Category" value="">
+      <focsd-option value="">All categories</focsd-option>
+      {categories.map(([key, label]) => (
+        <focsd-option value={key}>{label}</focsd-option>
+      ))}
+    </focsd-select>
+    <focsd-select class="gp-sort" data-gp-sort label="Sort" value="category">
+      <focsd-option value="category">By category</focsd-option>
+      <focsd-option value="az">A–Z</focsd-option>
+    </focsd-select>
+    <p class="gp-status" role="status" data-gp-status>
+      {total} components
+    </p>
+  </div>
+
   <div class="gp-bar" role="group" aria-label="Preview every component with">
     <focsd-select class="gp-preset" label="Preset" value="">
       {presets.map(([id, label]) => (
@@ -64,23 +92,47 @@ const presets = [['', presetData.default.label], ...Object.entries(presetData.pr
       })();
     </script>
     {sections.map(({ id, title, items }) => (
-      <section aria-labelledby={`gp-${id}`}>
+      <section aria-labelledby={`gp-${id}`} data-gp-section>
         <h2 id={`gp-${id}`}>
           {title} <span class="gp-count">{items.length}</span>
         </h2>
         <ul class="gp-grid">
           {items.map((c: Item) => (
-            <li class="gp-card" data-gp-card={c.slug}>
+            <li
+              class="gp-card"
+              data-gp-card={c.slug}
+              data-gp-name={c.name}
+              data-gp-cat={categoryKey(c.category)}
+              data-gp-search={searchText(c)}
+            >
               <div class:list={['gp-thumb', { 'gp-zoom': THUMBS[c.slug].zoom }]} inert aria-hidden="true" set:html={THUMBS[c.slug].html} />
-              <a class="gp-name" href={`/components/${c.slug}/`}>
-                {c.name}
-              </a>
+              <div class="gp-head">
+                <a class="gp-name" href={`/components/${c.slug}/`}>
+                  {c.name}
+                </a>
+                <focsd-button class="gp-code" data-gp-code={c.slug} variant="quiet" haspopup="dialog">
+                  Code<span class="sr-only"> for {c.name}</span>
+                </focsd-button>
+              </div>
               <p class="gp-summary">{examples[c.slug]?.summary}</p>
             </li>
           ))}
         </ul>
       </section>
     ))}
+    <section aria-labelledby="gp-az" data-gp-az hidden>
+      <h2 id="gp-az">
+        All components, A–Z <span class="gp-count">{total}</span>
+      </h2>
+      <ul class="gp-grid"></ul>
+    </section>
+    <focsd-empty-state class="gp-empty" data-gp-empty headline="No components match" level="2" hidden>
+      Try another word, or show every category.
+      <focsd-button slot="actions" data-gp-clear>
+        Clear filters
+      </focsd-button>
+    </focsd-empty-state>
+    <CodeDrawer />
   </div>
   <script type="application/json" id="gp-props" set:html={JSON.stringify(props)} />
 </div>
@@ -89,6 +141,11 @@ const presets = [['', presetData.default.label], ...Object.entries(presetData.pr
 
 <script>
   import type { Thumb } from '../data/thumbnails.js';
+  import { initFilters } from './gallery/filters.ts';
+
+  const root = document.querySelector<HTMLElement>('[data-gp-root]');
+
+  if (root) initFilters(root);
 
   const stage = document.querySelector<HTMLElement>('[data-gp-stage]');
   const preset = document.querySelector<HTMLElement & { value: string }>('.gp-preset');
@@ -184,13 +241,42 @@ const presets = [['', presetData.default.label], ...Object.entries(presetData.pr
     }
   }
 
+  .gp-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: var(--focsd-space-3) var(--focsd-space-5);
+  }
+  .gp-search {
+    flex: 1 1 16rem;
+  }
+  /* Category and sort are the same dropdown, at the same size. */
+  .gp-category,
+  .gp-sort {
+    flex: 0 1 12rem;
+    min-inline-size: 10rem;
+  }
+  .gp-status {
+    flex-basis: 100%;
+    margin: 0;
+    color: var(--focsd-ink-muted);
+    font-size: var(--focsd-text-small-size);
+  }
+  .gp-theme-target [hidden] {
+    display: none !important;
+  }
+
   .gp-bar focsd-select {
     min-inline-size: 10rem;
   }
   /* The area the bar themes: its own ground, so a light preview on a dark page still reads as light. */
   .gp-theme-target {
     display: grid;
+    align-content: start;
     gap: var(--focsd-space-7);
+    /* Fewer results never make the page shorter than the window, so typing does not pull the
+       filter bar up or down. */
+    min-block-size: 100dvh;
     padding: var(--focsd-space-5);
     border-radius: var(--focsd-radius-surface);
     background: var(--focsd-ground);
@@ -220,6 +306,7 @@ const presets = [['', presetData.default.label], ...Object.entries(presetData.pr
     position: relative;
     display: grid;
     grid-template-rows: 14rem auto 1fr;
+    align-content: start;
     gap: var(--focsd-space-2);
     min-inline-size: 0;
     margin: 0;
@@ -228,12 +315,18 @@ const presets = [['', presetData.default.label], ...Object.entries(presetData.pr
     border-radius: var(--focsd-radius-surface);
     background: var(--focsd-surface);
     transition: border-color var(--focsd-duration-quick) var(--focsd-ease-move);
+    /* Cards off screen are not laid out or painted until they scroll near: most of the gallery's
+       first render and every filter change get cheaper. The size placeholder keeps the scrollbar steady. */
+    content-visibility: auto;
+    contain-intrinsic-size: auto 20.5rem;
   }
   .gp-card:hover {
     border-color: var(--focsd-edge);
   }
   /* The thumbnail is the real component, but inert: the card opens its page. */
   .gp-thumb {
+    /* A live component that re-measures itself (charts, grids, carousels) cannot move the page. */
+    contain: strict;
     display: grid;
     place-items: center;
     min-inline-size: 0;
@@ -247,11 +340,56 @@ const presets = [['', presetData.default.label], ...Object.entries(presetData.pr
   }
   .gp-thumb > :global(*) {
     max-inline-size: 100%;
+    transition: opacity var(--focsd-duration-quick) var(--focsd-ease-move);
+  }
+  /* Until every component in a thumbnail is defined, show a skeleton in its place and keep the real
+     content transparent; it fades in once ready instead of popping in. CSS only, no extra DOM. */
+  .gp-thumb {
+    position: relative;
+  }
+  :global(.gp-thumb:has(:not(:defined)) > *) {
+    visibility: hidden;
+    opacity: 0;
+  }
+  :global(.gp-thumb:has(:not(:defined)))::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(color-mix(in oklch, var(--focsd-ink) 12%, transparent) 0 0) center calc(50% - 0.8rem) / 55% 0.9rem no-repeat,
+      linear-gradient(color-mix(in oklch, var(--focsd-ink) 12%, transparent) 0 0) center calc(50% + 0.8rem) / 35% 0.9rem no-repeat;
+    animation: gp-skeleton 1.6s var(--focsd-ease-move) infinite;
+  }
+  @keyframes gp-skeleton {
+    50% {
+      opacity: 0.55;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .gp-thumb > :global(*) {
+      transition: none;
+    }
+    :global(.gp-thumb:has(:not(:defined)))::after {
+      animation: none;
+    }
   }
   /* Page-sized components (header, footer, grid) at a little under three quarters of their size. */
   .gp-zoom > :global(*) {
     zoom: 0.72;
     max-inline-size: 138%;
+  }
+  .gp-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--focsd-space-2);
+    min-inline-size: 0;
+  }
+  /* Above the name link's card-sized target, so the card still opens the page everywhere else. */
+  .gp-code {
+    position: relative;
+    z-index: 1;
+    flex: none;
   }
   .gp-name {
     color: var(--focsd-ink);

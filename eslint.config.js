@@ -267,10 +267,11 @@ export default [
   },
 
   // Size budgets count what a page loads up front, so import() would move code out of them unseen.
-  // Only the icon registry may load lazily: its sanitizer, capped in size.test.mjs (B11 fix I2).
+  // Only the icon registry may load lazily: its sanitizer, capped in size.test.mjs (B11 fix I2). The autoloader
+  // imports nothing but element modules, each capped by its own row in size.test.mjs, and is capped itself.
   {
     files: ['packages/*/src/**/*.js'],
-    ignores: ['packages/primitives/src/internal/icons.js'],
+    ignores: ['packages/primitives/src/internal/icons.js', 'packages/components/src/autoloader.js'],
     rules: {
       'no-restricted-syntax': [
         'error',

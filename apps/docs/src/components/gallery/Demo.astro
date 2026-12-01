@@ -1,0 +1,18 @@
+---
+import type { GalleryDemo } from '../../data/gallery.js';
+
+interface Props {
+  demo: GalleryDemo;
+  title: string;
+}
+
+const { demo, title } = Astro.props;
+---
+
+<div class="gd-demo">
+  {demo.frame ? (
+    <iframe class="gd-frame" src={`/examples/${demo.key}/`} title={`${title} example`} loading="lazy" />
+  ) : (
+    <div class="gd-preview focsd-example-preview" data-gd-run={demo.script ? demo.key : undefined} set:html={demo.html} />
+  )}
+</div>

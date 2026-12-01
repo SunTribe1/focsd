@@ -92,6 +92,7 @@ export default defineConfig({
         'progress-ring': resolve(import.meta.dirname, 'progress-ring.html'),
         'badge-indicator': resolve(import.meta.dirname, 'badge-indicator.html'),
         sortable: resolve(import.meta.dirname, 'sortable.html'),
+        autoloader: resolve(import.meta.dirname, 'autoloader.html'),
         'block-dashboard': resolve(import.meta.dirname, 'blocks/dashboard.html'),
         'block-empty-app': resolve(import.meta.dirname, 'blocks/empty-app.html'),
         'block-settings': resolve(import.meta.dirname, 'blocks/settings.html'),

@@ -319,3 +319,13 @@ export { FocsdStatusDotBase } from './display/status-dot-base.js';
 export { FocsdLightboxBase } from './display/lightbox-base.js';
 
 export { FocsdImageCompareBase } from './display/image-compare-base.js';
+
+export { FocsdRangeSliderBase } from './forms/range-slider-base.js';
+
+export { FocsdBannerBase } from './display/banner-base.js';
+
+export { FocsdCountdownBase } from './display/countdown-base.js';
+
+export { FocsdActivityFeedBase } from './data/activity-feed-base.js';
+
+export { FocsdActivityItemBase } from './data/activity-item-base.js';

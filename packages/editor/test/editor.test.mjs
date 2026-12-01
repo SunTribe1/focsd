@@ -26,7 +26,8 @@ describe('isSafeLink', () => {
 // 140 KB plus 0.5 KB for the shared localize terms added in 21.0 (measured: 143,642 B now, 143,360 B with the old terms),
 // plus 0.5 KB for the form control's built-in validation (error-message, warning-pattern) on 2026-11-26 (measured 144,034 B after the size pass).
 // 2026-11-27, 1.0 review items (signature terms in the shared term table, strict index checks): 144889 B, so 141.5 KB.
-const BUDGET_KB = 141.5;
+// 2026-12-01, wave 22 (range slider, banner, countdown, activity feed: four terms in the shared table, owner raised budgets): 144930 B.
+const BUDGET_KB = 141.75;
 
 it(`the editor stays under ${BUDGET_KB} KB gzip (Tiptap and ProseMirror included)`, async () => {
   const entry = fileURLToPath(new URL('../src/index.js', import.meta.url));

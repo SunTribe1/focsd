@@ -87,7 +87,7 @@ export function cellContent(g, column, row) {
   if (column.render) return column.render(value, row);
   const text = formattedText(g, column, value);
 
-  return builtInCell(column, value, text) ?? text;
+  return builtInCell(column, value, text, { row, locale: g.resolvedLocale }) ?? text;
 }
 
 /**

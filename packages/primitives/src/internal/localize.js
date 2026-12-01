@@ -683,6 +683,14 @@ export const en = {
   notificationsEmpty: "You're all caught up",
   /** @param {number} count */
   notificationsNew: (count) => (count === 1 ? '1 new notification' : `${count} new notifications`),
+  /** focsd-banner's region name when it has no `label` or headline. */
+  banner: 'Announcement',
+  /** focsd-countdown's name in its "ended" announcement when it has no `label`. */
+  countdown: 'Countdown',
+  /** @param {string} name The countdown's label. */
+  countdownEnded: (name) => `${name}: time is up`,
+  /** focsd-activity-feed's default name. */
+  activity: 'Activity',
 };
 
 /** @type {Translation} */

@@ -19,6 +19,8 @@ const tags = [
 
 /** Parts an element module defines with its own tag: children it reads, or elements it renders. */
 const PARTS = {
+  'focsd-activity-feed': ['focsd-activity-item', 'focsd-avatar', 'focsd-relative-time'],
+  'focsd-activity-item': ['focsd-avatar', 'focsd-relative-time'],
   'focsd-accordion': ['focsd-accordion-item'],
   'focsd-avatar-group': ['focsd-avatar'],
   'focsd-bottom-nav': ['focsd-bottom-nav-item'],
@@ -58,6 +60,8 @@ const PARTS = {
   'focsd-tabs': ['focsd-tab', 'focsd-tab-panel'],
   'focsd-tag-input': ['focsd-option', 'focsd-option-group'],
   'focsd-timeline': ['focsd-timeline-item'],
+  // Shares FocsdSlider's styles, so loading it also defines the single-value slider.
+  'focsd-range-slider': ['focsd-slider'],
   'focsd-toggle-group': ['focsd-toggle'],
   'focsd-tree': ['focsd-tree-item'],
 };

@@ -138,7 +138,8 @@ export class FocsdComboboxBase extends FormControlMixin(FocsdElement) {
    * @returns {HTMLInputElement | null}
    */
   get input() {
-    return this.renderRoot.querySelector('input[role="combobox"]');
+    // No render root yet when `error` is set from markup before the first update.
+    return this.renderRoot?.querySelector?.('input[role="combobox"]') ?? null;
   }
 
   /**

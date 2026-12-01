@@ -13,6 +13,7 @@
  * @property {import('@focsd-dev/primitives').Tone} [tone] Shows the value as a status chip in this tone.
  * @property {string} [color] Shows the value as a chip in a category color (`blue`, `violet`, `pink`, `red`, `orange`, `amber`, `green`, `teal`); colorful presets such as Prismatic show it.
  * @property {string} [icon] An icon before the chip's text, from the default icon library.
+ * @property {'online' | 'offline' | 'busy' | 'warning' | 'error' | 'neutral'} [status] The dot this value shows in a `display: 'status'` column.
  */
 
 /**
@@ -43,7 +44,14 @@
  * @property {Intl.NumberFormatOptions | Intl.DateTimeFormatOptions} [formatOptions] Passed to Intl (number and date columns).
  * @property {(value: unknown, row: T) => string | null | undefined} [validate] Returns an error message.
  * @property {(value: unknown, row: T) => unknown} [render] Cell content (text or a Lit template) instead of the formatted value.
- * @property {'avatar'} [display] `avatar` shows each value as a name with an avatar.
+ * @property {'avatar' | 'status' | 'progress' | 'boolean' | 'relative' | 'link'} [display] How a cell shows its value
+ *   beside the formatted text: `avatar` (a name with an avatar), `status` (a status dot: the option's `status`, else the
+ *   value), `progress` (a meter bar from `min` to `max`, 0 to 100 by default), `boolean` (a check or a cross),
+ *   `relative` (a date as "3 days ago") or `link` (a link to `href`). The mark is decorative: the cell reads as its text.
+ * @property {string} [currency] An ISO 4217 code (`EUR`): a number column shows its values as money in that currency.
+ * @property {(value: unknown, row: T) => string} [href] The URL of a `display: 'link'` cell (default: the value).
+ *   Only `http:`, `https:`, `mailto:` and relative URLs become links.
+ * @property {string} [target] The links' `target`, such as `_blank` (`display: 'link'`).
  * @property {[string, string]} [labels] Words for false and true (boolean columns), e.g. ['No', 'Yes'].
  * @property {'sum' | 'avg' | 'min' | 'max' | 'count' | ((values: unknown[], column: Column) => unknown)} [aggregate]
  *   Summary shown on group rows.

@@ -254,3 +254,13 @@ export { FocsdSignaturePad } from './focsd-signature-pad.js';
 export { FocsdNotificationCenter } from './focsd-notification-center.js';
 
 export { FocsdNotification } from './focsd-notification.js';
+
+export { FocsdRangeSlider } from './focsd-range-slider.js';
+
+export { FocsdBanner } from './focsd-banner.js';
+
+export { FocsdCountdown } from './focsd-countdown.js';
+
+export { FocsdActivityFeed } from './focsd-activity-feed.js';
+
+export { FocsdActivityItem } from './focsd-activity-item.js';

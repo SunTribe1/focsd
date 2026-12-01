@@ -19,7 +19,7 @@ The selection is drawn from what the libraries in the research (shadcn/ui, MUI, 
 | 7 | Tag / chip | `focsd-tag` | Display | Static + optional remove button | 2 | built |
 | 8 | Card | `focsd-card` | Display | Static (article/section) | 2 | built |
 | 9 | Separator | `focsd-separator` | Layout | Separator | 2 | built |
-| 10 | Alert / banner | `focsd-alert` | Feedback | Alert / status | 2 | built |
+| 10 | Alert | `focsd-alert` | Feedback | Alert / status | 2 | built |
 | 11 | Avatar | `focsd-avatar` | Display | Img with text fallback | 2 | built |
 | 12 | Avatar group | `focsd-avatar-group` | Display | List | 2 | built |
 | 13 | Kbd | `focsd-kbd` | Display | Static | 2 | built |
@@ -138,6 +138,10 @@ The selection is drawn from what the libraries in the research (shadcn/ui, MUI, 
 | 126 | Notification center | `focsd-notification-center` | Overlays | Non-modal popover dialog + list | 21 | built |
 | 127 | Dock | `focsd-dock` | Actions | Radio group (selection follows focus) | 21 | built |
 | 128 | File changes | `focsd-file-changes` | AI | List of buttons (arrow keys) | 21 | built |
+| 129 | Range slider | `focsd-range-slider` | Forms | Slider (multi-thumb) | 22 | built |
+| 130 | Banner | `focsd-banner` | Feedback | Region landmark (not live) + dismiss button | 22 | built |
+| 131 | Countdown | `focsd-countdown` | Utility | Timer (role=timer, not live); announces once at zero | 22 | built |
+| 132 | Activity feed | `focsd-activity-feed` | Display | List of items (avatar, relative time) | 22 | built |
 
 ## Waves
 1. **Foundation (5):** patterns for forms, overlays and composite keyboard navigation, the headless/styled split and the React adapter. Spec: `superpowers/specs/2026-10-04-foundation-mvp-design.md`.

@@ -11,7 +11,7 @@
  * - an assignment of a lettered string literal to one of their properties (`el.ariaLabel = 'Close'`,
  *   `el.title = …`) or to `textContent` / `innerText` (review item 130).
  *
- * Allowed files: `internal/localize.js`, `terms.js` in `@focsd-dev/ai` and `lucide-paths.js`.
+ * Allowed files: `internal/localize.js`, `terms.js` in `@focsd-dev/ai` and `tabler-paths.js`.
  * Allowed lines: a comment `visible-string: <reason>` (a reason of four or more characters) on the
  * line of the finding or the line before it. Inside a template, use a hole:
  * `${/* visible-string: <reason> *\/ ''}`.
@@ -28,7 +28,7 @@ import { walk } from './lib/walk.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const PACKAGES = ['primitives', 'components', 'charts', 'data-grid', 'editor', 'ai'];
-const ALLOWED_FILES = [/\/internal\/localize\.js$/, /\/packages\/ai\/src\/terms\.js$/, /\/lucide-paths\.js$/];
+const ALLOWED_FILES = [/\/internal\/localize\.js$/, /\/packages\/ai\/src\/terms\.js$/, /\/tabler-paths\.js$/];
 const MARKER = /visible-string:\s*(\S.*)$/;
 const NAMES = 'aria-label|aria-description|aria-placeholder|aria-roledescription|aria-valuetext|title|placeholder|alt|label|summary';
 const VISIBLE = new RegExp(`^(?:${NAMES})$`);

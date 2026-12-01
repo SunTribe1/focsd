@@ -1,22 +1,42 @@
 ---
 title: Icons
-description: Use the built-in Lucide icons, or bring your own icon kit (Lucide, Font Awesome, Heroicons, react-icons or a custom set) in every component, from plain HTML, React, Vue or Svelte.
+description: Use the 36 built-in Tabler icons (MIT), or bring your own icon kit (Lucide, Font Awesome, Heroicons, react-icons or a custom set) in every Focsd component.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
+import IconGrid from '../../../components/IconGrid.astro';
 
-Focsd's 36 built-in icons are [Lucide](https://lucide.dev) icons (ISC license), copied in at build time, so there is no icon dependency to install. The full Lucide set is one adapter away. Bring any icon set you already use: register it once, and `focsd-icon`, `focsd-icon-button` and the icons our components draw internally can all use it.
+Focsd ships 36 icons, and you can bring any icon set you already use. Register it once, and `focsd-icon`, `focsd-icon-button` and the icons our components draw internally can all use it.
+
+## Built-in icons
+
+The built-in icons come from the outline set of [Tabler Icons](https://tabler.io/icons): 24 × 24, 2px stroke, round caps and joins. They are copied into the package at build time, so there is no icon dependency to install.
+
+**License:** Tabler Icons are MIT licensed, the same as Focsd (Copyright (c) 2020-2026 Paweł Kuna). The full text ships as `LICENSE-tabler.txt` in each package that draws them. The few icons components draw that the set below lacks (the notification bell, the theme toggle's options, the editor toolbar and the AI kit's attach and feedback buttons) are Tabler icons too.
+
+<IconGrid />
+
+Use these names with `<focsd-icon name="…">`, `icon="…"` on components and `setSystemIcons`. `systemIconNames` lists the same names in code.
 
 ## Use an icon
 
 ```html
-<focsd-icon name="check"></focsd-icon>                       <!-- decorative -->
-<focsd-icon name="alert-triangle" label="Warning"></focsd-icon> <!-- meaningful: role="img" -->
-<focsd-icon src="/brand/logo.svg" label="Acme"></focsd-icon>  <!-- one SVG file -->
-<focsd-icon label="Acme"><svg viewBox="0 0 24 24">…</svg></focsd-icon> <!-- your own markup -->
+<!-- Decorative: hidden from assistive technology -->
+<focsd-icon name="check"></focsd-icon>
+
+<!-- Meaningful: role="img", named by label -->
+<focsd-icon name="alert-triangle" label="Warning"></focsd-icon>
+
+<!-- One SVG file -->
+<focsd-icon src="/brand/logo.svg" label="Acme"></focsd-icon>
+
+<!-- Your own markup -->
+<focsd-icon label="Acme"><svg viewBox="0 0 24 24">…</svg></focsd-icon>
 ```
 
-Icons are 1em and use the text color (`currentColor`), so they follow the theme and Windows High Contrast. Without `label` they are hidden from assistive technology. Give every icon-only button a `label`. Add `mirror` to directional icons, such as arrows, so they flip in right-to-left text.
+- Icons are 1em and use the text color (`currentColor`), so they follow the theme and Windows High Contrast.
+- Without `label`, an icon is hidden from assistive technology. Give every icon-only button a `label`.
+- Add `mirror` to directional icons, such as arrows, so they flip in right-to-left text.
 
 ## Bring your own icons
 
@@ -33,7 +53,7 @@ registerIconLibrary('lucide', { resolve: fromLucide(icons) });
 import { fas } from '@fortawesome/free-solid-svg-icons';
 registerIconLibrary('fa', { resolve: fromFontAwesome(fas) });
 
-// Any set as SVG strings (Heroicons, Tabler, Phosphor, your own)
+// Any set as SVG strings (the rest of Tabler, Heroicons, Phosphor, your own)
 registerIconLibrary('brand', { resolve: fromSvgStrings({ logo: '<svg viewBox="0 0 24 24">…</svg>' }) });
 
 // A folder of SVG files, fetched once and cached
@@ -50,11 +70,24 @@ setDefaultIconLibrary('lucide'); // <focsd-icon name="…"> now uses Lucide
 <focsd-icon-button icon="settings" label="Settings"></focsd-icon-button>
 ```
 
-`resolve` may return SVG markup, an `SVGElement`, a URL, `null` for unknown names, or a Promise of any of these. An optional `mutate(svg)` adjusts each icon, for example its stroke width. Libraries can be registered at any time; icons already on the page update.
+| `resolve(name)` may return | Result |
+| --- | --- |
+| SVG markup | Parsed and sanitized |
+| An `SVGElement` | Copied and sanitized (only an `<svg>` root counts) |
+| A URL | Fetched once, checked to be an SVG, sanitized |
+| A URL with `#id` | Drawn from a sprite sheet with `<use>` |
+| `null` | Unknown name: an empty 1em box and one console warning |
+| A Promise of any of these | Shown when it settles |
+
+An optional `mutate(svg)` adjusts each icon, for example its stroke width. Libraries can be registered at any time; icons already on the page update.
+
+<Aside type="caution">
+Iconify's API can serve any icon set by URL (`https://api.iconify.design/{set}/{name}.svg`), but every icon then loads from a third-party server. Self-host the icons for privacy and offline use.
+</Aside>
 
 ## System icons
 
-Components draw a small set of system icons: chevrons, close, check, calendar, sort arrows and so on. Override one, some or all of them. Anything you leave out keeps ours.
+Components draw a small set of system icons: chevrons, close, check, calendar, sort arrows and so on. They are the [built-in icons](#built-in-icons) above. Override one, some or all of them; anything you leave out keeps ours.
 
 ```js
 import { setSystemIcons, resetSystemIcons, systemIconNames } from '@focsd-dev/components';
@@ -63,9 +96,9 @@ setSystemIcons({
   x: { library: 'lucide', name: 'x' }, // from a registered library
   'chevron-down': '<svg viewBox="0 0 24 24">…</svg>', // or markup
 });
-```
 
-`systemIconNames` lists every name: `check`, `x`, `chevron-down`, `chevron-up`, `chevron-left`, `chevron-right`, `plus`, `minus`, `pipette`, `search`, `info`, `alert-circle`, `alert-triangle`, `external`, `menu`, `more`, `copy`, `eye`, `eye-off`, `calendar`, `upload`, `trash`, `edit`, `arrow-up`, `arrow-down`, `arrow-left`, `arrow-right`, `star`, `move` and `grip`.
+resetSystemIcons(); // back to the built-in set
+```
 
 To change the icon of one element instead, see [Icons in components](#icons-in-components).
 
@@ -95,7 +128,9 @@ Every component that shows an icon next to its label takes it the same two ways:
 | `focsd-icon`, `focsd-icon-button` | The default slot |
 | `focsd-disclosure`, `focsd-accordion-item` | `slot="icon"` replaces the chevron |
 
-Icons in these places are decorative and hidden from screen readers: the label names the control. They are 1em of `--focsd-icon-size` (default 1.15 × the text), and a slotted `<svg>` or `<img>` is sized to that box even when it sets its own width and height. Icon-font glyphs follow the font size.
+- Icons in these places are decorative and hidden from screen readers: the label names the control.
+- They are 1em of `--focsd-icon-size` (default 1.15 × the text). A slotted `<svg>` or `<img>` is sized to that box even when it sets its own width and height.
+- Icon-font glyphs follow the font size.
 
 ## Use your framework's icon components
 
@@ -154,10 +189,39 @@ We recommend SVG: it is sharper, it is accessible by default, and it needs no fo
 
 ## Security
 
-Every SVG string, element and file is sanitized before it is shown. The sanitizer keeps only drawing elements (shapes, paths, groups, `<use>`, gradients, masks, clip paths, markers, text and `<title>`); everything else, such as scripts, `<foreignObject>`, `<style>` and animation, is removed with its content, and a link (`<a>`) is replaced by the drawing inside it. Attributes are allowlisted too: drawing attributes (geometry, paint, stroke, gradients, masks, markers, text) and `data-*` stay; event handlers, `style`, `class`, `part` and `tabindex` go. A value may only use a same-icon `url(#id)`, color functions and transform functions, so external `url()`, `image-set()` and CSS escapes are removed, and `href` is kept only as a `#` fragment on `<use>` and paint servers. The root loses `transform`, `x` and `y`, so a drawing cannot leave its 1em box, and ids get a per-icon prefix so they cannot collide with the ids around them. Markup is parsed in an inert template, so nothing runs or loads while it is parsed. Fetched files are cached for the page's lifetime. A file that fails to load (an error status, or a response that is not an SVG) warns once in the console and is tried again only after the icon registry changes; a resolver that throws or rejects also warns once and renders the empty 1em box.
+Every icon you hand Focsd (SVG markup, an `SVGElement` or a file) is sanitized before it is shown. The built-in icons are path data that only ever becomes the `d` of a `<path>` Focsd creates, so they skip the sanitizer, and pages that use only them never load it.
 
-On pages that enforce Trusted Types, icons use a policy named `focsd-icons`. Allow it in your CSP (`trusted-types focsd-icons`), or register icons as DOM data (the Lucide and Font Awesome adapters), which needs no policy.
+### What the sanitizer keeps
 
-<Aside type="caution">
-Iconify's API can serve any icon set by URL (`https://api.iconify.design/{set}/{name}.svg`), but every icon then loads from a third-party server. Self-host the icons for privacy and offline use.
-</Aside>
+- **Drawing elements:** `<svg>`, `<g>`, `<defs>`, `<symbol>`, `<use>`, shapes and paths, `<text>` and `<tspan>`, gradients and `<stop>`, `<clipPath>`, `<mask>`, `<pattern>`, `<marker>`, `<title>` and `<desc>`.
+- **Links:** an `<a>` (or `<switch>`) is replaced by the drawing inside it.
+
+### What it removes
+
+- **Every other element, with its content:** `<script>`, `<foreignObject>`, `<style>`, `<image>`, animation and the rest.
+- **Attributes not on the drawing allowlist:** event handlers (`onload`, `onclick`…), `style`, `class`, `part` and `tabindex`.
+
+### Attributes and values
+
+| Rule | Detail |
+| --- | --- |
+| Allowlisted attributes stay | Geometry, paint, stroke, gradients, masks, markers, text attributes, and `data-*` |
+| Values cannot load anything | Only a same-icon `url(#id)`, color functions (`rgb()`, `hsl()`) and transform functions are allowed; external `url()`, `image-set()`, `var()` and CSS escapes remove the attribute |
+| `href` stays only as a fragment | `#id` on `<use>` and on paint servers (gradients and patterns) |
+| The root stays in its box | The root `<svg>` loses `transform`, `x` and `y`, so a drawing cannot leave its 1em box |
+| Ids cannot collide | Each id gets a per-icon prefix, and its `#id` and `url(#id)` references are rewritten to match |
+
+### Loading and caching
+
+- Markup is parsed in an inert `<template>`, so nothing runs or loads while it is parsed.
+- A fetched file must be an SVG document: `<svg>` is its first element. A server's HTML fallback page counts as a missing icon.
+- Fetched files are cached for the page's lifetime.
+- A file that fails to load (an error status, or a response that is not an SVG) warns once in the console and is tried again only after the icon registry changes.
+- A resolver that throws or rejects warns once and renders the empty 1em box.
+
+### Trusted Types
+
+On pages that enforce Trusted Types, icon markup goes through a policy named `focsd-icons`. Either:
+
+- allow it in your CSP: `trusted-types focsd-icons`, or
+- register icons as DOM data (the Lucide and Font Awesome adapters), which needs no policy.

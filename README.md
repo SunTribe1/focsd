@@ -5,7 +5,7 @@
   </picture>
 </h1>
 
-**Free, accessible web components that work everywhere.** 128 components, including a data grid, charts, a rich text editor and an AI chat kit, all MIT licensed, with no paid tier. They are built on web standards, so the same components work in plain HTML, React, Vue, Svelte, Angular and on the server.
+**Free, accessible web components that work everywhere.** 132 components, including a data grid, charts, a rich text editor and an AI chat kit, all MIT licensed, with no paid tier. They are built on web standards, so the same components work in plain HTML, React, Vue, Svelte, Angular and on the server.
 
 [Docs](https://focsd.dev) · [Components](https://focsd.dev/components/) · [Theme builder](https://focsd.dev/foundations/theme-builder/) · [AI assistants (MCP)](https://focsd.dev/getting-started/ai-assistants/)
 

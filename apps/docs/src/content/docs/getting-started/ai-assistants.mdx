@@ -64,7 +64,7 @@ Each component is also a resource at `focsd://components/<tag>`, and every token
 
 Agents that cannot run the server can read the same facts as files:
 
-- [`/AGENTS.md`](/AGENTS.md): project instructions (setup, events, theming, forms, accessibility). `npx focsd init --agent` writes it, and a Claude skill, into your project.
+- [`/AGENTS.md`](/AGENTS.md): project instructions (setup, events, theming, forms, accessibility). `npx focsd init --ai` (or `--agent`) adds a Focsd section to your AGENTS.md, a pointer in CLAUDE.md and a Claude skill.
 - [`/llms.txt`](/llms.txt): the index of every page, element contract and schema.
 - `/components/<tag>.md`: one element's contract, for example [`focsd-button.md`](/components/focsd-button.md).
 - `/schema/components/<tag>.json` and [`/schema/tokens/index.json`](/schema/tokens/index.json): JSON Schemas and design tokens.

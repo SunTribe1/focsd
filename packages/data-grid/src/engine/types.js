@@ -99,6 +99,19 @@ const numberFormat = (locale, options) => {
   return /** @type {Intl.NumberFormat} */ (numberFormats.get(key));
 };
 
+/** An ISO 4217 currency code. */
+const CURRENCY = /^[A-Z]{3}$/i;
+
+/**
+ * A number column's format options, as money when it names a valid `currency`.
+ * @param {Partial<import('./model.js').Column>} column
+ * @returns {Intl.NumberFormatOptions | undefined}
+ */
+const moneyOptions = (column) =>
+  column.currency && CURRENCY.test(column.currency)
+    ? { style: 'currency', currency: column.currency, .../** @type {Intl.NumberFormatOptions} */ (column.formatOptions) }
+    : column.formatOptions;
+
 /** @type {Map<string, { group: string, decimal: string }>} */
 const separatorCache = new Map();
 
@@ -163,7 +176,7 @@ function parseNumber(input, locale) {
 const number = {
   editor: 'number',
   compare: (a, b) => /** @type {number} */ (a) - /** @type {number} */ (b),
-  format: (v, column = {}, locale) => (isEmpty(v) ? '' : numberFormat(locale, column.formatOptions).format(/** @type {number} */ (v))),
+  format: (v, column = {}, locale) => (isEmpty(v) ? '' : numberFormat(locale, moneyOptions(column)).format(/** @type {number} */ (v))),
   parse: (input, column, locale) => parseNumber(input, locale),
   operators: {
     eq: { label: 'equals', arity: 1, symbol: '=', test: (v, o) => !isEmpty(v) && v === Number(o) },

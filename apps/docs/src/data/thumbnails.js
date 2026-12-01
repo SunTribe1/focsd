@@ -95,6 +95,7 @@ export const THUMBS = {
     html: '<focsd-listbox label="Sort by" value="newest"><focsd-option value="newest">Newest</focsd-option><focsd-option value="oldest">Oldest</focsd-option><focsd-option value="name">Name</focsd-option></focsd-listbox>',
   },
   slider: { html: '<focsd-slider label="Volume" value="60"></focsd-slider>' },
+  'range-slider': { html: '<focsd-range-slider label="Price" value-low="20" value-high="70" value-text="${value}"></focsd-range-slider>' },
   rating: { html: '<focsd-rating label="Rating" value="4"></focsd-rating>' },
 
   // Forms: date and time
@@ -337,12 +338,18 @@ export const THUMBS = {
   tag: {
     html: '<div class="row"><focsd-tag tone="caution" shape="pill" icon="calendar">Waiting</focsd-tag><focsd-tag tone="positive" shape="pill" icon="check">Delivered</focsd-tag><focsd-tag tone="info" shape="pill" removable>Billing</focsd-tag></div>',
   },
+  'activity-feed': {
+    html: `<focsd-activity-feed style="inline-size: 18rem"><focsd-activity-item actor="Amara Okafor" datetime="${new Date(T0 - 2 * 3_600_000).toISOString()}">commented on Invoice 1042</focsd-activity-item><focsd-activity-item actor="Lukas Brandt" datetime="${new Date(T0 - DAY).toISOString()}" icon="check" tone="positive">marked Invoice 1039 as paid</focsd-activity-item></focsd-activity-feed>`,
+  },
   timeline: {
     html: '<focsd-timeline><focsd-timeline-item heading="Project created" datetime="2026-10-01">By Amara</focsd-timeline-item><focsd-timeline-item heading="Invoice paid" datetime="2026-10-03" tone="positive">Received</focsd-timeline-item></focsd-timeline>',
   },
 
   // Feedback
   alert: { html: '<focsd-alert tone="positive" headline="Saved">Your changes are live.</focsd-alert>' },
+  banner: {
+    html: '<focsd-banner tone="info" headline="Maintenance" closable style="inline-size: 22rem">Sunday 02:00–03:00 UTC.</focsd-banner>',
+  },
   'empty-state': {
     html: '<focsd-empty-state headline="No invoices yet" icon="upload" style="inline-size: 20rem"><p>Create one to get paid.</p></focsd-empty-state>',
     zoom: true,
@@ -388,6 +395,9 @@ export const THUMBS = {
   },
   icon: {
     html: '<div class="row gp-big"><focsd-icon name="star"></focsd-icon><focsd-icon name="search"></focsd-icon><focsd-icon name="calendar"></focsd-icon><focsd-icon name="edit"></focsd-icon></div>',
+  },
+  countdown: {
+    html: `<p class="center"><focsd-countdown label="Until 2028" datetime="2028-01-01T00:00:00Z" precision="minute" unit-display="short"></focsd-countdown></p>`,
   },
   'relative-time': {
     html: `<p class="center">Updated <focsd-relative-time datetime="${new Date(T0 - 3 * DAY).toISOString()}" frozen></focsd-relative-time></p>`,

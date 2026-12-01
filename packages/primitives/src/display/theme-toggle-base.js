@@ -6,13 +6,12 @@ import { FocsdThemeChoiceBase } from './theme-choice-base.js';
 /** @typedef {{ setTheme(theme: string, root?: Element): void, clearTheme(root?: Element): void }} ThemeApi */
 
 /** Option icons (24×24 strokes), drawn as the `focsd-theme` icon library; apps can replace it with `registerIconLibrary`. */
-// Sun, moon and monitor icons. From Lucide icons, ISC License, Copyright (c) 2026 Lucide Icons and Contributors (some derived from Feather, MIT, Copyright (c) 2013-present Cole Bemis); full text in LICENSE-lucide.txt in this package.
+// Tabler sun, moon, device-desktop and contrast icons. From Tabler Icons, MIT License, Copyright (c) 2020-2026 Paweł Kuna; full text in LICENSE-tabler.txt in this package.
 registerPathIconLibrary('focsd-theme', {
-  light:
-    'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41',
-  dark: 'M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z',
-  system: 'M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2M8 21h8M12 17v4',
-  contrast: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20M12 2v20M12 7h5M12 12h7M12 17h5',
+  light: 'M8 12a4 4 0 1 0 8 0a4 4 0 1 0-8 0M3 12h1m8-9v1m8 8h1m-9 8v1m-6.4-15.4l.7 .7m12.1-.7l-.7 .7m0 11.4l.7 .7m-12.1-.7l-.7 .7',
+  dark: 'M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1-8.313-12.454l0 .008',
+  system: 'M3 5a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-16a1 1 0 0 1-1-1v-10M7 20h10M9 16v4M15 16v4',
+  contrast: 'M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M12 17a5 5 0 0 0 0-10v10',
 });
 
 const TERMS = /** @type {const} */ ({

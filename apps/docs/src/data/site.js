@@ -14,3 +14,6 @@ export const REPO_URL = repository.url.replace(/^git\+/, '').replace(/\.git$/, '
 
 /** The social preview image every page shares. */
 export const OG_IMAGE = `${SITE}/og.png`;
+
+/** The main package on npm, where most people first meet the library. */
+export const NPM_URL = 'https://www.npmjs.com/package/@focsd-dev/components';

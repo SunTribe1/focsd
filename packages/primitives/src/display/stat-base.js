@@ -8,9 +8,9 @@ import { deltaState, deltaText } from './stat-delta.js';
 /** @typedef {import('./stat-delta.js').StatTrend} StatTrend */
 
 /**
- * The delta's arrow, by trend (arrow-up, arrow-down and a flat dash; 24 × 24). From Lucide icons, ISC License, Copyright (c) 2026 Lucide Icons and Contributors (some derived from Feather, MIT, Copyright (c) 2013-present Cole Bemis); full text in LICENSE-lucide.txt in this package.
+ * The delta's arrow, by trend (Tabler arrow-up, arrow-down and minus; 24 × 24). From Tabler Icons, MIT License, Copyright (c) 2020-2026 Paweł Kuna; full text in LICENSE-tabler.txt in this package.
  */
-const ARROWS = { up: 'M5 12l7-7 7 7M12 19V5', down: 'M12 5v14M19 12l-7 7-7-7', flat: 'M5 12h14' };
+const ARROWS = { up: 'M12 5l0 14M18 11l-6-6M6 11l6-6', down: 'M12 5l0 14M18 13l-6 6M6 13l6 6', flat: 'M5 12l14 0' };
 
 /** `delta` as an attribute: an empty one is not set (the default converter would make it 0, "no change"). */
 /** @type {import('lit').ComplexAttributeConverter<number | undefined>} */

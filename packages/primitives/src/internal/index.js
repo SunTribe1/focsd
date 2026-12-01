@@ -47,3 +47,7 @@ export { addDays, addMonths, startOfWeek, monthWeeks, firstDayOfWeek } from './d
 export { intlOptions, parseFormatShorthand } from './count-up.js';
 
 export { overflowRegions, syncOverflowRegion } from './overflow-region.js';
+
+export { safeHref } from './safe-href.js';
+
+export { pickUnit } from './relative-clock.js';

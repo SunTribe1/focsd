@@ -4,9 +4,8 @@
  * so it skips the icon sanitizer (quality B11). Apps can replace the set with
  * `registerIconLibrary('ai-input', …)`.
  *
- * Paths for paperclip, file, image and square. From Lucide icons, ISC License, Copyright (c) 2026
- * Lucide Icons and Contributors (square derives from Feather, MIT, Copyright (c) 2013-present Cole
- * Bemis); full text in LICENSE-lucide.txt in this package.
+ * Paths for the Tabler paperclip, file, photo and player-stop icons. From Tabler Icons, MIT License,
+ * Copyright (c) 2020-2026 Paweł Kuna; full text in LICENSE-tabler.txt in this package.
  */
 import { icon } from '@focsd-dev/primitives';
 import { registerPathIconLibrary } from '@focsd-dev/primitives/internal';
@@ -16,11 +15,11 @@ const LIBRARY = 'ai-input';
 registerPathIconLibrary(
   LIBRARY,
   Object.freeze({
-    attach: 'm16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551',
-    file: 'M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7ZM14 2v4a2 2 0 0 0 2 2h4',
+    attach: 'M15 7l-6.5 6.5a1.5 1.5 0 0 0 3 3l6.5-6.5a3 3 0 0 0-6-6l-6.5 6.5a4.5 4.5 0 0 0 9 9l6.5-6.5',
+    file: 'M14 3v4a1 1 0 0 0 1 1h4M17 21h-10a2 2 0 0 1-2-2v-14a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2',
     image:
-      'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM21 15l-3.086-3.086a2 2 0 0 0-2.828 0L6 21M9 7a2 2 0 1 0 0 4 2 2 0 1 0 0-4',
-    stop: 'M7 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z',
+      'M15 8h.01M3 6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3h-12a3 3 0 0 1-3-3v-12M3 16l5-5c.928-.893 2.072-.893 3 0l5 5M14 14l1-1c.928-.893 2.072-.893 3 0l3 3',
+    stop: 'M5 7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-10a2 2 0 0 1-2-2l0-10',
   }),
 );
 

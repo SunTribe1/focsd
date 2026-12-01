@@ -163,6 +163,7 @@ const DEFAULT_CHECKS = [
   <h2 id="theme-css-heading">Your CSS</h2>
   <div class="focsd-builder-row">
     <focsd-button data-copy>Copy CSS</focsd-button>
+    <focsd-button data-download>Download .css</focsd-button>
     <focsd-button data-copy-json>Copy tokens (JSON)</focsd-button>
     <focsd-button data-copy-agents>Copy for agents</focsd-button>
     <span role="status" data-copy-status></span>
@@ -300,6 +301,20 @@ const DEFAULT_CHECKS = [
     };
 
     part('[data-copy]').addEventListener('click', () => copy(() => output.textContent ?? '', 'Copied.'));
+    /** Save the CSS as focsd-theme.css: a Blob behind a temporary object URL. */
+    part('[data-download]').addEventListener('click', () => {
+      const status = part('[data-copy-status]');
+
+      try {
+        const url = URL.createObjectURL(new Blob([output.textContent ?? ''], { type: 'text/css' }));
+        const link = Object.assign(document.createElement('a'), { href: url, download: 'focsd-theme.css' });
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        status.textContent = 'Downloaded focsd-theme.css.';
+      } catch {
+        status.textContent = 'Download failed: copy the CSS instead.';
+      }
+    });
     part('[data-copy-json]').addEventListener('click', () => copy(() => jsonText, 'Copied the tokens as JSON.'));
     part('[data-copy-agents]').addEventListener('click', () => copy(() => agentText, 'Copied for agents.'));
 

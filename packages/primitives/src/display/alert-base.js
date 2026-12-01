@@ -9,7 +9,7 @@ import { slottedIconBox } from '../internal/icon-slot.js';
 const TONE_ICON = { neutral: 'info', info: 'info', positive: 'check', caution: 'alert-triangle', critical: 'alert-circle' };
 
 /**
- * Alert / banner. Static by default; `live` = polite → role=status, assertive → role=alert.
+ * Alert: an inline message. Static by default; `live` = polite → role=status, assertive → role=alert.
  *
  * @slot - Default content.
  * @slot actions - Buttons or links for the alert.

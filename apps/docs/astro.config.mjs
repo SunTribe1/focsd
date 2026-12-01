@@ -8,6 +8,7 @@ import { FORM_GROUPS, GUIDE_GROUPS } from './src/data/sidebar.js';
 import { OG_IMAGE, REPO_URL, SITE } from './src/data/site.js';
 import ecStylesInHead from './src/integrations/ec-styles-in-head.mjs';
 import cspHashes from './src/integrations/csp-hashes.mjs';
+import sitemapFilter from './src/integrations/sitemap-filter.mjs';
 
 /** `astro dev` (not build or preview): load workspace packages from source, as Vite's development condition does. */
 const DEV = process.argv.includes('dev');
@@ -92,6 +93,8 @@ export default defineConfig({
       ],
     }),
     ecStylesInHead(),
+    // After Starlight's sitemap: drop preview frames and gallery fragments from it.
+    sitemapFilter(),
     // Last: hashes the final HTML's inline scripts.
     cspHashes(),
   ],

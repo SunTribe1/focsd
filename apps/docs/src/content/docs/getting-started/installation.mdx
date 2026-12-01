@@ -16,7 +16,7 @@ import componentsPackage from '../../../../../../packages/components/package.jso
 The core of Focsd is two packages:
 
 - `@focsd-dev/tokens`: design tokens as CSS custom properties, plus self-hosted fonts.
-- `@focsd-dev/components`: the styled components, built on headless primitives from `@focsd-dev/primitives`. With parts such as `focsd-option` and `focsd-tab`, that is 136 custom elements (152 across all Focsd packages). The data grid, charts, rich text editor and AI chat kit are separate packages: `@focsd-dev/data-grid`, `@focsd-dev/charts`, `@focsd-dev/editor` and `@focsd-dev/ai`.
+- `@focsd-dev/components`: the styled components, built on headless primitives from `@focsd-dev/primitives`. With parts such as `focsd-option` and `focsd-tab`, that is 141 custom elements (157 across all Focsd packages). The data grid, charts, rich text editor and AI chat kit are separate packages: `@focsd-dev/data-grid`, `@focsd-dev/charts`, `@focsd-dev/editor` and `@focsd-dev/ai`.
 
 <Steps>
 
@@ -68,6 +68,8 @@ The core of Focsd is two packages:
 
    Grouped modules such as `focsd-date.js` (calendar, date pickers, time field, file upload) still register a whole family at once.
 
+   Or, without a build step, let the autoloader register each element when it appears on the page: see [Load on demand](#load-on-demand-autoloader).
+
 4. Use the elements in your markup.
 
    ```html
@@ -86,6 +88,39 @@ import '@focsd-dev/components/upgrade.css';
 ```
 
 Or link it in `<head>`, next to the tokens. The rules apply only until each element is defined. For an element that draws its content from data, such as a chart or a data grid, set its height on the element or its container for no shift at all.
+
+## Load on demand (autoloader)
+
+The autoloader registers elements as they appear. It finds every `focsd-*` element on the page that is not registered yet, imports that element's module once, and keeps watching for elements added later:
+
+```js
+import '@focsd-dev/components/autoloader.js';
+```
+
+Use it where there is no build step: a page that loads Focsd from a CDN, a CMS or a server-rendered site whose markup changes without your code knowing. With a bundler, import the elements you use instead (above): the bundler sees every module at build time and can split and preload them.
+
+From a CDN, with no install:
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@focsd-dev/tokens@1/dist/tokens.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@focsd-dev/components@1/dist/upgrade.css" />
+<script type="module" src="https://cdn.jsdelivr.net/npm/@focsd-dev/components@1/dist/autoloader.js/+esm"></script>
+```
+
+Trade-offs:
+
+- **Elements register after a short delay**, once their module has loaded. Load `upgrade.css` (above) so the page does not move when they do.
+- **One request per component**, made when the element first appears. To load one ahead of time, for example the contents of a dialog, call `preload('focsd-dialog', 'focsd-select')`.
+- **Shadow roots are not watched.** For elements inside your own component's shadow root, call `discover(this.shadowRoot)` after you render them. `discover()` also scans a fragment or element you pass it.
+- **Only `@focsd-dev/components` elements.** The data grid, charts, editor and AI elements come from their own packages: import those as usual. An unknown `focsd-*` tag logs one console warning and is skipped.
+- **A failed import logs a warning.** The autoloader tries again the next time that element is added; Chromium keeps the failure until the page reloads.
+
+```js
+import { discover, preload } from '@focsd-dev/components/autoloader.js';
+
+await preload('focsd-dialog');
+await discover(host.shadowRoot);
+```
 
 ## Requirements
 

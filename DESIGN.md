@@ -276,7 +276,7 @@ Rules:
 - US English (`color`, `behavior`, `center`), matching the API and CSS.
 - Name: **Focsd** in prose; `focsd` in code, packages (`@focsd-dev/*`) and tags (`<focsd-*>`). Component names in sentence case ("Date picker"), tags in code font.
 - Standards written exactly: WCAG 2.2 AA, WAI-ARIA, MIT license, high-contrast theme.
-- Numbers come from the code: component counts, sizes and test counts must match the source (128 components; 152 custom elements: the components and their parts, plus the grid, chart, editor and AI kit).
+- Numbers come from the code: component counts, sizes and test counts must match the source (132 components; 157 custom elements: the components and their parts, plus the grid, chart, editor and AI kit).
 - Banned: seamless, robust, powerful, effortless, blazing, cutting-edge, leverage, simply, just, easily, beautiful, stunning, unlock, elevate, supercharge; fake stats; exclamation marks.
 - Headings and buttons in sentence case. Calls to action are verbs: "Get started", "Browse components".
 - Examples use believable content (real-sounding names, dates, amounts), never "Lorem ipsum" or "foo".
@@ -289,8 +289,8 @@ The house style for docs, component summaries, the landing page and the messages
 
 | Use | Not | Why |
 |---|---|---|
-| component | widget, control (in prose) | The 128 catalog entries people choose from |
-| custom element, element | component (for a single tag) | The 152 tags, counting parts such as `focsd-option` |
+| component | widget, control (in prose) | The 132 catalog entries people choose from |
+| custom element, element | component (for a single tag) | The 157 tags, counting parts such as `focsd-option` |
 | attribute / property | prop | Web components have both; say which |
 | high-contrast theme | contrast theme, HC | The theme's name |
 | preset | brand theme, skin | `data-focsd-brand` picks a preset |
@@ -300,7 +300,7 @@ The house style for docs, component summaries, the landing page and the messages
 
 **Component summaries** (gallery cards, component pages, search, the MCP data): one sentence, under about 25 words, that defines the component. Start with a noun phrase ("A modal panel that slides in from an edge.") or a verb in the third person ("Shows where the current page sits in the hierarchy."). Never an instruction to the reader ("Pick a date…"). Name the main option or behavior, not the obvious one.
 
-**Numbers**: spell out zero to ten in prose ("five presets"), numerals from 11 ("128 components"), numerals always for units and code ("24 px", "3 rows"). Counts come from the source: the catalog, `custom-elements.json` or `presets.json`, rendered at build time where possible (`inWords()` in `apps/docs/src/data/landing.js`). Dates in US order ("January 1, 2027").
+**Numbers**: spell out zero to ten in prose ("five presets"), numerals from 11 ("132 components"), numerals always for units and code ("24 px", "3 rows"). Counts come from the source: the catalog, `custom-elements.json` or `presets.json`, rendered at build time where possible (`inWords()` in `apps/docs/src/data/landing.js`). Dates in US order ("January 1, 2027").
 
 **Messages components show**: say what to do, not what went wrong ("Enter a valid value.", not "Invalid value."); never blame the person; no "please", no "oops"; sentence case with a period when it is a sentence. Announcements are short and stand alone ("3 results").
 
@@ -320,7 +320,7 @@ The house style for docs, component summaries, the landing page and the messages
 | 2026-10-03 | Token architecture: three tiers (ref/sys/cmp), `--focsd-*` names, Style Dictionary v5 per-mode passes | Added `action-press` and `surface-raised` states. |
 | 2026-10-05 | Docs site uses a denser type scale (h1 32, h2 20, body 16, nav 14) on a white surface | The owner found the docs too big and spaced out next to shadcn/ui and Radix; measured both and matched their hierarchy while keeping Atkinson and the Wayfinding colors. Components keep 17px/44px. |
 | 2026-10-05 | Default density is now 36px controls, 15px body, 14px/600 labels; 44px/17px becomes the opt-in `comfortable` density; `compact` is 32px | The owner found buttons and groups bulky next to shadcn/ui (36px, 14px). Matches shadcn, Radix (32px) and Carbon (40px) defaults; WCAG 2.5.8 needs 24px, so 36px keeps a margin. Touch and low-vision products keep 44px with one attribute. |
-| 2026-10-06 | Default icons are Lucide (ISC), generated into `lucide-paths.js` under our system icon names | Owner's call. Matches the stroke style teams already use (shadcn/ui ships Lucide); permissive license kept in the file; no runtime dependency, names unchanged. |
+| 2026-10-06 | Default icons are Lucide (ISC), generated into `lucide-paths.js` under our system icon names (superseded 2026-12-01: Tabler Icons) | Owner's call. Matches the stroke style teams already use (shadcn/ui ships Lucide); permissive license kept in the file; no runtime dependency, names unchanged. |
 | 2026-10-06 | Docs keep the Black Starlight theme | Owner's call, replacing the Wayfinding chrome. |
 | 2026-10-08 | Renamed after a naming and availability search (the library is now Focsd: packages `@focsd/*`, tags `focsd-*`, tokens `--focsd-*`, layers `focsd.*`, classes `Focsd*`); the mark becomes an open "O" | Owner's call. The open ring keeps the ink tile and marigold underline. |
 | 2026-10-15 | Renamed to Focsd: packages `@focsd/*`, CLI `focsd`, tags `focsd-*`, tokens `--focsd-*`, layers `focsd.*`, classes `Focsd*`; site focsd.dev, repo SunTribe1/focsd | Owner's call after finding a similarly named project; focsd.dev, npm `focsd` and `@focsd` were free. The open-"O" mark is unchanged until a new mark is chosen. |
@@ -329,3 +329,4 @@ The house style for docs, component summaries, the landing page and the messages
 | 2026-11-26 | Focus ring becomes a 1px gap and a 1px ink ring, replacing the 5px marigold and ink ring | Owner's call: the yellow box read as heavy. The gap and ring use the ground and ink colors, and each preset sets both from its own neutrals; it keeps at least 3:1 (WCAG 1.4.11, AA). The 1px ring is the owner's call: it meets AA (2.4.7, 1.4.11) but not the AAA 2px guidance of 2.4.13; the gap keeps it readable on filled controls. Marigold stays a brand accent (landing, logo), not the focus color. |
 | 2026-11-26 | Invalid fields show a 1px critical border, replacing the 2px one | Owner's call, to match the 1px focus ring. Every field now uses the same weight (text-like fields were 2px, composite fields 1px). The icon and the message carry the error, so it does not rely on color alone (WCAG 1.4.1). |
 | 2026-11-27 | npm scope becomes `@focsd-dev/*` (CLI stays `focsd`; tags, tokens, layers and classes unchanged) | The `@focsd` name belongs to an existing npm user account, so no organization could take it; `focsd-dev` matches the focsd.dev domain. |
+| 2026-12-01 | Default icons become Tabler Icons (MIT, outline set), generated into `tabler-paths.js`; every inline icon copy (stat arrows, bell, theme options, AI input and message actions, editor toolbar) moves to Tabler too | Keeps every shipped icon under the same MIT license as Focsd. Same 24×24 grid, 2px stroke and round caps and joins as before; the system icon names stay the same, and the Lucide adapter remains for apps that prefer Lucide. |
