@@ -14,7 +14,7 @@ describe('isSvgDocument', () => {
 
   it.each([
     ['<!doctype html><html><body><svg></svg></body></html>'],
-    ['<svgfoo>'],
+    ['<svg-icon>'],
     ['<!-- unterminated <svg>'],
     ['<?xml version="1.0"'],
     ['not markup'],
