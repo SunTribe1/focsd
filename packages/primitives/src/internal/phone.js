@@ -202,16 +202,13 @@ export function isValidPhone({ national, country }) {
 }
 
 /**
- * Group the digits like the country's example when the length matches; otherwise leave them as typed.
+ * The digits grouped like the country's example when the length matches; otherwise as typed.
  * @param {string} national
- * @param {string} country
+ * @param {{ groups: number[] }} c
  * @returns {string}
  */
-export function formatNational(national, country) {
-  const c = countryOf(country);
-  const total = c?.groups.reduce((a, b) => a + b, 0);
-
-  if (!c || total !== national.length) return national;
+function groupDigits(national, c) {
+  if (c.groups.reduce((a, b) => a + b, 0) !== national.length) return national;
   /** @type {string[]} */
   const out = [];
   let at = 0;
@@ -222,4 +219,22 @@ export function formatNational(national, country) {
   }
 
   return out.join(' ');
+}
+
+/**
+ * Group the digits like the country's example when the length matches; otherwise leave them as typed.
+ * A number that starts with "00" or the trunk prefix is shown with its dial code ("+44 0123 456789"):
+ * as national text it would read back as an international prefix or lose the leading 0.
+ * @param {string} national
+ * @param {string} country
+ * @returns {string}
+ */
+export function formatNational(national, country) {
+  const c = countryOf(country);
+
+  if (!c) return national;
+  const grouped = groupDigits(national, c);
+  const ambiguous = national.startsWith('00') || Boolean(c.trunk && national.startsWith(c.trunk));
+
+  return ambiguous ? `+${c.dial} ${grouped}` : grouped;
 }

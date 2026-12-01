@@ -96,11 +96,9 @@ describe('phone (properties): round-trips', () => {
     );
   });
 
-  // Known bug: a parsed national number that starts with "00" (or with the trunk prefix) is shown by
-  // formatNational as text that parses differently. "+216 00123456" in TN displays "00 123 456", which
-  // re-reads as the international prefix and becomes +1 23456 (US). "+44 0123456789" displays
-  // "0123 456789", which drops the 0 as a trunk on the next commit. Remove `.fails` once fixed.
-  it.fails('display text of any parsed number re-parses to the same number (known bug)', () => {
+  // Regression: a national number starting with "00" or the trunk prefix once displayed as text that
+  // re-read as another number ("+216 00123456" became a US number). It is now shown with its dial code.
+  it('display text of any parsed number re-parses to the same number', () => {
     for (const [text, code] of [
       ['+216 00123456', 'TN'],
       ['+44 0123456789', 'GB'],

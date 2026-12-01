@@ -32,16 +32,20 @@ const BINARY_UNITS = ['B', 'KiB', 'MiB', 'GiB', 'TiB', 'PiB'];
  */
 
 /**
- * Scale a byte count to the largest unit it reaches.
+ * Scale a byte count to the largest unit it reaches once rounded: 999,999 bytes shows as "1 MB",
+ * not "1,000 kB".
  * @param {number} value
  * @param {number} base 1000 or 1024
+ * @param {number} fractionDigits The digits the amount is rounded to when printed.
  * @returns {{ amount: number, index: number }}
  */
-function scaleBytes(value, base) {
+function scaleBytes(value, base, fractionDigits) {
+  const factor = 10 ** fractionDigits;
+  const last = DECIMAL_UNITS.length - 1;
   let amount = value;
   let index = 0;
 
-  while (Math.abs(amount) >= base && index < DECIMAL_UNITS.length - 1) {
+  while (index < last && Math.round(Math.abs(amount) * factor) / factor >= base) {
     amount /= base;
     index += 1;
   }
@@ -56,7 +60,7 @@ function scaleBytes(value, base) {
  * @returns {string}
  */
 export function formatByteSize(value, { locale, binary = false, notation, maximumFractionDigits = 1 } = {}) {
-  const { amount, index } = scaleBytes(value, binary ? 1024 : 1000);
+  const { amount, index } = scaleBytes(value, binary ? 1024 : 1000, maximumFractionDigits);
   /** @type {Intl.NumberFormatOptions} */
   const shared = { notation, maximumFractionDigits };
 

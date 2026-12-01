@@ -248,8 +248,19 @@ export function affix(locale, currency, display = 'symbol') {
  */
 export function toValue(n, currency) {
   const digits = minorUnits(currency);
-  const scaled = Math.round(Math.abs(Number(`${Math.abs(n)}e${digits}`)));
-  const value = Number(`${scaled}e-${digits}`);
+  // Shift the decimal point in the exponent, not by multiplying, so 1.005 rounds to 1.01. String() writes
+  // very small and very large numbers in exponent form ("1e-7"), so add to that exponent rather than append one.
+  const [mantissa, exponent = '0'] = String(Math.abs(n)).split('e');
+  const scaled = Math.round(Number(`${mantissa}e${Number(exponent) + digits}`));
 
-  return `${n < 0 && scaled !== 0 ? '-' : ''}${value.toFixed(digits)}`;
+  if (!Number.isFinite(scaled)) return String(n);
+
+  // Place the point in the integer's digits: toFixed() would switch to exponent form at 1e21.
+  const minor = BigInt(scaled)
+    .toString()
+    .padStart(digits + 1, '0');
+  const whole = minor.slice(0, minor.length - digits);
+  const sign = n < 0 && scaled !== 0 ? '-' : '';
+
+  return digits ? `${sign}${whole}.${minor.slice(-digits)}` : `${sign}${whole}`;
 }
