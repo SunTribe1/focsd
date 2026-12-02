@@ -1,0 +1,41 @@
+---
+title: A2UI overview
+description: Render interfaces that AI agents describe in A2UI, with Focsd components that are themed, keyboard-operable and tested against WCAG 2.2 AA.
+---
+
+import { Aside, CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+[A2UI](https://a2ui.org/) is an open protocol for agent-driven interfaces. Instead of sending HTML or code, an AI agent sends JSON messages that describe a UI: "a card with a heading, an email field and a Subscribe button". The app renders those messages with its own components and sends the person's actions back to the agent.
+
+`@focsd-dev/a2ui` is the renderer for Focsd. It draws all 18 components of A2UI's v1.0 basic catalog with Focsd components, under the basic catalog's own id. An agent that already speaks A2UI works unchanged, and the result looks and behaves like the rest of your Focsd app.
+
+<Aside type="caution" title="Experimental">
+The package is not published to npm yet, and A2UI itself is pre-1.0. The API can change in any release. The source is in `packages/a2ui` in the Focsd repository.
+</Aside>
+
+## How it fits together
+
+1. **The agent** writes A2UI messages: `createSurface`, `updateComponents`, `updateDataModel` and `deleteSurface`. Components are a flat list of entries with ids, and values can bind to a data model with `{"@path": "/form/email"}`.
+2. **The processor** (`createFocsdProcessor()`, built on A2UI's `@a2ui/web_core`) validates each message, keeps the component tree and data model, and runs checks and functions.
+3. **The surface** (`<a2ui-surface>` from `@a2ui/lit`) renders each component with its Focsd adapter, such as `focsd-a2ui-text-field` around `focsd-text-field`.
+4. **Actions** go back to the agent: when the person presses a Button, your `onAction` callback receives the action with its resolved context, such as `{ email: "ana@example.com" }`.
+
+Nothing in Focsd's own components changes. The adapters are a separate package, so apps that don't use A2UI don't load it.
+
+## What Focsd adds
+
+- **Accessible by default.** Every control is a Focsd component, with labels, keyboard support and focus handling. Tabs use arrow keys, and Modal traps focus and returns it to the trigger.
+- **Every control has a name.** An input the agent left unlabeled gets a screen-reader name from its component id, and an icon-only button is named after its icon. No visible text is added.
+- **Errors wait until the field is left.** Errors from A2UI checks appear after the person leaves the field. Warnings never block, and info results show as help text under the control.
+- **Safe content.** Text is rendered as a small Markdown subset without `innerHTML`. Raw HTML, links and images stay text. Media URLs must be http, https, data or relative.
+- **Your theme.** Light, dark, high contrast and the theme presets apply to agent UI too. `theme.css` maps A2UI's `--a2ui-*` tokens to Focsd's, so components from other A2UI catalogs match.
+- **Tested against A2UI's own suite.** A2UI's v1.0 renderer conformance cases pass in Chromium, Firefox and WebKit with none skipped. See [Testing and conformance](/a2ui/testing/).
+
+## Next steps
+
+<CardGrid>
+  <LinkCard title="Quickstart" description="Install the package and render your first agent surface." href="/a2ui/quickstart/" />
+  <LinkCard title="Components" description="How each of the 18 A2UI components maps to Focsd, and what each one does." href="/a2ui/components/" />
+  <LinkCard title="For AI agents" description="What an agent should send: rules, an example payload and a system prompt." href="/a2ui/for-agents/" />
+  <LinkCard title="Testing and conformance" description="Run A2UI's conformance suite and the workbench." href="/a2ui/testing/" />
+</CardGrid>

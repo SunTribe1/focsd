@@ -52,6 +52,8 @@ export default defineConfig({
         'bottom-nav': resolve(import.meta.dirname, 'bottom-nav.html'),
         notifications: resolve(import.meta.dirname, 'notifications.html'),
         ai: resolve(import.meta.dirname, 'ai.html'),
+        a2ui: resolve(import.meta.dirname, 'a2ui.html'),
+        'a2ui-conformance': resolve(import.meta.dirname, 'a2ui-conformance.html'),
         mobile: resolve(import.meta.dirname, 'mobile.html'),
         ssr: resolve(import.meta.dirname, 'ssr.html'),
         floating: resolve(import.meta.dirname, 'floating.html'),

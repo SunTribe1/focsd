@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>A2UI conformance · Focsd</title>
+    <script type="module" src="/src/a2ui-conformance.js"></script>
+  </head>
+  <body>
+    <pg-header heading="A2UI conformance"></pg-header>
+    <main class="pg-stack">
+      <section aria-labelledby="conformance-about">
+        <h2 id="conformance-about">What this page is</h2>
+        <p>
+          This page is empty on purpose. It is the fixture A2UI's own renderer conformance suite runs in: the test opens it, and each of the
+          40 cases renders here through <code>@focsd-dev/a2ui</code>, then is cleared.
+        </p>
+        <p>Run the suite (Chromium, Firefox and WebKit) from the repository root:</p>
+        <pre><code>pnpm --filter @focsd-dev/playground exec playwright test e2e/a2ui-conformance.spec.js</code></pre>
+        <p>To try payloads by hand, use the <focsd-link href="/a2ui.html">A2UI workbench</focsd-link>.</p>
+      </section>
+      <div id="surfaces"></div>
+    </main>
+  </body>
+</html>

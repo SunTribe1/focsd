@@ -9,6 +9,9 @@
     "test:visual": "playwright test --project=visual"
   },
   "dependencies": {
+    "@a2ui/lit": "0.16.0",
+    "@a2ui/web_core": "0.16.1",
+    "@focsd-dev/a2ui": "workspace:*",
     "@focsd-dev/ai": "workspace:*",
     "@focsd-dev/charts": "workspace:*",
     "@focsd-dev/components": "workspace:*",
@@ -31,6 +34,8 @@
     "lit": "3.3.3",
     "lucide": "1.52.0",
     "monocart-coverage-reports": "2.13.2",
-    "vite": "8.3.8"
+    "vite": "8.3.8",
+    "yaml": "2.8.3",
+    "zod": "3.25.76"
   }
 }

@@ -91,3 +91,31 @@ test('PageUp and PageDown move ten steps on sliders and number fields alike', as
   await page.keyboard.press('PageUp');
   expect(Number(await page.locator('#nf').evaluate((el) => el.value))).toBe(40);
 });
+
+test('a value set as a property before first render is kept, not reset to the midpoint', async ({ page }) => {
+  await openFromReviewFixes2(page);
+
+  const values = await page.evaluate(async () => {
+    const single = document.createElement('focsd-slider');
+    single.label = 'Volume';
+    single.min = 0;
+    single.max = 1;
+    single.step = 0.01;
+    single.value = 0.45;
+    const range = document.createElement('focsd-slider');
+    range.label = 'Band';
+    range.range = true;
+    range.valueLow = 20;
+    range.valueHigh = 70;
+    const plain = document.createElement('focsd-slider');
+    plain.label = 'Plain';
+    plain.min = 10;
+    plain.max = 20;
+    document.body.append(single, range, plain);
+    await Promise.all([single.updateComplete, range.updateComplete, plain.updateComplete]);
+
+    return [single.value, range.valueLow, range.valueHigh, plain.value];
+  });
+
+  expect(values).toEqual([0.45, 20, 70, 15]);
+});

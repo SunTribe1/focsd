@@ -16,6 +16,8 @@
     "**/fonts/**",
     "apps/playground/e2e/fixtures/webmcp-polyfill.js",
     "packages/primitives/src/internal/phone-data.js",
+    "apps/playground/src/a2ui-examples/**",
+    "packages/a2ui/conformance/**",
     "**/coverage/**"
   ],
   "ignoreRegExpList": ["/data:image\\/[^\"'`)]+/g", "/oklch\\([^)]*\\)/g", "/#[0-9a-fA-F]{3,8}\\b/g", "/%3C\\/?[a-z]+/gi"],

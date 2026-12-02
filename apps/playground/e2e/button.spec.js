@@ -147,3 +147,16 @@ test('formmethod="dialog" on a focsd-button closes the focsd-dialog with its val
   await expect(page.locator('#pt-dialog dialog')).toBeHidden();
   expect(await page.evaluate(() => document.getElementById('pt-dialog').returnValue)).toBe('saved');
 });
+
+test('host aria-label and aria-description name and describe the inner button, and follow changes', async ({ page }) => {
+  await openFromReviewFixes(page);
+  await mount(page, `<focsd-button id="named" aria-label="Close dialog" aria-description="Discards your changes">×</focsd-button>`);
+  const button = page.locator('#named').getByRole('button');
+  await expect(button).toHaveAccessibleName('Close dialog');
+  await expect(button).toHaveAccessibleDescription('Discards your changes');
+
+  await page.locator('#named').evaluate((el) => el.setAttribute('aria-label', 'Close'));
+  await expect(button).toHaveAccessibleName('Close');
+  await page.locator('#named').evaluate((el) => el.removeAttribute('aria-label'));
+  await expect(button).toHaveAccessibleName('×');
+});

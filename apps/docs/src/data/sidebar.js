@@ -56,6 +56,16 @@ export const GUIDE_GROUPS = [
       { label: 'Testing with screen readers', slug: 'guides/screen-reader-testing' },
     ],
   },
+  {
+    label: 'Agent UI (A2UI)',
+    items: [
+      { label: 'Overview', slug: 'a2ui/overview' },
+      { label: 'Quickstart', slug: 'a2ui/quickstart' },
+      { label: 'Components', slug: 'a2ui/components' },
+      { label: 'For AI agents', slug: 'a2ui/for-agents' },
+      { label: 'Testing and conformance', slug: 'a2ui/testing' },
+    ],
+  },
 ];
 
 /**

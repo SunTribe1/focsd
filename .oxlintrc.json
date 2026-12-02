@@ -87,6 +87,14 @@
       }
     },
     {
+      // A2UI payloads come from an agent: the adapters and the conformance harness are the I/O
+      // boundary, where each untrusted value is checked before it reaches a Focsd component.
+      "files": ["packages/a2ui/src/**", "apps/playground/src/a2ui-conformance/**"],
+      "rules": {
+        "anti-slop/no-runtime-typeof": "off"
+      }
+    },
+    {
       "files": ["packages/data-grid/src/mixins/host.ts"],
       "rules": {
         "anti-slop/no-unknown-returns": "off",

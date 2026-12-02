@@ -1,0 +1,465 @@
+/* The A2UI workbench: a three-pane tool layout (payloads, preview, wire), in Focsd tokens only.
+   Borders carry the structure (DESIGN.md: no shadows on in-flow content, no gradients). */
+
+.wb {
+  --wb-topbar: 3.5rem;
+  --wb-sidebar: 15rem;
+  --wb-inspector: clamp(28rem, 36vw, 44rem);
+  --wb-gutter: var(--focsd-space-5);
+  min-block-size: 100dvh;
+  background: var(--focsd-ground);
+}
+
+.wb a {
+  color: var(--focsd-route);
+}
+
+.wb-skip {
+  position: absolute;
+  inset-block-start: var(--focsd-space-2);
+  inset-inline-start: var(--focsd-space-2);
+  z-index: var(--focsd-layer-skip-link);
+  padding: var(--focsd-space-2) var(--focsd-space-3);
+  border: var(--focsd-border-width) solid var(--focsd-edge);
+  border-radius: var(--focsd-radius-control);
+  background: var(--focsd-surface);
+  transform: translateY(-200%);
+}
+.wb-skip:focus-visible {
+  transform: none;
+}
+
+/* ---------------------------------------------------------------------------------------------
+   Top bar */
+
+.wb-topbar {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--focsd-layer-sticky);
+  display: flex;
+  gap: var(--focsd-space-5);
+  align-items: center;
+  min-block-size: var(--wb-topbar);
+  padding-inline: var(--wb-gutter);
+  border-block-end: var(--focsd-border-width) solid var(--focsd-edge-quiet);
+  background: var(--focsd-surface);
+}
+
+.wb-brand {
+  display: flex;
+  gap: var(--focsd-space-2);
+  align-items: center;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.wb .wb-brand-name {
+  color: var(--focsd-ink);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+.wb .wb-brand-name:hover {
+  text-decoration: underline;
+}
+.wb-brand-product {
+  margin: 0;
+  font-size: inherit;
+  font-weight: 700;
+}
+.wb-brand-sep {
+  color: var(--focsd-ink-muted);
+  font-weight: 400;
+}
+
+.wb-links {
+  margin-inline-start: auto;
+}
+.wb-links ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--focsd-space-1) var(--focsd-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--focsd-text-small-size);
+}
+
+/* ---------------------------------------------------------------------------------------------
+   Shell */
+
+.wb-shell {
+  display: grid;
+  grid-template-columns: var(--wb-sidebar) minmax(0, 1fr) var(--wb-inspector);
+  grid-template-areas: 'sidebar main inspector';
+  align-items: start;
+}
+
+.wb-sidebar,
+.wb-inspector {
+  position: sticky;
+  inset-block-start: var(--wb-topbar);
+  max-block-size: calc(100dvh - var(--wb-topbar));
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+/* ---------------------------------------------------------------------------------------------
+   Sidebar */
+
+.wb-sidebar {
+  grid-area: sidebar;
+  display: grid;
+  gap: var(--focsd-space-4);
+  align-content: start;
+  padding: var(--focsd-space-5) var(--focsd-space-4);
+  border-inline-end: var(--focsd-border-width) solid var(--focsd-edge-quiet);
+}
+
+.wb-sidebar-title,
+.wb-inspector-title,
+.wb-nav-group h3 {
+  margin: 0;
+  color: var(--focsd-ink-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.wb-nav {
+  display: grid;
+  gap: var(--focsd-space-5);
+}
+.wb-nav-group {
+  display: grid;
+  gap: var(--focsd-space-2);
+}
+.wb-nav-group h3 {
+  padding-inline: var(--focsd-space-2);
+}
+.wb-nav ul {
+  display: grid;
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.wb .wb-nav a {
+  display: block;
+  padding: var(--focsd-space-1) var(--focsd-space-2);
+  border-radius: var(--focsd-radius-control);
+  color: var(--focsd-ink);
+  font-size: var(--focsd-text-small-size);
+  line-height: 1.45;
+  text-decoration: none;
+  transition: background-color var(--focsd-duration-quick) var(--focsd-ease-move);
+}
+.wb .wb-nav a:hover {
+  background: var(--focsd-surface-sunk);
+  text-decoration: underline;
+}
+.wb .wb-nav a[aria-current='page'] {
+  background: var(--focsd-surface-sunk);
+  border-inline-start: 3px solid var(--focsd-ink);
+  padding-inline-start: calc(var(--focsd-space-2) - 3px);
+  font-weight: 700;
+}
+.wb-nav-empty {
+  margin: 0;
+  color: var(--focsd-ink-muted);
+  font-size: var(--focsd-text-small-size);
+}
+
+/* ---------------------------------------------------------------------------------------------
+   Main */
+
+.wb .wb-main {
+  grid-area: main;
+  display: grid;
+  gap: var(--focsd-space-5);
+  max-inline-size: none;
+  min-inline-size: 0;
+  padding: var(--focsd-space-6) var(--wb-gutter) var(--focsd-space-7);
+}
+.wb-main:focus {
+  outline: none;
+}
+
+.wb-head {
+  display: grid;
+  gap: var(--focsd-space-2);
+}
+.wb-head > :not(.wb-pager) {
+  max-inline-size: 68ch;
+}
+.wb-eyebrow {
+  margin: 0;
+  color: var(--focsd-ink-muted);
+  font-size: var(--focsd-text-small-size);
+  font-weight: 700;
+}
+.wb-head h2 {
+  margin: 0;
+  font-size: var(--focsd-text-heading-size);
+  font-weight: var(--focsd-text-heading-weight);
+  letter-spacing: var(--focsd-text-heading-tracking);
+  line-height: 1.15;
+}
+.wb-lede {
+  margin: 0;
+  color: var(--focsd-ink-muted);
+}
+.wb-lede:empty {
+  display: none;
+}
+.wb-pager {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--focsd-space-2) var(--focsd-space-4);
+  justify-content: space-between;
+  margin-block-start: var(--focsd-space-3);
+}
+.wb .wb-pager-link {
+  display: inline-flex;
+  gap: var(--focsd-space-2);
+  align-items: center;
+  min-block-size: var(--focsd-control-height);
+  padding-inline: var(--focsd-space-3);
+  border: var(--focsd-border-width) solid var(--focsd-edge);
+  border-radius: var(--focsd-radius-control);
+  background: var(--focsd-surface);
+  color: var(--focsd-ink);
+  font-size: var(--focsd-text-small-size);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color var(--focsd-duration-quick) var(--focsd-ease-move);
+}
+.wb .wb-pager-link:hover {
+  background: var(--focsd-surface-sunk);
+  text-decoration: underline;
+}
+.wb .wb-pager-link[hidden] {
+  display: none;
+}
+.wb-pager-next {
+  margin-inline-start: auto;
+}
+.wb-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--focsd-space-2);
+  margin: var(--focsd-space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.wb-facts li {
+  padding: 0 var(--focsd-space-2);
+  border: var(--focsd-border-width) solid var(--focsd-edge-quiet);
+  border-radius: var(--focsd-radius-tag);
+  background: var(--focsd-surface);
+  font-family: var(--focsd-font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+/* The preview: a toolbar over a sunk stage holding the rendered surface. */
+.wb-canvas {
+  display: grid;
+  border: var(--focsd-border-width) solid var(--focsd-edge-quiet);
+  border-radius: var(--focsd-radius-surface);
+  background: var(--focsd-surface);
+  overflow: hidden;
+}
+.wb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--focsd-space-3);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--focsd-space-2) var(--focsd-space-3) var(--focsd-space-2) var(--focsd-space-4);
+  border-block-end: var(--focsd-border-width) solid var(--focsd-edge-quiet);
+}
+.wb-toolbar-title {
+  margin: 0;
+  font-size: var(--focsd-text-label-size, 0.875rem);
+  font-weight: 700;
+}
+.wb-toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--focsd-space-3);
+  align-items: center;
+}
+.wb-stage {
+  display: grid;
+  justify-items: center;
+  padding: var(--focsd-space-6) var(--focsd-space-5);
+  background: var(--focsd-surface-sunk);
+}
+.wb-frame {
+  box-sizing: border-box;
+  display: grid;
+  gap: var(--focsd-space-5);
+  inline-size: 100%;
+  max-inline-size: 40rem;
+  padding: var(--focsd-space-5);
+  border: var(--focsd-border-width) solid var(--focsd-edge-quiet);
+  border-radius: var(--focsd-radius-surface);
+  background: var(--focsd-surface);
+  transition: max-inline-size var(--focsd-duration-base) var(--focsd-ease-move);
+}
+.wb-frame[data-viewport='tablet'] {
+  max-inline-size: 48rem;
+}
+.wb-frame[data-viewport='phone'] {
+  max-inline-size: 24.375rem;
+}
+.wb-frame[data-viewport='full'] {
+  max-inline-size: none;
+}
+.wb-caption p {
+  margin: 0;
+}
+.wb-status {
+  color: var(--focsd-ink);
+  font-weight: 700;
+}
+.wb-caption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--focsd-space-1) var(--focsd-space-4);
+  justify-content: space-between;
+  margin: 0;
+  padding: var(--focsd-space-2) var(--focsd-space-4);
+  border-block-start: var(--focsd-border-width) solid var(--focsd-edge-quiet);
+  color: var(--focsd-ink-muted);
+  font-size: var(--focsd-text-small-size);
+}
+.wb-caption code,
+.wb-panel-note code {
+  font-family: var(--focsd-font-mono);
+  font-size: 0.8125rem;
+}
+
+/* ---------------------------------------------------------------------------------------------
+   Inspector */
+
+.wb-inspector {
+  grid-area: inspector;
+  display: grid;
+  gap: var(--focsd-space-3);
+  align-content: start;
+  padding: var(--focsd-space-5) var(--focsd-space-4);
+  border-inline-start: var(--focsd-border-width) solid var(--focsd-edge-quiet);
+  background: var(--focsd-surface);
+}
+.wb-panel-note {
+  margin: var(--focsd-space-3) 0;
+  color: var(--focsd-ink-muted);
+  font-size: var(--focsd-text-small-size);
+}
+.wb-count {
+  display: inline-block;
+  min-inline-size: 1.25rem;
+  margin-inline-start: var(--focsd-space-1);
+  padding: 0 var(--focsd-space-1);
+  border: var(--focsd-border-width) solid var(--focsd-edge-quiet);
+  border-radius: var(--focsd-radius-tag);
+  font-family: var(--focsd-font-mono);
+  font-size: 0.75rem;
+  text-align: center;
+}
+.wb-inspector focsd-code::part(viewport) {
+  max-block-size: calc(100dvh - var(--wb-topbar) - 13rem);
+}
+.wb-inspector focsd-code {
+  font-size: 0.8125rem;
+}
+.wb-json-key {
+  font-weight: 700;
+}
+.wb-json-mark {
+  color: var(--focsd-ink-muted);
+}
+
+/* ---------------------------------------------------------------------------------------------
+   Narrower screens: the wire goes under the preview, then the payload list goes on top. */
+
+@media (width < 80rem) {
+  .wb-shell {
+    grid-template-columns: var(--wb-sidebar) minmax(0, 1fr);
+    grid-template-areas:
+      'sidebar main'
+      'sidebar inspector';
+  }
+  .wb-inspector {
+    position: static;
+    max-block-size: none;
+    margin: 0 var(--wb-gutter) var(--focsd-space-7);
+    border: var(--focsd-border-width) solid var(--focsd-edge-quiet);
+    border-radius: var(--focsd-radius-surface);
+  }
+  .wb-inspector focsd-code::part(viewport) {
+    max-block-size: 28rem;
+  }
+}
+
+@media (width < 48rem) {
+  .wb {
+    --wb-gutter: var(--focsd-space-4);
+  }
+  .wb-topbar {
+    flex-wrap: wrap;
+    gap: var(--focsd-space-2) var(--focsd-space-4);
+    padding-block: var(--focsd-space-2);
+  }
+  .wb-links {
+    order: 3;
+    inline-size: 100%;
+    margin-inline-start: 0;
+  }
+  .wb-theme {
+    margin-inline-start: auto;
+  }
+  .wb-shell {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'sidebar' 'main' 'inspector';
+  }
+  .wb-sidebar {
+    position: static;
+    max-block-size: 18rem;
+    border-inline-end: 0;
+    border-block-end: var(--focsd-border-width) solid var(--focsd-edge-quiet);
+  }
+  .wb-stage {
+    padding: var(--focsd-space-4) var(--focsd-space-3);
+  }
+  .wb-frame {
+    padding: var(--focsd-space-4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wb-frame,
+  .wb .wb-nav a {
+    transition: none;
+  }
+}
+
+/* Grid and tab children default to their content's width; long JSON lines scroll inside the code block instead. */
+.wb-inspector > *,
+.wb-inspector focsd-tab-panel,
+.wb-inspector focsd-code {
+  display: block;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+/* A grid item's automatic minimum is its content's width, which would beat the preview widths above. */
+.wb-frame,
+.wb-frame > a2ui-surface {
+  min-inline-size: 0;
+}
+.wb-frame > a2ui-surface {
+  display: block;
+}
