@@ -40,9 +40,11 @@ pnpm --filter @focsd-dev/playground test:e2e   # browser tests in Chromium, Fire
 
 | When | What runs | About |
 | --- | --- | --- |
-| Pull request | Lint, types, unit tests of the changed packages and the packages that depend on them, packaging; then, only if the change touches what they test, visual regression, the packed-install smoke test, the components in Chromium and the docs site | 5 to 30 min |
-| Push to `main` | Lint, types, all unit tests and packaging. The pull request already ran the browser suites on the same tree, so the deploy and release follow quickly | 5 to 10 min |
-| Nightly, on demand, and the "Version packages" pull request | Everything: Chromium, Firefox and WebKit, the docs site, and end-to-end coverage. Nothing is published without it | about 45 min |
+| Pull request | Lint, types, unit tests of the changed packages and the packages that depend on them, packaging; then, only if the change touches what they test, visual regression, the packed-install smoke test, the components in Chromium (four runners in parallel) and the docs site (two runners) | 5 to 15 min |
+| Push to `main` | Lint, types, all unit tests and packaging, plus the Chromium browser jobs for what the push changed (pull requests need not be up to date with `main`, so this is where two changes that only fail together show up) | 5 to 15 min |
+| Nightly, on demand, and the "Version packages" pull request | Everything: Chromium, Firefox and WebKit, the docs site, and end-to-end coverage. Nothing is published without it | about 35 min |
+
+Every browser job runs in the Playwright container image, so no job downloads browsers or their system libraries. The packages are built once, in the lint job, and the other jobs restore that build from Turborepo's cache.
 
 Branch protection requires one check, `CI result`. Run everything by hand with Actions → CI → Run workflow.
 
