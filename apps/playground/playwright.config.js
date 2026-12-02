@@ -16,6 +16,9 @@ export default defineConfig({
   globalTeardown: './e2e/fixtures/coverage-report.js',
   reporter: 'list',
   forbidOnly: Boolean(process.env.CI),
+  // One retry in CI, where a loaded runner can miss a timing window: a test that passes on retry is
+  // reported as flaky (and stays visible), a real failure still fails twice.
+  retries: process.env.CI ? 1 : 0,
   use: { baseURL: `http://localhost:${PORT}`, trace: 'retain-on-failure', screenshot: 'only-on-failure' },
   webServer: {
     command: `pnpm --filter @focsd-dev/tokens build && pnpm exec vite --port ${PORT} --strictPort`,
