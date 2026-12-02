@@ -258,6 +258,9 @@ test('an invalid number format warns once and falls back to plain numbers', asyn
 test('every axis label sits inside the chart, even long formatted values', async ({ page }) => {
   const outside = (id) =>
     chart(page, id).evaluate(async (el) => {
+      // The chart makes room for its labels after it measures them, and measures again once web fonts
+      // load: wait for both, so the check sees the settled layout a reader sees.
+      await document.fonts.ready;
       await el.updateComplete;
       await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
       const svgBox = el.shadowRoot.querySelector('svg').getBoundingClientRect();
@@ -269,10 +272,10 @@ test('every axis label sits inside the chart, even long formatted values', async
       }).length;
     });
 
-  expect(await outside('bar')).toBe(0);
+  await expect.poll(() => outside('bar')).toBe(0);
   await chart(page, 'bar').evaluate(async (el) => {
     el.data = el.data.map((row) => ({ ...row, Online: row.Online * 1000 }));
     await el.updateComplete;
   });
-  expect(await outside('bar')).toBe(0);
+  await expect.poll(() => outside('bar')).toBe(0);
 });
