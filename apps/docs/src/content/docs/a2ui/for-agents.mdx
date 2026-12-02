@@ -1,0 +1,161 @@
+---
+title: A2UI for AI agents
+description: What an agent should send to a Focsd A2UI renderer, with rules, a checked example payload, a system prompt and the errors it gets back.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+This page is for two readers: developers writing the prompt or tools for an agent, and the agent itself. It is also listed in [llms.txt](/llms.txt).
+
+A Focsd renderer accepts A2UI v1.0 messages for the **basic catalog**, unchanged. Anything an agent already knows about A2UI's basic catalog applies; this page adds what makes the result clear and accessible.
+
+## The contract
+
+- **Protocol:** A2UI v1.0. Every message has `"version": "1.0"` and one of `createSurface`, `updateComponents`, `updateDataModel` or `deleteSurface`.
+- **Catalog id:** `https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json`. The components and functions are A2UI's basic catalog: Text, Image, Icon, Video, AudioPlayer, Row, Column, List, Card, Tabs, Modal, Divider, Button, TextField, CheckBox, ChoicePicker, Slider and DateTimeInput, plus the functions `required`, `regex`, `length`, `numeric`, `email`, `formatString`, `formatNumber`, `formatCurrency`, `formatDate`, `pluralize`, `openUrl`, `and`, `or` and `not`.
+- **Tree:** components are a flat list. One component has the id `root`; others are referenced by id from `child`, `children`, `trigger`, `content` or `tabs[].child`.
+- **Data:** bind a property to the surface's data model with `{"@path": "/form/email"}`. Inputs write back to the path they are bound to.
+- **Actions:** a Button's `action` is either an `event` (sent to the agent with its `context` resolved) or a function call that runs in the renderer.
+- **No theme:** the app decides colors, fonts and density. A surface's `theme` is ignored.
+
+## Rules for good agent UI
+
+1. **Ids are identifiers.** Use `camelCase` or `snake_case`: `emailField`, `due_date`. Hyphens (`email-field`) fail validation and the message is rejected.
+2. **Label every input.** Give TextField, CheckBox, ChoicePicker, Slider and DateTimeInput a `label` that names the value ("Work email", not "Enter").
+3. **Name icon-only buttons.** A Button whose only child is an Icon needs `"@accessibility": { "label": "Play" }`. Focsd falls back to the icon's name, but your words are better.
+4. **Buttons say the outcome.** "Book table", "Send invite", "Remove Lukas". Not "OK" or "Submit". Use `variant: "primary"` for the one main action, `borderless` for dismiss actions.
+5. **Validate with `@checks`, and say how to fix it.** The `message` is shown under the field: "Enter an email like you@example.com.", not "Invalid input."
+6. **Write Text as Markdown.** Use `##` and `###` for headings, lists for steps, `**strong**` for emphasis. Links and images are shown as text, so don't rely on them; for a URL, use a Button whose action calls `openUrl`.
+7. **ChoicePicker values are arrays.** `"value": ["standard"]` even when one choice is allowed.
+8. **Dates are ISO 8601.** `"2026-12-04T19:30:00"`; add `Z` or an offset for a fixed instant. Set `enableDate` and `enableTime`.
+9. **Describe images.** Set Image `description` to what the image shows; leave it out only when the image is decoration.
+10. **Keep one surface per task.** Update it with `updateComponents` and `updateDataModel` instead of creating new surfaces for each step.
+
+## Example payload
+
+A booking form that follows the rules above:
+
+```json
+[
+  {
+    "version": "1.0",
+    "createSurface": {
+      "surfaceId": "booking",
+      "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+      "dataModel": { "party": ["2"], "when": "2026-12-04T19:30:00", "notes": "" }
+    }
+  },
+  {
+    "version": "1.0",
+    "updateComponents": {
+      "surfaceId": "booking",
+      "components": [
+        { "id": "root", "component": "Card", "child": "form" },
+        { "id": "form", "component": "Column", "children": ["title", "party", "when", "notes", "actions"] },
+        { "id": "title", "component": "Text", "text": "## Book a table at Lantern House" },
+        {
+          "id": "party",
+          "component": "ChoicePicker",
+          "label": "Party size",
+          "displayStyle": "chips",
+          "value": { "@path": "/party" },
+          "options": [
+            { "label": "2 people", "value": "2" },
+            { "label": "4 people", "value": "4" },
+            { "label": "6 people", "value": "6" }
+          ]
+        },
+        {
+          "id": "when",
+          "component": "DateTimeInput",
+          "label": "Date and time",
+          "enableDate": true,
+          "enableTime": true,
+          "value": { "@path": "/when" }
+        },
+        {
+          "id": "notes",
+          "component": "TextField",
+          "label": "Notes for the restaurant",
+          "variant": "longText",
+          "value": { "@path": "/notes" }
+        },
+        { "id": "actions", "component": "Row", "justify": "end", "children": ["cancel", "book"] },
+        { "id": "cancelLabel", "component": "Text", "text": "Not now" },
+        { "id": "cancel", "component": "Button", "variant": "borderless", "child": "cancelLabel", "action": { "event": { "name": "dismiss" } } },
+        { "id": "bookLabel", "component": "Text", "text": "Book table" },
+        {
+          "id": "book",
+          "component": "Button",
+          "variant": "primary",
+          "child": "bookLabel",
+          "action": {
+            "event": {
+              "name": "book_table",
+              "context": { "party": { "@path": "/party" }, "when": { "@path": "/when" }, "notes": { "@path": "/notes" } }
+            }
+          }
+        }
+      ]
+    }
+  }
+]
+```
+
+When the person presses **Book table**, the agent receives:
+
+```json
+{
+  "version": "1.0",
+  "action": {
+    "name": "book_table",
+    "surfaceId": "booking",
+    "sourceComponentId": "book",
+    "timestamp": "2026-12-01T18:30:00.000Z",
+    "context": { "party": ["4"], "when": "2026-12-04T19:30:00", "notes": "Window seat if possible" }
+  }
+}
+```
+
+## System prompt
+
+Paste this into the agent's instructions, after your own task description:
+
+```text
+You can show the user interactive UI by sending A2UI v1.0 messages for the basic catalog
+(catalogId "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json").
+
+Rules:
+- Component ids are identifiers: camelCase or snake_case, never hyphens. One component is "root".
+- Every TextField, CheckBox, ChoicePicker, Slider and DateTimeInput has a "label".
+- A Button's child is a Text (or an Icon). An icon-only Button has "@accessibility": {"label": "..."}.
+- Button labels name the outcome ("Book table"). One "primary" Button per surface; "borderless" for dismiss.
+- Validation goes in "@checks" with a "message" that says how to fix the value.
+- Text is Markdown: use ## headings and lists. Do not use links or images in Text.
+- ChoicePicker "value" is always an array of strings. Dates are ISO 8601.
+- Bind inputs to the data model with {"@path": "/..."} and send them in the Button action's "context".
+- Update an existing surface instead of creating a new one for each step.
+If you receive an "error" message, fix the named component and send updateComponents again.
+```
+
+## Errors you get back
+
+When a message is invalid, the renderer replies with an A2UI `error` message instead of drawing broken UI:
+
+```json
+{
+  "version": "1.0",
+  "error": {
+    "code": "VALIDATION_FAILED",
+    "surfaceId": "booking",
+    "path": "/components/3/id",
+    "message": "..."
+  }
+}
+```
+
+Common codes: `VALIDATION_FAILED` (bad id, missing required property, wrong type), `UNKNOWN_COMPONENT_TYPE`, `CATALOG_NOT_FOUND`, `CYCLIC_REFERENCE`, `EXPRESSION_ERROR` (a function call failed) and `DATA_ERROR`. Read `path` and `message`, fix that part, and resend it.
+
+<Aside title="For coding assistants">
+Building the app side? The [Focsd MCP server](/getting-started/ai-assistants/) knows every Focsd component. For the renderer, start from the [quickstart](/a2ui/quickstart/); the package README in `packages/a2ui` has the same rules in short form.
+</Aside>

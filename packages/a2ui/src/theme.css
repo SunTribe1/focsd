@@ -1,0 +1,72 @@
+/* cspell:ignore choicepicker datetimeinput */
+/*
+ * @focsd-dev/a2ui/theme.css: A2UI's design tokens, set from Focsd's.
+ *
+ * The Focsd adapters never read these: they render Focsd elements, which use Focsd tokens. This
+ * sheet is for everything else on the same surface (components from other catalogs, or A2UI's
+ * own stock elements), so they follow the active Focsd theme (light, dark, contrast, presets).
+ *
+ * Use it instead of A2UI's injected default sheet, which sets `color-scheme` on `:root`. It sets
+ * no `color-scheme` and no colors of its own: every value is a Focsd token. It is declared on
+ * every Focsd theme root too, so a theme scoped to part of a page carries through. Override any
+ * token after this sheet as usual.
+ */
+
+:root,
+[data-focsd-theme] {
+  /* Color */
+  --a2ui-color-background: var(--focsd-ground);
+  --a2ui-color-on-background: var(--focsd-ink);
+  --a2ui-color-surface: var(--focsd-surface);
+  --a2ui-color-on-surface: var(--focsd-ink);
+  --a2ui-color-input: var(--focsd-surface);
+  --a2ui-color-on-input: var(--focsd-ink);
+
+  --a2ui-color-primary: var(--focsd-action);
+  --a2ui-color-primary-hover: var(--focsd-action-hover);
+  --a2ui-color-primary-dark: var(--focsd-action-press);
+  --a2ui-color-primary-light: color-mix(in oklab, var(--focsd-action) 16%, var(--focsd-surface));
+  --a2ui-color-on-primary: var(--focsd-on-action);
+
+  --a2ui-color-secondary: var(--focsd-surface-sunk);
+  --a2ui-color-secondary-hover: color-mix(in oklab, var(--focsd-ink) 8%, var(--focsd-surface-sunk));
+  --a2ui-color-secondary-dark: color-mix(in oklab, var(--focsd-ink) 14%, var(--focsd-surface-sunk));
+  --a2ui-color-secondary-light: var(--focsd-surface-raised);
+  --a2ui-color-on-secondary: var(--focsd-ink);
+
+  --a2ui-text-caption-color: var(--focsd-ink-muted);
+  --a2ui-text-a-color: var(--focsd-action);
+
+  /* Errors: A2UI has no global error token, only one per component. */
+  --a2ui-textfield-color-error: var(--focsd-critical);
+  --a2ui-checkbox-color-error: var(--focsd-critical);
+  --a2ui-choicepicker-color-error: var(--focsd-critical);
+  --a2ui-slider-color-error: var(--focsd-critical);
+  --a2ui-datetimeinput-color-error: var(--focsd-critical);
+  --a2ui-textfield-color-border-focus: var(--focsd-focus-ring);
+
+  /* Edges and shape */
+  --a2ui-color-border: var(--focsd-edge);
+  --a2ui-border-width: var(--focsd-border-width);
+  --a2ui-border: var(--focsd-border-width) solid var(--focsd-edge);
+  --a2ui-border-radius: var(--focsd-radius-control);
+  --a2ui-card-border-radius: var(--focsd-radius-surface);
+  --a2ui-modal-border-radius: var(--focsd-radius-surface);
+  --a2ui-modal-box-shadow: var(--focsd-shadow-overlay);
+  --a2ui-modal-backdrop-bg: var(--focsd-scrim);
+
+  /* Type */
+  --a2ui-font-family-title: var(--focsd-font-sans);
+  --a2ui-font-family-monospace: var(--focsd-font-mono);
+  --a2ui-font-size: var(--focsd-text-body-size);
+  --a2ui-line-height-body: var(--focsd-text-body-line-height);
+  --a2ui-line-height-headings: var(--focsd-text-heading-line-height);
+
+  /* Space: A2UI's five steps on Focsd's scale. */
+  --a2ui-grid-base: var(--focsd-space-3);
+  --a2ui-spacing-xs: var(--focsd-space-1);
+  --a2ui-spacing-s: var(--focsd-space-2);
+  --a2ui-spacing-m: var(--focsd-space-3);
+  --a2ui-spacing-l: var(--focsd-space-4);
+  --a2ui-spacing-xl: var(--focsd-space-6);
+}

@@ -1,0 +1,45 @@
+{
+  "name": "@focsd-dev/a2ui",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Render A2UI agent interfaces with Focsd components: the A2UI v1.0 basic catalog, accessible and themed. Experimental.",
+  "license": "MIT",
+  "homepage": "https://focsd.dev/a2ui/overview/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SunTribe1/focsd.git",
+    "directory": "packages/a2ui"
+  },
+  "type": "module",
+  "main": "./src/index.js",
+  "module": "./src/index.js",
+  "exports": {
+    ".": {
+      "default": "./src/index.js"
+    },
+    "./theme.css": "./src/theme.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "peerDependencies": {
+    "@a2ui/lit": "~0.16.0",
+    "@a2ui/web_core": "~0.16.1",
+    "@focsd-dev/components": "workspace:^",
+    "@focsd-dev/primitives": "workspace:^",
+    "lit": "^3.3.3"
+  },
+  "devDependencies": {
+    "@a2ui/web_core": "0.16.1",
+    "@focsd-dev/components": "workspace:*",
+    "@focsd-dev/primitives": "workspace:*",
+    "@tabler/icons": "3.52.0",
+    "lit": "3.3.3"
+  },
+  "scripts": {
+    "build:icons": "node scripts/build-icons.mjs",
+    "sync:conformance": "node scripts/sync-conformance.mjs"
+  }
+}

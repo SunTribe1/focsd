@@ -79,6 +79,7 @@ export const en = {
   clearNamed: (name) => `Clear ${name}`,
   /** @param {string} name */
   filterNamed: (name) => `Filter ${name}`,
+  filterOptions: 'Filter options',
   selectAll: 'Select all',
   deselectAll: 'Deselect all',
   /** @param {number} n */

@@ -1,0 +1,132 @@
+{
+  "name": "Table booking",
+  "description": "The example payload from the docs page \"A2UI for AI agents\": chips, a date and time picker, a long text field and a primary action that sends the form as context.",
+  "messages": [
+    {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "booking",
+        "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+        "dataModel": {
+          "party": ["2"],
+          "when": "2026-12-04T19:30:00",
+          "notes": ""
+        }
+      }
+    },
+    {
+      "version": "1.0",
+      "updateComponents": {
+        "surfaceId": "booking",
+        "components": [
+          {
+            "id": "root",
+            "component": "Card",
+            "child": "form"
+          },
+          {
+            "id": "form",
+            "component": "Column",
+            "children": ["title", "party", "when", "notes", "actions"]
+          },
+          {
+            "id": "title",
+            "component": "Text",
+            "text": "## Book a table at Lantern House"
+          },
+          {
+            "id": "party",
+            "component": "ChoicePicker",
+            "label": "Party size",
+            "displayStyle": "chips",
+            "value": {
+              "@path": "/party"
+            },
+            "options": [
+              {
+                "label": "2 people",
+                "value": "2"
+              },
+              {
+                "label": "4 people",
+                "value": "4"
+              },
+              {
+                "label": "6 people",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "id": "when",
+            "component": "DateTimeInput",
+            "label": "Date and time",
+            "enableDate": true,
+            "enableTime": true,
+            "value": {
+              "@path": "/when"
+            }
+          },
+          {
+            "id": "notes",
+            "component": "TextField",
+            "label": "Notes for the restaurant",
+            "variant": "longText",
+            "value": {
+              "@path": "/notes"
+            }
+          },
+          {
+            "id": "actions",
+            "component": "Row",
+            "justify": "end",
+            "children": ["cancel", "book"]
+          },
+          {
+            "id": "cancelLabel",
+            "component": "Text",
+            "text": "Not now"
+          },
+          {
+            "id": "cancel",
+            "component": "Button",
+            "variant": "borderless",
+            "child": "cancelLabel",
+            "action": {
+              "event": {
+                "name": "dismiss"
+              }
+            }
+          },
+          {
+            "id": "bookLabel",
+            "component": "Text",
+            "text": "Book table"
+          },
+          {
+            "id": "book",
+            "component": "Button",
+            "variant": "primary",
+            "child": "bookLabel",
+            "action": {
+              "event": {
+                "name": "book_table",
+                "context": {
+                  "party": {
+                    "@path": "/party"
+                  },
+                  "when": {
+                    "@path": "/when"
+                  },
+                  "notes": {
+                    "@path": "/notes"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

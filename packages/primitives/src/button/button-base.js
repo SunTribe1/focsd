@@ -70,6 +70,9 @@ export class FocsdButtonBase extends FocsdElement {
     haspopup: {},
     /** Forwarded as aria-description (set by focsd-tooltip). */
     description: {},
+    // Host aria-label and aria-description name and describe the inner <button>, as on form controls.
+    hostAriaLabel: { attribute: 'aria-label' },
+    hostAriaDescription: { attribute: 'aria-description' },
     popoverTarget: { attribute: 'popovertarget' },
     popoverTargetAction: { attribute: 'popovertargetaction' },
     commandFor: { attribute: 'commandfor' },
@@ -105,6 +108,10 @@ export class FocsdButtonBase extends FocsdElement {
     this.expanded = undefined;
     this.haspopup = '';
     this.description = '';
+    /** @type {string | null} The host's `aria-label`, forwarded to the inner button. */
+    this.hostAriaLabel = null;
+    /** @type {string | null} The host's `aria-description`, forwarded to the inner button. */
+    this.hostAriaDescription = null;
     /** The ID of a popover the button shows, hides or toggles, as on `<button>`. */
     this.popoverTarget = '';
     /** @type {'toggle' | 'show' | 'hide'} What the button does to its `popovertarget`. */
@@ -339,9 +346,9 @@ export class FocsdButtonBase extends FocsdElement {
       aria-disabled=${this.isDisabled ? 'true' : nothing}
       aria-expanded=${this.expanded === undefined ? nothing : String(this.expanded)}
       aria-haspopup=${this.haspopup || nothing}
-      aria-description=${this.description || nothing}
+      aria-description=${this.description || this.hostAriaDescription || nothing}
       aria-pressed=${extra.pressed === undefined ? nothing : String(extra.pressed)}
-      aria-label=${extra.label || nothing}
+      aria-label=${extra.label || this.hostAriaLabel || nothing}
     >${content}</button>`;
   }
 
