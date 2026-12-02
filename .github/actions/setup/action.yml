@@ -16,6 +16,10 @@ runs:
     # turbo's file hashing, which asks git) refuses the repository.
     - shell: bash
       run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+    # Turborepo's local cache, outside the checkout: the lint job uploads it and the browser jobs restore
+    # it (actions/download-artifact to the same path), so they reuse the build instead of repeating it.
+    - shell: bash
+      run: echo "TURBO_CACHE_DIR=$RUNNER_TEMP/turbo-cache" >> "$GITHUB_ENV"
     - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
     - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
       with:

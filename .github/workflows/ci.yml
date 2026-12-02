@@ -86,9 +86,6 @@ jobs:
     needs: changes
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    env:
-      # Shared with the browser jobs (below), so they restore the packages instead of building them again.
-      TURBO_CACHE_DIR: ${{ runner.temp }}/turbo-cache
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -148,8 +145,6 @@ jobs:
       image: mcr.microsoft.com/playwright:v1.63.0-noble@sha256:eff16c30e6f3f4af0a03fa4b706120d5e9b0891c344a27d64559aff5900a4a27
       # Chromium runs out of shared memory in a container without the host's IPC namespace.
       options: --ipc=host
-    env:
-      TURBO_CACHE_DIR: ${{ runner.temp }}/turbo-cache
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       # Missing baselines fail the job: a skipped visual job would pass with nothing compared.
@@ -184,8 +179,6 @@ jobs:
     container:
       image: mcr.microsoft.com/playwright:v1.63.0-noble@sha256:eff16c30e6f3f4af0a03fa4b706120d5e9b0891c344a27d64559aff5900a4a27
       options: --ipc=host
-    env:
-      TURBO_CACHE_DIR: ${{ runner.temp }}/turbo-cache
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: ./.github/actions/setup
@@ -211,8 +204,6 @@ jobs:
     container:
       image: mcr.microsoft.com/playwright:v1.63.0-noble@sha256:eff16c30e6f3f4af0a03fa4b706120d5e9b0891c344a27d64559aff5900a4a27
       options: --ipc=host
-    env:
-      TURBO_CACHE_DIR: ${{ runner.temp }}/turbo-cache
     strategy:
       fail-fast: false
       matrix:
@@ -247,8 +238,6 @@ jobs:
     container:
       image: mcr.microsoft.com/playwright:v1.63.0-noble@sha256:eff16c30e6f3f4af0a03fa4b706120d5e9b0891c344a27d64559aff5900a4a27
       options: --ipc=host
-    env:
-      TURBO_CACHE_DIR: ${{ runner.temp }}/turbo-cache
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: ./.github/actions/setup
@@ -273,8 +262,6 @@ jobs:
     container:
       image: mcr.microsoft.com/playwright:v1.63.0-noble@sha256:eff16c30e6f3f4af0a03fa4b706120d5e9b0891c344a27d64559aff5900a4a27
       options: --ipc=host
-    env:
-      TURBO_CACHE_DIR: ${{ runner.temp }}/turbo-cache
     strategy:
       fail-fast: false
       matrix:
