@@ -41,11 +41,19 @@ jobs:
       - run: pnpm exec turbo run build --filter="./packages/*"
       # The image already has the Playwright 1.63.0 browsers.
       - run: pnpm --filter @focsd-dev/playground exec playwright test --project=visual --update-snapshots
-      # RELEASE_TOKEN, when set, makes the baseline commit trigger CI; a GITHUB_TOKEN push does not.
-      # The token is used only here, in the push URL, and is never printed.
+      # The release bot's token makes the baseline commit start CI; a GITHUB_TOKEN push starts none (or
+      # one held for approval). Minted only now, after install scripts and tests have run, and used only
+      # in the push URL; it is never printed and expires within the hour.
+      - uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        id: app
+        if: vars.RELEASE_APP_CLIENT_ID != ''
+        with:
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          permission-contents: write
       - name: Commit the baselines
         env:
-          TOKEN: ${{ secrets.RELEASE_TOKEN || github.token }}
+          TOKEN: ${{ steps.app.outputs.token || secrets.RELEASE_TOKEN || github.token }}
           REPOSITORY: ${{ github.repository }}
           BRANCH: ${{ github.ref_name }}
         run: |
