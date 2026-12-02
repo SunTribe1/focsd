@@ -126,8 +126,10 @@ jobs:
         env:
           AFFECTED: ${{ github.event_name == 'pull_request' && needs.changes.outputs.full != 'true' && '--affected' || '' }}
         run: pnpm exec turbo run test --filter="./packages/*" --concurrency=2 $AFFECTED
-      # The docs site's own unit tests (CSP hashes, sandboxes) are plain node:test files.
+      # The docs site's own unit tests (CSP hashes, sandboxes, the /mcp function) are plain node:test files.
       - run: pnpm --filter @focsd-dev/docs test
+      # MCP Inspector's strict schema check on every tool the MCP server lists.
+      - run: pnpm --filter @focsd-dev/mcp inspect
 
   visual:
     name: Visual regression (Chromium, Linux baselines)

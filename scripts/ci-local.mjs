@@ -42,6 +42,7 @@ export function plan({ fast = false, browsers = ENGINES, platform = process.plat
     { name: 'Dependency audit', command: 'pnpm audit --prod --audit-level=low' },
     { name: 'Package unit tests', command: 'pnpm exec turbo run test --filter="./packages/*" --concurrency=2' },
     { name: 'Docs unit tests', command: 'pnpm --filter @focsd-dev/docs test' },
+    { name: 'MCP Inspector strict check', command: 'pnpm --filter @focsd-dev/mcp inspect' },
     { name: 'Packaging (publint, attw)', command: 'node scripts/check-packages.mjs' },
   ];
 

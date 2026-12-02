@@ -76,7 +76,8 @@
     "check": "tsc -p tsconfig.check.json",
     "prepack": "pnpm run build",
     "build": "node scripts/build-data.mjs && node ../../scripts/emit-types.mjs",
-    "test": "vitest run && tsc -p test/types"
+    "test": "vitest run && tsc -p test/types",
+    "inspect": "npx --yes @modelcontextprotocol/inspector@2.16.0 --cli --strict --format json node src/cli.js --method tools/list > /dev/null"
   },
   "dependencies": {
     "@focsd-dev/tokens": "workspace:*",
@@ -101,5 +102,6 @@
   "publishConfig": {
     "access": "public",
     "provenance": true
-  }
+  },
+  "mcpName": "dev.focsd/mcp"
 }

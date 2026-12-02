@@ -7,6 +7,14 @@ description: Give Claude, Cursor, VS Code and other AI assistants the full Focsd
 
 It runs locally over stdio, reads only the data bundled in the package, and sends nothing over the network.
 
+There is also a hosted copy at `https://focsd.dev/mcp`, with nothing to install. It answers for the Focsd version these docs describe, needs no account, and is rate-limited per visitor. Use it where a client takes a URL; use the local server to match the exact version in your project or to work offline.
+
+```sh
+claude mcp add --transport http focsd https://focsd.dev/mcp
+```
+
+In Claude (claude.ai and Claude Desktop), add it under Settings → Connectors → Add custom connector, with that URL. Cursor takes `{ "mcpServers": { "focsd": { "url": "https://focsd.dev/mcp" } } }`. More clients and limits: [Hosted MCP](/getting-started/hosted-mcp/).
+
 ## Connect it
 
 ### Claude Code
