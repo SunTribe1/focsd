@@ -29,7 +29,8 @@ const BROWSERS = [...SHARED, /^packages\//, /^apps\/playground\//, /^scripts\/sm
 
 const DOCS = [...SHARED, /^packages\//, /^apps\/docs\//, /^docs\/components-catalogue\.md$/, /^scripts\/agent\//];
 
-const CHROMIUM = { browser: 'chromium', label: 'Chromium', projects: '--project=chromium --project=chrome-webmcp' };
+// chrome-webmcp (Google Chrome's own WebMCP) runs in the "Native WebMCP" job: the Playwright image has no Chrome.
+const CHROMIUM = { browser: 'chromium', label: 'Chromium', projects: '--project=chromium' };
 
 const ENGINES = [
   CHROMIUM,

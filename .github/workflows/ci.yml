@@ -145,6 +145,9 @@ jobs:
       image: mcr.microsoft.com/playwright:v1.63.0-noble@sha256:eff16c30e6f3f4af0a03fa4b706120d5e9b0891c344a27d64559aff5900a4a27
       # Chromium runs out of shared memory in a container without the host's IPC namespace.
       options: --ipc=host
+      # Firefox refuses to run as root while $HOME belongs to the image's pwuser.
+      env:
+        HOME: /root
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       # Missing baselines fail the job: a skipped visual job would pass with nothing compared.
@@ -179,6 +182,8 @@ jobs:
     container:
       image: mcr.microsoft.com/playwright:v1.63.0-noble@sha256:eff16c30e6f3f4af0a03fa4b706120d5e9b0891c344a27d64559aff5900a4a27
       options: --ipc=host
+      env:
+        HOME: /root
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: ./.github/actions/setup
@@ -204,6 +209,8 @@ jobs:
     container:
       image: mcr.microsoft.com/playwright:v1.63.0-noble@sha256:eff16c30e6f3f4af0a03fa4b706120d5e9b0891c344a27d64559aff5900a4a27
       options: --ipc=host
+      env:
+        HOME: /root
     strategy:
       fail-fast: false
       matrix:
@@ -238,6 +245,8 @@ jobs:
     container:
       image: mcr.microsoft.com/playwright:v1.63.0-noble@sha256:eff16c30e6f3f4af0a03fa4b706120d5e9b0891c344a27d64559aff5900a4a27
       options: --ipc=host
+      env:
+        HOME: /root
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: ./.github/actions/setup
@@ -262,6 +271,8 @@ jobs:
     container:
       image: mcr.microsoft.com/playwright:v1.63.0-noble@sha256:eff16c30e6f3f4af0a03fa4b706120d5e9b0891c344a27d64559aff5900a4a27
       options: --ipc=host
+      env:
+        HOME: /root
     strategy:
       fail-fast: false
       matrix:
@@ -273,13 +284,35 @@ jobs:
         with:
           name: turbo-cache
           path: ${{ runner.temp }}/turbo-cache
-      - run: pnpm --filter @focsd-dev/docs test:e2e --shard=${{ matrix.shard }}/2
+      # Every project but chrome-webmcp, which needs Google Chrome (the "Native WebMCP" job).
+      - run: pnpm --filter @focsd-dev/docs exec playwright test --project=chromium --project=sandboxes --project=firefox --project=webkit --shard=${{ matrix.shard }}/2
+
+  native:
+    name: Native WebMCP (Google Chrome)
+    # Google Chrome with its own WebMCP turned on (the chrome-webmcp projects). The hosted runner has
+    # Chrome installed and the Playwright image does not, so this job runs on the runner directly.
+    needs: [changes, check]
+    if: needs.changes.outputs.browsers == 'true' || needs.changes.outputs.docs == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: ./.github/actions/setup
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: turbo-cache
+          path: ${{ runner.temp }}/turbo-cache
+      - run: pnpm exec turbo run build --filter="./packages/*"
+      - if: needs.changes.outputs.browsers == 'true'
+        run: pnpm --filter @focsd-dev/playground exec playwright test --project=chrome-webmcp
+      - if: needs.changes.outputs.docs == 'true'
+        run: pnpm --filter @focsd-dev/docs exec playwright test --project=chrome-webmcp
 
   # The one check branch protection requires. Jobs that the plan skips count as passed; a failed or
   # cancelled one fails this, so a pull request cannot merge past it.
   result:
     name: CI result
-    needs: [changes, secrets, commits, check, visual, coverage, playground, smoke, docs]
+    needs: [changes, secrets, commits, check, visual, coverage, playground, smoke, docs, native]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
