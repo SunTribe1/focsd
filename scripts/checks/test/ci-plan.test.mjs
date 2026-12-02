@@ -19,10 +19,17 @@ describe('ci plan', () => {
     assert.deepEqual(engines({ event: 'workflow_dispatch', changed: [] }), ['chromium', 'firefox', 'webkit']);
   });
 
-  it('runs no browser or docs jobs on a push to main (the pull request ran them)', () => {
-    const { full, browsers, docs } = plan({ event: 'push', changed: [] });
+  it('plans a push to main from its changed files, as for a pull request', () => {
+    const push = (/** @type {string[] | null} */ changed) => {
+      const { full, browsers, docs } = plan({ event: 'push', changed });
 
-    assert.deepEqual({ full, browsers, docs }, { full: false, browsers: false, docs: false });
+      return { full, browsers, docs };
+    };
+
+    assert.deepEqual(push(['packages/primitives/src/button.js']), { full: false, browsers: true, docs: true });
+    assert.deepEqual(push(['CONTRIBUTING.md']), { full: false, browsers: false, docs: false });
+    assert.deepEqual(push(null), { full: false, browsers: true, docs: true });
+    assert.deepEqual(engines({ event: 'push', changed: ['packages/a.js'] }), ['chromium']);
   });
 
   it('runs the browser jobs for package or test bench changes, not for docs-only ones', () => {
@@ -39,7 +46,7 @@ describe('ci plan', () => {
   });
 
   it('runs everything when dependencies or CI change, or the changed files are unknown', () => {
-    for (const file of ['pnpm-lock.yaml', '.github/workflows/ci.yml', 'turbo.json']) {
+    for (const file of ['pnpm-lock.yaml', '.github/workflows/ci.yml', '.github/actions/setup/action.yml', 'turbo.json']) {
       assert.deepEqual(pr([file]), { full: false, browsers: true, docs: true }, file);
     }
 
