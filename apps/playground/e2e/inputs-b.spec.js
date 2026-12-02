@@ -1,5 +1,12 @@
 import { expect, test } from './fixtures/test.js';
 
+/**
+ * A day cell's accessible name. The date comes from the browser's own Intl formatting, which writes
+ * "Saturday, 14 March 2026" in most engines and "Saturday 14 March 2026" in WebKit on Linux.
+ * @param {string} text
+ */
+const day = (text) => new RegExp(`^${text.replace(', ', ',? ')}$`);
+
 const TAGS = ['focsd-calendar', 'focsd-date-picker', 'focsd-date-range-picker', 'focsd-time-field', 'focsd-file-upload'];
 
 test.beforeEach(async ({ page }) => {
@@ -20,11 +27,11 @@ test('calendar: labelled grid, weekday headers, day names, selection and today s
   const headers = grid.getByRole('columnheader');
   await expect(headers).toHaveCount(7);
   await expect(headers.first()).toHaveAccessibleName('Monday');
-  const selected = grid.getByRole('gridcell', { name: 'Saturday, 14 March 2026' });
+  const selected = grid.getByRole('gridcell', { name: day('Saturday, 14 March 2026') });
   await expect(selected).toHaveAttribute('aria-selected', 'true');
   await expect(selected).toHaveAttribute('tabindex', '0');
   await expect(grid.locator('[tabindex="0"]')).toHaveCount(1);
-  await expect(grid.getByRole('gridcell', { name: 'Wednesday, 4 March 2026' })).toHaveAttribute('aria-disabled', 'true');
+  await expect(grid.getByRole('gridcell', { name: day('Wednesday, 4 March 2026') })).toHaveAttribute('aria-disabled', 'true');
   await cal.getByRole('button', { name: 'Next month' }).click();
   await expect(cal.getByRole('grid', { name: 'April 2026' })).toBeVisible();
   await expect(cal.getByRole('heading', { name: 'April 2026' })).toHaveAttribute('aria-live', 'polite');
@@ -35,29 +42,29 @@ test('calendar: labelled grid, weekday headers, day names, selection and today s
 test('calendar: arrows by day/week, PageUp/PageDown by month, Shift by year, Home/End, Enter selects', async ({ page }) => {
   const cal = page.locator('#cal');
   const cell = (name) => cal.getByRole('gridcell', { name });
-  await cell('Saturday, 14 March 2026').focus();
+  await cell(day('Saturday, 14 March 2026')).focus();
   await page.keyboard.press('ArrowRight');
-  await expect(cell('Sunday, 15 March 2026')).toBeFocused();
+  await expect(cell(day('Sunday, 15 March 2026'))).toBeFocused();
   await page.keyboard.press('ArrowDown');
-  await expect(cell('Sunday, 22 March 2026')).toBeFocused();
+  await expect(cell(day('Sunday, 22 March 2026'))).toBeFocused();
   await page.keyboard.press('Home');
-  await expect(cell('Monday, 16 March 2026')).toBeFocused();
+  await expect(cell(day('Monday, 16 March 2026'))).toBeFocused();
   await page.keyboard.press('End');
-  await expect(cell('Sunday, 22 March 2026')).toBeFocused();
+  await expect(cell(day('Sunday, 22 March 2026'))).toBeFocused();
   await page.keyboard.press('PageDown');
-  await expect(cell('Wednesday, 22 April 2026')).toBeFocused();
-  await expect(cell('Wednesday, 22 April 2026')).toHaveAttribute('aria-disabled', 'true');
+  await expect(cell(day('Wednesday, 22 April 2026'))).toBeFocused();
+  await expect(cell(day('Wednesday, 22 April 2026'))).toHaveAttribute('aria-disabled', 'true');
   await page.keyboard.press('Enter');
   await expect(page.locator('#cal-result')).toHaveText('none');
   await page.keyboard.press('PageUp');
   await page.keyboard.press('ArrowLeft');
   await page.keyboard.press('Enter');
   await expect(page.locator('#cal-result')).toHaveText('2026-03-21');
-  await expect(cell('Saturday, 21 March 2026')).toHaveAttribute('aria-selected', 'true');
-  await expect(cell('Saturday, 14 March 2026')).toHaveAttribute('aria-selected', 'false');
+  await expect(cell(day('Saturday, 21 March 2026'))).toHaveAttribute('aria-selected', 'true');
+  await expect(cell(day('Saturday, 14 March 2026'))).toHaveAttribute('aria-selected', 'false');
   await page.keyboard.press('Shift+PageDown');
   await expect(cal.getByRole('grid', { name: 'March 2027' })).toBeVisible();
-  await expect(cell('Sunday, 21 March 2027')).toBeFocused();
+  await expect(cell(day('Sunday, 21 March 2027'))).toBeFocused();
 });
 
 test('date picker: dialog picks a date, fills the input and returns focus; Escape cancels', async ({ page }) => {
@@ -67,7 +74,7 @@ test('date picker: dialog picks a date, fills the input and returns focus; Escap
   await button.click();
   const dialog = page.getByRole('dialog', { name: 'Choose date' });
   await expect(dialog).toBeVisible();
-  await expect(dialog.getByRole('gridcell', { name: 'Saturday, 14 March 2026' })).toBeFocused();
+  await expect(dialog.getByRole('gridcell', { name: day('Saturday, 14 March 2026') })).toBeFocused();
   await page.keyboard.press('ArrowRight');
   await page.keyboard.press('Enter');
   await expect(dialog).toBeHidden();
@@ -125,11 +132,11 @@ test('date range picker: two labelled inputs; first pick sets start, second sets
   await button.click();
   const dialog = page.getByRole('dialog', { name: 'Choose dates' });
   await expect(dialog).toBeVisible();
-  await expect(dialog.getByRole('gridcell', { name: 'Wednesday, 6 May 2026' })).toHaveAttribute('aria-selected', 'true');
-  await dialog.getByRole('gridcell', { name: 'Monday, 11 May 2026' }).click();
+  await expect(dialog.getByRole('gridcell', { name: day('Wednesday, 6 May 2026') })).toHaveAttribute('aria-selected', 'true');
+  await dialog.getByRole('gridcell', { name: day('Monday, 11 May 2026') }).click();
   await expect(dialog).toBeVisible();
-  await expect(dialog.getByRole('gridcell', { name: 'Wednesday, 6 May 2026' })).toHaveAttribute('aria-selected', 'false');
-  await dialog.getByRole('gridcell', { name: 'Friday, 15 May 2026' }).click();
+  await expect(dialog.getByRole('gridcell', { name: day('Wednesday, 6 May 2026') })).toHaveAttribute('aria-selected', 'false');
+  await dialog.getByRole('gridcell', { name: day('Friday, 15 May 2026') }).click();
   await expect(dialog).toBeHidden();
   await expect(group.getByRole('textbox', { name: 'Start date' })).toHaveValue('2026-05-11');
   await expect(group.getByRole('textbox', { name: 'End date' })).toHaveValue('2026-05-15');
