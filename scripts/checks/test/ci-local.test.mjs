@@ -48,7 +48,6 @@ describe('ci:local plan', () => {
       'pnpm --filter @focsd-dev/docs test',
       'node scripts/check-packages.mjs',
       'pnpm --filter @focsd-dev/playground coverage',
-      'pnpm --filter @focsd-dev/docs test:e2e',
     ]) {
       assert.ok(ciYaml.includes(ci), `ci.yml no longer runs "${ci}"; update scripts/ci-local.mjs`);
       assert.ok(commands.has(ci), `ci:local does not run "${ci}"`);
@@ -62,5 +61,21 @@ describe('ci:local plan', () => {
       browsers: ['firefox', 'webkit'],
     });
     assert.deepEqual(parseArgs([]).browsers, ['chromium', 'firefox', 'webkit']);
+  });
+});
+
+describe('ci:local and the docs shards', () => {
+  it('runs the whole docs suite that CI splits into shards and the native WebMCP job', () => {
+    const commands = new Set(plan({ platform: 'linux' }).steps.map((s) => s.command));
+
+    // CI: every project but chrome-webmcp in the shards, chrome-webmcp on the host runner.
+    assert.ok(
+      ciYaml.includes(
+        'pnpm --filter @focsd-dev/docs exec playwright test --project=chromium --project=sandboxes --project=firefox --project=webkit --shard=',
+      ),
+    );
+    assert.ok(ciYaml.includes('pnpm --filter @focsd-dev/docs exec playwright test --project=chrome-webmcp'));
+    // ci:local: one run of every project.
+    assert.ok(commands.has('pnpm --filter @focsd-dev/docs test:e2e'), 'ci:local does not run the docs suite');
   });
 });

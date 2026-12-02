@@ -1,22 +1,39 @@
 version: 2
 # Commit messages follow Conventional Commits (commitlint checks every pull request).
+# The Dependabot workflow (.github/workflows/dependabot.yml) repairs the root lockfile on these pull
+# requests and turns on auto-merge for everything but major updates.
 updates:
   - package-ecosystem: npm
+    # The workspace root only, so every update rewrites the one pnpm-lock.yaml.
     directory: /
     schedule:
       interval: weekly
+    # Version updates wait two weeks after a release, the same age rule the repository applies by hand.
+    # Security updates ignore cooldown and come at once.
+    cooldown:
+      default-days: 14
     commit-message:
       prefix: chore
       prefix-development: chore
       include: scope
     groups:
       minor-and-patch:
+        applies-to: version-updates
         update-types: [minor, patch]
+      # One pull request for all security updates instead of one per package and per manifest.
+      security:
+        applies-to: security-updates
+        patterns: ['*']
     open-pull-requests-limit: 5
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: monthly
+      interval: weekly
+    cooldown:
+      default-days: 14
     commit-message:
       prefix: ci
       include: scope
+    groups:
+      actions:
+        patterns: ['*']

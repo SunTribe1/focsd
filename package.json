@@ -31,7 +31,7 @@
     "format:check": "prettier --check .",
     "spell": "cspell --no-progress --gitignore \"**/*.{js,mjs,jsx,ts,astro,md,mdx,html,css,json}\"",
     "changeset": "changeset",
-    "release:version": "changeset version",
+    "release:version": "changeset version && turbo run build --filter=\"./packages/*\" && node scripts/agent/build.mjs --write",
     "release:publish": "turbo run build --filter=\"./packages/*\" && changeset publish --no-git-tag && node scripts/api-baseline.mjs",
     "prepare": "node scripts/install-hooks.mjs"
   },

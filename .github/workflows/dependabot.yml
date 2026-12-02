@@ -1,0 +1,109 @@
+name: Dependabot
+
+# Makes Dependabot pull requests merge themselves:
+#   1. Repair the lockfile. Dependabot can update a workspace package's package.json and leave the root
+#      pnpm-lock.yaml stale (dependabot-core#16680), which fails `pnpm install --frozen-lockfile`.
+#   2. Turn on auto-merge for patch and minor updates (security updates included). Majors wait for a person.
+# Both push or merge with the release bot's token (a GitHub App, see RELEASING.md): with the built-in
+# token GitHub starts no CI for the repaired commit and no push workflows after the merge (Release, Docs).
+# Without the bot, the lockfile is still repaired and nothing is auto-merged.
+#
+# Dependabot runs read Dependabot secrets, not Actions secrets: store RELEASE_APP_CLIENT_ID and
+# RELEASE_APP_PRIVATE_KEY under Settings → Secrets and variables → Dependabot too.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+concurrency:
+  group: dependabot-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  lockfile:
+    name: Repair the lockfile
+    if: github.event.pull_request.user.login == 'dependabot[bot]' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    outputs:
+      pushed: ${{ steps.commit.outputs.pushed }}
+    steps:
+      - id: bot
+        env:
+          CLIENT_ID: ${{ vars.RELEASE_APP_CLIENT_ID || secrets.RELEASE_APP_CLIENT_ID }}
+        run: echo "present=$([ -n "$CLIENT_ID" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+      - uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        id: app
+        if: steps.bot.outputs.present == 'true'
+        with:
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID || secrets.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          permission-contents: write
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: ${{ github.head_ref }}
+          token: ${{ steps.app.outputs.token || github.token }}
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: .nvmrc
+      # Resolves the lockfile only: no package is installed and no install script runs.
+      - run: pnpm install --lockfile-only --ignore-scripts
+      - id: commit
+        run: |
+          if git diff --quiet -- pnpm-lock.yaml; then
+            echo "The lockfile already matches the manifests."
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pnpm-lock.yaml
+          git commit -m "chore(deps): update pnpm-lock.yaml"
+          git push
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+
+  automerge:
+    name: Auto-merge patch and minor updates
+    needs: lockfile
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - id: meta
+        uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
+      - id: bot
+        env:
+          CLIENT_ID: ${{ vars.RELEASE_APP_CLIENT_ID || secrets.RELEASE_APP_CLIENT_ID }}
+        run: echo "present=$([ -n "$CLIENT_ID" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+      - uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        id: app
+        if: steps.bot.outputs.present == 'true' && steps.meta.outputs.update-type != 'version-update:semver-major'
+        with:
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID || secrets.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+      # Auto-merge waits for the required "CI result" check, so nothing merges red.
+      - name: Turn on auto-merge
+        if: steps.app.outputs.token != ''
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+        run: gh pr merge --auto --squash "$PR_URL"
+      - name: Explain a skip
+        if: steps.app.outputs.token == ''
+        env:
+          UPDATE: ${{ steps.meta.outputs.update-type }}
+        run: |
+          if [ "$UPDATE" = "version-update:semver-major" ]; then
+            echo "A major update ($UPDATE): review and merge it by hand."
+          else
+            echo "No release bot configured (RELEASE_APP_CLIENT_ID), so auto-merge stays off."
+          fi
