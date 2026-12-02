@@ -88,7 +88,7 @@
     "@focsd-dev/data-grid": "workspace:*",
     "@focsd-dev/editor": "workspace:*",
     "@types/react": "19.3.0",
-    "react": "19.3.0",
+    "react": "19.3.1",
     "typescript": "7.0.2"
   }
 }
