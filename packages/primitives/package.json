@@ -1,6 +1,6 @@
 {
   "name": "@focsd-dev/primitives",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Headless, accessible Focsd base classes (Lit). No visual styles beyond the accessibility floor.",
   "license": "MIT",
   "homepage": "https://focsd.dev",

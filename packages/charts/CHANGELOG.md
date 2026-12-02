@@ -1,5 +1,17 @@
 # @focsd-dev/charts
 
+## 1.1.0
+
+### Patch Changes
+
+- Updated dependencies [3b02833]
+- Updated dependencies [3b02833]
+- Updated dependencies [1915465]
+- Updated dependencies [1915465]
+- Updated dependencies [3b02833]
+  - @focsd-dev/primitives@1.1.0
+  - @focsd-dev/tokens@1.1.0
+
 ## 1.0.0
 
 ### Major Changes

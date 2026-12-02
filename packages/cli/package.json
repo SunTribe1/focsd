@@ -1,6 +1,6 @@
 {
   "name": "focsd",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Copy Focsd components into your project to own their look, and keep them up to date: npx focsd add button.",
   "license": "MIT",
   "homepage": "https://focsd.dev",

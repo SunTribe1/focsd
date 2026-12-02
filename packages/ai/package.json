@@ -1,6 +1,6 @@
 {
   "name": "@focsd-dev/ai",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Focsd AI kit: accessible chat UI elements, a safe streaming markdown renderer and a chat controller over a pluggable transport.",
   "license": "MIT",
   "homepage": "https://focsd.dev",
