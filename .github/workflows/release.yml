@@ -32,12 +32,21 @@ jobs:
       github.event.workflow_run.head_repository.full_name == github.repository &&
       github.event.workflow_run.head_sha == github.sha
     steps:
+      # The release bot (a GitHub App, see RELEASING.md): a branch it pushes and a pull request it opens
+      # start CI like a person's would. With the built-in token GitHub starts no run, or holds it for approval.
+      - uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        id: app
+        if: vars.RELEASE_APP_CLIENT_ID != ''
+        with:
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
       # The commit CI tested, not whatever main points to now.
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           ref: ${{ github.event.workflow_run.head_sha }}
-          # changesets pushes the "Version packages" branch; with RELEASE_TOKEN that push starts CI.
-          token: ${{ secrets.RELEASE_TOKEN || github.token }}
+          token: ${{ steps.app.outputs.token || secrets.RELEASE_TOKEN || github.token }}
       - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
@@ -73,10 +82,10 @@ jobs:
           title: 'chore: version packages'
           commit: 'chore: version packages'
           createGithubReleases: false
+          # The action reads this input, not the GITHUB_TOKEN variable (whose value it ignores).
+          github-token: ${{ steps.app.outputs.token || secrets.RELEASE_TOKEN || github.token }}
         env:
-          # Optional RELEASE_TOKEN (a fine-grained token or GitHub App token) lets CI run on the
-          # "Version packages" pull request; with the default token, CI does not run on it.
-          GITHUB_TOKEN: ${{ secrets.RELEASE_TOKEN || secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ steps.app.outputs.token || secrets.RELEASE_TOKEN || github.token }}
           NPM_CONFIG_PROVENANCE: 'true'
       # GitHub starts no workflow for a push made with the built-in token, except workflow_dispatch. So
       # start the full CI (every engine, coverage) on the Version packages branch: its "CI result" check
@@ -86,10 +95,10 @@ jobs:
         if: steps.changesets.outputs.hasChangesets == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-          HAS_RELEASE_TOKEN: ${{ secrets.RELEASE_TOKEN != '' }}
+          HAS_BOT_TOKEN: ${{ steps.app.outputs.token != '' || secrets.RELEASE_TOKEN != '' }}
         run: |
-          if [ "$HAS_RELEASE_TOKEN" = "true" ]; then
-            echo "RELEASE_TOKEN pushed the branch, so CI starts by itself."
+          if [ "$HAS_BOT_TOKEN" = "true" ]; then
+            echo "The release bot pushed the branch, so CI starts by itself."
             exit 0
           fi
           gh workflow run ci.yml --ref changeset-release/main
@@ -97,7 +106,7 @@ jobs:
       # that Changesets 3 no longer prints, so its `published` output stays false. Safe to rerun.
       - name: Create the GitHub release for this version
         env:
-          GH_TOKEN: ${{ secrets.RELEASE_TOKEN || secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ steps.app.outputs.token || secrets.RELEASE_TOKEN || github.token }}
           SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
           if find .changeset -name '*.md' ! -name README.md | grep -q .; then
@@ -121,7 +130,7 @@ jobs:
       # baseline arrives as a pull request.
       - name: Open a pull request with the API baseline
         env:
-          GH_TOKEN: ${{ secrets.RELEASE_TOKEN || secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ steps.app.outputs.token || secrets.RELEASE_TOKEN || github.token }}
           SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
           if [ -z "$(git status --porcelain api)" ]; then

@@ -292,7 +292,9 @@ async function merge(file) {
       continue;
     }
 
-    const taken = new Set((examples[slug].more ?? []).map((m) => m.id));
+    // The page's `more` already holds this slug's earlier merge, which this one replaces: only hand-written ids are taken.
+    const merged = new Set((current[slug] ?? []).map((v) => v.id));
+    const taken = new Set((examples[slug].more ?? []).map((m) => m.id).filter((id) => !merged.has(id)));
     const kept = [];
 
     for (const v of variants) {

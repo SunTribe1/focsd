@@ -1,0 +1,41 @@
+name: Set up pnpm and dependencies
+description: >-
+  pnpm, Node from .nvmrc, the pnpm store cache and `pnpm install --frozen-lockfile`. The store cache is
+  restored on every run but saved only from main: a cache saved by a pull request is visible to that
+  pull request alone, and one 300 MB copy per pull request pushed the repository past GitHub's 10 GB limit.
+
+inputs:
+  save-cache:
+    description: Save the pnpm store cache after installing (only takes effect on a push to main).
+    default: 'false'
+
+runs:
+  using: composite
+  steps:
+    # Playwright-container jobs run as root over a checkout the runner user owns; without this git (and
+    # turbo's file hashing, which asks git) refuses the repository.
+    - shell: bash
+      run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+    # Turborepo's local cache, outside the checkout: the lint job uploads it and the browser jobs restore
+    # it (actions/download-artifact to the same path), so they reuse the build instead of repeating it.
+    - shell: bash
+      run: echo "TURBO_CACHE_DIR=$RUNNER_TEMP/turbo-cache" >> "$GITHUB_ENV"
+    - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
+    - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+      with:
+        node-version-file: .nvmrc
+    - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      id: restore
+      with:
+        path: /tmp/pnpm-store
+        key: pnpm-store-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+        restore-keys: pnpm-store-${{ runner.os }}-
+    # One store path for host jobs and Playwright-container jobs alike (their home directories differ),
+    # so every job restores the same cache.
+    - shell: bash
+      run: pnpm install --frozen-lockfile --store-dir /tmp/pnpm-store
+    - if: inputs.save-cache == 'true' && github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.restore.outputs.cache-hit != 'true'
+      uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: /tmp/pnpm-store
+        key: pnpm-store-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}

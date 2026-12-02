@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { expect, test } from './fixtures/test.js';
 
 // @focsd-dev/components/autoloader.js on a page that imports no element module (autoloader.html).
@@ -120,4 +121,22 @@ test('a failed import is tried again when the element is added again', async ({ 
   await addMeter(page);
 
   await expect.poll(() => isDefined(page, 'focsd-meter')).toBe(true);
+});
+
+/** Every tag in the autoloader's loader map, read from its source. */
+const MAPPED = [
+  ...readFileSync(new URL('../../../packages/components/src/autoloader.js', import.meta.url), 'utf8').matchAll(
+    /^ {2}'(focsd-[a-z-]+)': \(\) => import\(/gm,
+  ),
+].map(([, tag]) => tag);
+
+test('every tag in the loader map loads a module that defines that tag', async ({ page }) => {
+  expect(MAPPED.length).toBeGreaterThan(100);
+  await page.goto('/autoloader.html');
+
+  // preload() imports without creating elements, so no element renders without its data.
+  await page.evaluate((tags) => window.__preload(...tags), MAPPED);
+  const missing = await page.evaluate((tags) => tags.filter((tag) => !customElements.get(tag)), MAPPED);
+
+  expect(missing).toEqual([]);
 });

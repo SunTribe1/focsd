@@ -84,10 +84,8 @@ describe('formatByteSize (properties)', () => {
     );
   });
 
-  // Known bug: the unit is picked before rounding, so a size just under a unit boundary prints the
-  // boundary in the smaller unit: 999_999 bytes is "1,000 kB" (not "1 MB"), 1_048_575 is "1,024 KiB".
-  // Remove `.fails` once fixed.
-  it.fails('never prints a rounded amount that reaches the next unit (known bug)', () => {
+  // Regression: the unit was once picked before rounding, so 999,999 bytes printed "1,000 kB".
+  it('never prints a rounded amount that reaches the next unit', () => {
     expect(formatByteSize(999_999, { locale: 'en-US' })).toBe('1 MB');
     expect(formatByteSize(1_048_575, { locale: 'en-US', binary: true })).toBe('1 MiB');
   });

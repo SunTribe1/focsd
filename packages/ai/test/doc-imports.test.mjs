@@ -51,7 +51,7 @@ function patternTarget(exports, key) {
     const fits =
       tail !== undefined && extra === undefined && key.startsWith(head) && key.endsWith(tail) && key.length >= head.length + tail.length;
 
-    if (fits) return target(entry)?.replace('*', key.slice(head.length, key.length - tail.length)) ?? null;
+    if (fits) return target(entry)?.replaceAll('*', key.slice(head.length, key.length - tail.length)) ?? null;
   }
 
   return null;

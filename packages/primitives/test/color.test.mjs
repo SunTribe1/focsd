@@ -49,3 +49,13 @@ describe('colorName', () => {
     expect(colorName(parseColor('#FF6347'))).toBe('tomato');
   });
 });
+
+// Regression for CodeQL js/polynomial-redos: the number token regex backtracked on long digit runs.
+describe('parseColor on crafted input', () => {
+  it('rejects a long run of digits quickly', () => {
+    const start = performance.now();
+
+    expect(parseColor(`rgb(${'1'.repeat(100_000)}x 0 0)`)).toBeNull();
+    expect(performance.now() - start).toBeLessThan(500);
+  });
+});

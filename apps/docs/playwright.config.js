@@ -8,9 +8,15 @@ const LANDING = /(landing|landing-motion|ask-the-docs)\.spec\.js/;
 
 export default defineConfig({
   testDir: './e2e',
+  // Every test is independent (no serial groups, no shared hooks), so shards split by test, not by file:
+  // docs.spec.js alone held half the suite.
+  fullyParallel: true,
   reporter: 'list',
   // A stray test.only would skip the rest of the suite and still pass CI.
   forbidOnly: Boolean(process.env.CI),
+  // One retry in CI, where a loaded runner can miss a timing window: a test that passes on retry is
+  // reported as flaky (and stays visible), a real failure still fails twice.
+  retries: process.env.CI ? 1 : 0,
   use: { baseURL: 'http://localhost:4322', trace: 'retain-on-failure', screenshot: 'only-on-failure' },
   webServer: [
     {

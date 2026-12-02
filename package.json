@@ -31,7 +31,7 @@
     "format:check": "prettier --check .",
     "spell": "cspell --no-progress --gitignore \"**/*.{js,mjs,jsx,ts,astro,md,mdx,html,css,json}\"",
     "changeset": "changeset",
-    "release:version": "changeset version",
+    "release:version": "changeset version && turbo run build --filter=\"./packages/*\" && node scripts/agent/build.mjs --write",
     "release:publish": "turbo run build --filter=\"./packages/*\" && changeset publish --no-git-tag && node scripts/api-baseline.mjs",
     "prepare": "node scripts/install-hooks.mjs"
   },
@@ -57,10 +57,10 @@
     "custom-element-vs-code-integration": "1.5.0",
     "custom-element-vuejs-integration": "1.4.0",
     "esbuild": "0.28.2",
-    "eslint": "10.12.0",
+    "eslint": "10.15.0",
     "eslint-config-prettier": "10.1.8",
     "eslint-plugin-astro": "3.2.1",
-    "eslint-plugin-import-x": "4.17.1",
+    "eslint-plugin-import-x": "4.18.1",
     "eslint-plugin-lit": "2.3.1",
     "eslint-plugin-lit-a11y": "5.1.1",
     "eslint-plugin-playwright": "2.12.2",
@@ -79,7 +79,7 @@
     "publint": "^0.3.25",
     "turbo": "2.11.7",
     "typescript": "npm:@typescript/typescript6@6.0.2",
-    "typescript-eslint": "8.72.1"
+    "typescript-eslint": "8.73.0"
   },
   "lint-staged": {
     "*.{js,mjs,jsx,ts}": [

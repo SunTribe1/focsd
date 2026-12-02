@@ -5,8 +5,9 @@
  *
  * - full: nightly, on demand, and on the "Version packages" pull request (branch changeset-release/*):
  *   every job in every engine, with coverage, so nothing is published without the whole suite.
- * - push to main: no browser jobs. The pull request ran them on the same tree.
- * - pull request: browser jobs only when a changed file is something they test; docs jobs likewise.
+ * - pull request and push to main: browser jobs (Chromium) only when a changed file is something they
+ *   test; docs jobs likewise. Main runs them too because pull requests are not required to be up to
+ *   date with main before merging: the push run catches two changes that pass apart and fail together.
  *   When the changed files cannot be listed, everything runs.
  */
 import { execFileSync } from 'node:child_process';
@@ -21,13 +22,15 @@ const SHARED = [
   /^turbo\.json$/,
   /^\.nvmrc$/,
   /^\.github\/workflows\/ci\.yml$/,
+  /^\.github\/actions\//,
 ];
 
 const BROWSERS = [...SHARED, /^packages\//, /^apps\/playground\//, /^scripts\/smoke\//, /^scripts\/check-packages\.mjs$/];
 
 const DOCS = [...SHARED, /^packages\//, /^apps\/docs\//, /^docs\/components-catalogue\.md$/, /^scripts\/agent\//];
 
-const CHROMIUM = { browser: 'chromium', label: 'Chromium', projects: '--project=chromium --project=chrome-webmcp' };
+// chrome-webmcp (Google Chrome's own WebMCP) runs in the "Native WebMCP" job: the Playwright image has no Chrome.
+const CHROMIUM = { browser: 'chromium', label: 'Chromium', projects: '--project=chromium' };
 
 const ENGINES = [
   CHROMIUM,
@@ -48,7 +51,7 @@ export function plan({ event, headRef = '', changed }) {
 
   if (full) return { full, browsers: true, docs: true, engines: ENGINES };
 
-  if (event !== 'pull_request') return { full, browsers: false, docs: false, engines: [CHROMIUM] };
+  if (event !== 'pull_request' && event !== 'push') return { full, browsers: false, docs: false, engines: [CHROMIUM] };
 
   if (!changed) return { full, browsers: true, docs: true, engines: [CHROMIUM] };
 
@@ -77,7 +80,7 @@ function changedFiles(base, head) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const { EVENT = '', HEAD_REF = '', BASE, HEAD } = process.env;
-  const changed = EVENT === 'pull_request' ? changedFiles(BASE, HEAD) : [];
+  const changed = EVENT === 'pull_request' || EVENT === 'push' ? changedFiles(BASE, HEAD) : [];
   const result = plan({ event: EVENT, headRef: HEAD_REF, changed });
 
   for (const [key, value] of Object.entries(result)) console.log(`${key}=${Array.isArray(value) ? JSON.stringify(value) : value}`);

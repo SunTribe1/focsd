@@ -183,8 +183,19 @@ describe('addBlock names and block.json', () => {
   });
 });
 
-const tagsIn = (html) =>
-  [...new Set([...html.replaceAll(/<!--[\s\S]*?-->/g, '').matchAll(/<(focsd-[a-z0-9-]+)/g)].map((m) => m[1]))].toSorted();
+/** Remove HTML comments until none is left (one pass could join `<!-` and `-->` around a removed comment). */
+const stripComments = (html) => {
+  let out = html;
+
+  for (let before = ''; before !== out;) {
+    before = out;
+    out = out.replaceAll(/<!--[\s\S]*?-->/g, '');
+  }
+
+  return out;
+};
+
+const tagsIn = (html) => [...new Set([...stripComments(html).matchAll(/<(focsd-[a-z0-9-]+)/g)].map((m) => m[1]))].toSorted();
 
 describe('block.json matches the HTML', () => {
   for (const dir of [blocksDir, realBlocks]) {
