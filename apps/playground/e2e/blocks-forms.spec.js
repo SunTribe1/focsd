@@ -373,7 +373,7 @@ test.describe('empty-app block', () => {
 test("each block's inline no-flash script matches the CSP hash in its comment", () => {
   for (const name of Object.keys(READY)) {
     const html = readFileSync(new URL(`../../../packages/cli/blocks/${name}/index.html`, import.meta.url), 'utf8');
-    const script = html.match(/<script>(.*?)<\/script>/s)[1];
+    const script = html.match(/<script>(.*?)<\/script[^>]*>/is)[1];
     const claimed = html.match(/CSP script-src hash: '?(sha256-[A-Za-z0-9+/=]+)/)[1];
     expect(createHash('sha256').update(script).digest('base64')).toBe(claimed.slice('sha256-'.length));
   }

@@ -1104,6 +1104,16 @@ Pattern: Menu.
 - [ ] **Enter / Space:** Choose the item
 - [ ] **Escape:** Close
 
+Icons and a destructive item:
+
+- [ ] Icons are decorative; each item is named by its text alone.
+- [ ] The critical style is visual, so the item text itself says "Delete".
+
+Unavailable actions:
+
+- [ ] The disabled item is announced as unavailable (`aria-disabled`) and can still be reached with the arrow keys.
+- [ ] Say why in the item text, since a disabled item cannot show a tooltip to keyboard users.
+
 ### Alert dialog (`<focsd-alert-dialog>`)
 
 Pattern: Alert dialog.
@@ -1165,6 +1175,16 @@ Pattern: Non-modal dialog, draggable, keyboard move (WCAG 2.5.7).
 - [ ] **Arrow keys (move button):** Move 10px
 - [ ] **Shift + arrow keys (move button):** Move 50px
 - [ ] **Escape:** Close and return focus to the trigger
+
+Help panel from an icon button:
+
+- [ ] The icon button gets `aria-expanded` and `aria-haspopup="dialog"`; the panel is a non-modal dialog named "Cost centers".
+- [ ] People can still type in the field while the panel is open; Escape from inside the panel closes it and returns focus to the button.
+
+Two panels at once:
+
+- [ ] Each panel is its own labeled dialog, so a screen reader names the one focus is in.
+- [ ] Each panel returns focus to its own trigger when it closes.
 
 ### Hover card (`<focsd-hover-card>`)
 
@@ -1250,6 +1270,15 @@ Pattern: Modal dialog + image gallery.
 - [ ] **Home / End:** First / last picture
 - [ ] **Escape:** Close and return to the thumbnail
 
+Two captioned pictures:
+
+- [ ] The viewer is a dialog named "Harbor bridge restoration"; moving between pictures announces "Image 2 of 2" and the caption.
+
+One picture:
+
+- [ ] With one picture, focus moves to Close when the viewer opens.
+- [ ] Without a figure, the image's alt is the caption.
+
 ### Notification center (`<focsd-notification-center>`)
 
 Pattern: Non-modal popover dialog + list.
@@ -1298,6 +1327,15 @@ Pattern: Skip link.
 - [ ] With the default `href="#main"` and no element with that id, it focuses the main landmark of the first `focsd-app-shell` in the document. A shell inside another component's shadow root is not found, and with two shells the first wins; give your main an id and point `href` at it instead.
 - [ ] **Tab (first):** Reveal
 - [ ] **Enter:** Jump to the target
+
+Skip to search and to content:
+
+- [ ] Each link is the next Tab stop in source order and moves focus to its own target.
+- [ ] Targets that are not focusable on their own take `tabindex="-1"`, so focus lands there and the next Tab continues from that point.
+
+Skip past a long list:
+
+- [ ] Keyboard users skip five Tab stops with one Enter; the link stays hidden until it has focus.
 
 ### Breadcrumb (`<focsd-breadcrumb>`)
 
@@ -1440,6 +1478,15 @@ Pattern: Navigation landmark (links).
 - [ ] To use a client-side router, register it once with `setLinkHandler`, as in [the router recipes](/foundations/utilities/).
 - [ ] **Tab:** Move between the links
 - [ ] **Enter:** Follow the focused link
+
+Five destinations:
+
+- [ ] The landmark is "Store navigation", told apart from the page's main navigation.
+- [ ] The badge joins the link name, so Orders is read as "Orders, 1 new".
+
+Your own icons:
+
+- [ ] Slotted icons are hidden with `aria-hidden="true"`; the visible text names each link.
 
 ## Disclosure
 
@@ -1697,6 +1744,14 @@ Pattern: dl.
 
 - [ ] Each item renders a valid `<dl><dt>term</dt><dd>value</dd></dl>` group, so screen readers announce term and value together.
 
+Order details:
+
+- [ ] Each item is its own `<dl>` with one term and one description, so screen readers announce the pairs together.
+
+Values with links and status:
+
+- [ ] Links inside a description are normal Tab stops; their text should make sense on its own in a links list.
+
 ### Timeline (`<focsd-timeline>`)
 
 Pattern: Ordered list.
@@ -1727,6 +1782,19 @@ Pattern: Img with ratio + fallback.
 - [ ] `alt` is required: describe the image, or use `alt=""` for decorative images.
 - [ ] If loading fails, the fallback panel keeps the description (`role="img"` with `aria-label`).
 - [ ] Loads lazily and decodes asynchronously by default.
+
+Square frame, whole image:
+
+- [ ] The frame and fit are visual; each image is announced by its `alt` alone.
+
+Fallback when loading fails:
+
+- [ ] The first fallback is `role="img"` with the same name as the image, so nothing is lost when the file is missing.
+- [ ] With `alt=""` the image is decorative, and its fallback is hidden from assistive technology too.
+
+Hero image that loads first:
+
+- [ ] Loading options change only timing; `alt` still describes what the image shows, in a sentence.
 
 ### Carousel (`<focsd-carousel>`)
 
@@ -1818,6 +1886,15 @@ Pattern: List of items (avatar, relative time).
 - [ ] Each item reads as one sentence: the actor, the action and target in the slot, then the time ("Amara Okafor commented on Invoice 1042, 2 hours ago, November 30, 2026 at 2:12 PM").
 - [ ] The avatar and icon are decorative; the actor's name is in the text. The time is a `focsd-relative-time` that keeps itself current without announcing.
 - [ ] Links in the slot are ordinary links in the tab order.
+
+Deploy log:
+
+- [ ] The tone is color only; the sentence says what happened, so "Checks failed" is never left to red alone.
+
+Your own icon:
+
+- [ ] Hide the slotted icon with `aria-hidden="true"`; the sentence already says what happened.
+- [ ] A date without a time, as in the second item, still reads as relative time.
 
 ## Feedback
 
@@ -1927,6 +2004,16 @@ Pattern: Busy, inert region + overlay with status.
 - [ ] No glue code for the common cases: `run(save)` shows it until `save()` settles, and `busy-on-submit` turns it on when a form inside posts to the server.
 - [ ] In forced colors the overlay is an opaque system surface with an outline.
 
+Shown while a panel loads:
+
+- [ ] The covered content is `inert` and `aria-busy`, so the button cannot be reached until loading ends.
+- [ ] The status region announces "Loading invoices" when the overlay turns on.
+
+Progress bar and custom label:
+
+- [ ] The slotted label text, "Uploading 3 of 5 files", is what the status region announces.
+- [ ] The progress bar keeps its own label and value, so people who reach it hear how far the upload is.
+
 ### Banner (`<focsd-banner>`)
 
 Pattern: Region landmark (not live) + dismiss button.
@@ -2032,6 +2119,20 @@ Pattern: SR-only.
 
 - [ ] Hidden visually, still read. Becomes visible when focus is inside it.
 
+Name for an icon-only link:
+
+- [ ] The icon is decorative, so the link is announced as "Account settings, link".
+- [ ] Sighted people see only the gear; keep the hidden text short and specific.
+
+Context for repeated links:
+
+- [ ] A links list in a screen reader shows "Edit Amara Okafor" and so on, not three identical "Edit" links.
+- [ ] The visible label still starts with "Edit", so voice control users can say what they see (WCAG 2.5.3).
+
+Spelled-out abbreviations:
+
+- [ ] Screen readers read "25 megabytes" instead of guessing at "MB"; the visible abbreviation is hidden from them so it is not read twice.
+
 ### Icon (`<focsd-icon>`)
 
 Pattern: Decorative / labeled img.
@@ -2040,6 +2141,14 @@ Pattern: Decorative / labeled img.
 - [ ] Bring your own icons with `registerIconLibrary`, or slot your own SVG. See [Icons](/foundations/icons/).
 - [ ] `mirror` flips directional icons in right-to-left text.
 - [ ] Uses `currentColor`, so it follows the text color in every theme.
+
+Your own SVG:
+
+- [ ] The first icon has `label`, so it is `role="img"` named "Pinned"; the second has none and is hidden from assistive technology.
+
+Next to visible text:
+
+- [ ] Without `label` each icon is `aria-hidden`, so a screen reader reads "Inbox (4)", not "image, Inbox (4)".
 
 ### Format number (`<focsd-format-number>`)
 
@@ -2052,6 +2161,20 @@ Pattern: Data element (Intl.NumberFormat).
 - [ ] A value that is not a number shows nothing (and warns in the console), rather than "NaN".
 - [ ] With `type="bytes"` the size is scaled to its unit first (kB, or KiB with `binary`), so `notation="compact"` changes nothing and `notation="scientific"` gives text such as "1.5E0 KiB". Leave `notation` at `standard` for sizes.
 
+Fraction digits:
+
+- [ ] Screen readers read the formatted text, so "$12.50" is spoken as a price, not as 12.5.
+- [ ] The raw number stays in the `<data>` element's `value` for scripts and search.
+
+Regional grouping and currencies:
+
+- [ ] Set `locale` only when the number belongs to another region; otherwise the page's `lang` decides.
+- [ ] The output carries the locale's own digits and separators, which a screen reader set to that language reads correctly.
+
+Scientific and engineering notation:
+
+- [ ] Screen readers read the exponent text as written ("6.022E23"); keep the unit in the surrounding sentence.
+
 ### Relative time (`<focsd-relative-time>`)
 
 Pattern: Time element (Intl.RelativeTimeFormat).
@@ -2062,6 +2185,15 @@ Pattern: Time element (Intl.RelativeTimeFormat).
 - [ ] With `format="auto"`, times more than 7 days away show the date instead, which is easier to place than "3 weeks ago".
 - [ ] Without `locale` it follows the nearest `lang` attribute. With `locale` the text carries that `lang`, so screen readers read it in that language.
 - [ ] Server-rendered pages show the text for the moment the server rendered it; it corrects itself when the element loads in the browser.
+
+Frozen text:
+
+- [ ] Text that never changes on its own is calmer for screen reader and magnifier users reading slowly.
+- [ ] The full date is still in the visually hidden text and the `title`.
+
+Dates without a time:
+
+- [ ] Past 7 days `auto` shows the date itself, which is easier to check than "8 months ago".
 
 ### Theme toggle (`<focsd-theme-toggle>`)
 
@@ -2076,6 +2208,16 @@ Pattern: Radio group (light / dark / system).
 - [ ] **Arrow keys:** Move to the next or previous option and choose it
 - [ ] **Home / End:** Choose the first or last option
 
+Icons only:
+
+- [ ] Each option keeps its text for assistive technology, so the icons are still read as Light, Dark, System and High contrast.
+- [ ] Icons only suits a header where people expect the control; keep the text shown elsewhere.
+
+Starting theme:
+
+- [ ] The radio group reports Dark as checked from the start.
+- [ ] High contrast stays one of the choices, so nobody is locked into the starting theme.
+
 ### Theme picker (`<focsd-theme-picker>`)
 
 Pattern: Radio group of preset swatch cards.
@@ -2089,6 +2231,16 @@ Pattern: Radio group of preset swatch cards.
 - [ ] **Arrow keys:** Move to the next or previous card and choose it
 - [ ] **Home / End:** Choose the first or last card
 
+Chosen preset:
+
+- [ ] The group is named by `label`, and the chosen card is the checked radio button.
+- [ ] Each card is named by its preset, so the swatch is never the only way to tell them apart.
+
+With a theme toggle:
+
+- [ ] Two separate radio groups, each with its own name, so people hear which choice they are changing.
+- [ ] High contrast from the toggle wins over the preset's colors.
+
 ### Animated number (`<focsd-animated-number>`)
 
 Pattern: Counting text (hidden) + visually hidden final value.
@@ -2097,6 +2249,16 @@ Pattern: Counting text (hidden) + visually hidden final value.
 - [ ] Under `prefers-reduced-motion: reduce` the text is the final value in the same frame: there is no counting.
 - [ ] `format` takes a short form (`decimal 0`, `currency USD`, `percent 1`, `compact`) or `Intl.NumberFormat` options (JSON as an attribute); an invalid format warns once and falls back to the plain number. `from` sets where a count starts and `duration` how long it takes, in milliseconds.
 - [ ] The change is not announced as a live region. If people need to hear it, announce it from your own code.
+
+Count on load:
+
+- [ ] Screen readers get only the final value, never the counting frames.
+- [ ] Under reduced motion the final value shows at once.
+
+Formats:
+
+- [ ] The hidden copy uses the same format, so "87.5%" is read as a percentage.
+- [ ] Tabular figures keep the width steady, so the text around the number does not move while it counts.
 
 ### Countdown (`<focsd-countdown>`)
 
@@ -2107,6 +2269,11 @@ Pattern: Timer (role=timer, not live); announces once at zero.
 - [ ] It ticks only while it is on screen and the page is visible, and keeps a single timer for the end while paused, so `focsd-finish` still fires on time.
 - [ ] The digits change in place, without animation, so it looks the same under `prefers-reduced-motion`.
 - [ ] A `datetime` already in the past shows zero and fires nothing.
+
+After the end:
+
+- [ ] The timer is not announced as it ticks, and a time already past fires no "time is up".
+- [ ] Say in text what the end means; the zero alone does not tell people what to do next.
 
 ## AI
 

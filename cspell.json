@@ -305,6 +305,11 @@
     "wsid",
     "xlink",
     "xmark",
-    "Zahlen"
+    "Zahlen",
+    "linecap",
+    "linejoin",
+    "figcaption",
+    "Kastanienallee",
+    "headshot"
   ]
 }

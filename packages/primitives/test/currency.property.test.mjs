@@ -109,10 +109,8 @@ describe('currency (properties): formatting and toValue', () => {
     );
   });
 
-  // Known bug: toValue builds `${n}e${digits}`, which is NaN when String(n) is already in exponent form
-  // (|n| < 1e-6 or >= 1e21). Typing "0.0000001" in a USD field gives the form value "NaN".
-  // Remove `.fails` once fixed.
-  it.fails('toValue handles amounts String() writes in exponent form (known bug)', () => {
+  // Regression: String() writes |n| < 1e-6 and >= 1e21 in exponent form, which once made the form value "NaN".
+  it('toValue handles amounts String() writes in exponent form', () => {
     expect(toValue(1e-7, 'USD')).toBe('0.00');
     expect(toValue(/** @type {number} */ (parseAmount('0.0000001', 'en')), 'USD')).toBe('0.00');
     expect(toValue(1e21, 'JPY')).toBe('1000000000000000000000');

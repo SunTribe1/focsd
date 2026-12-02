@@ -218,10 +218,11 @@ const gridRules = css`
   [part~='chip'] {
     vertical-align: middle;
   }
-  /* Typed displays: a decorative mark (status dot, meter bar, check or cross) before the text. */
+  /* Typed displays: a decorative mark (status dot, meter bar, check or cross, trend line) before the text. */
   [part~='status'],
   [part~='progress'],
-  [part~='boolean'] {
+  [part~='boolean'],
+  [part~='sparkline'] {
     display: inline-flex;
     align-items: center;
     gap: var(--focsd-space-2);
@@ -258,6 +259,18 @@ const gridRules = css`
     block-size: 100%;
     background: var(--focsd-action);
   }
+  [part~='sparkline-chart'] {
+    flex: none;
+    inline-size: 4rem;
+    block-size: 1rem;
+    overflow: visible;
+    fill: none;
+    stroke: var(--focsd-action);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
   @media (forced-colors: active) {
     [part~='status-dot'],
     [part~='progress-fill'] {
@@ -266,6 +279,9 @@ const gridRules = css`
     }
     [part~='progress-bar'] {
       border: 1px solid CanvasText;
+    }
+    [part~='sparkline-chart'] {
+      stroke: CanvasText;
     }
   }
   [part~='boolean-icon'] {
