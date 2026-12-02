@@ -8,6 +8,9 @@ const LANDING = /(landing|landing-motion|ask-the-docs)\.spec\.js/;
 
 export default defineConfig({
   testDir: './e2e',
+  // Every test is independent (no serial groups, no shared hooks), so shards split by test, not by file:
+  // docs.spec.js alone held half the suite.
+  fullyParallel: true,
   reporter: 'list',
   // A stray test.only would skip the rest of the suite and still pass CI.
   forbidOnly: Boolean(process.env.CI),

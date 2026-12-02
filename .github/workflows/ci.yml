@@ -143,11 +143,10 @@ jobs:
     container:
       # v1.63.0-noble (multi-arch index digest); matches @playwright/test 1.63.0.
       image: mcr.microsoft.com/playwright:v1.63.0-noble@sha256:eff16c30e6f3f4af0a03fa4b706120d5e9b0891c344a27d64559aff5900a4a27
-      # Chromium runs out of shared memory in a container without the host's IPC namespace.
-      options: --ipc=host
-      # Firefox refuses to run as root while $HOME belongs to the image's pwuser.
-      env:
-        HOME: /root
+      # Chromium runs out of shared memory without the host's IPC namespace. Run as the image's pwuser
+      # (uid 1001, Playwright's recommendation): Firefox will not run as root while $HOME, which GitHub
+      # sets to /github/home, belongs to another user.
+      options: --ipc=host --user 1001
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       # Missing baselines fail the job: a skipped visual job would pass with nothing compared.
@@ -181,9 +180,7 @@ jobs:
     timeout-minutes: 50
     container:
       image: mcr.microsoft.com/playwright:v1.63.0-noble@sha256:eff16c30e6f3f4af0a03fa4b706120d5e9b0891c344a27d64559aff5900a4a27
-      options: --ipc=host
-      env:
-        HOME: /root
+      options: --ipc=host --user 1001
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: ./.github/actions/setup
@@ -208,9 +205,7 @@ jobs:
     timeout-minutes: 30
     container:
       image: mcr.microsoft.com/playwright:v1.63.0-noble@sha256:eff16c30e6f3f4af0a03fa4b706120d5e9b0891c344a27d64559aff5900a4a27
-      options: --ipc=host
-      env:
-        HOME: /root
+      options: --ipc=host --user 1001
     strategy:
       fail-fast: false
       matrix:
@@ -244,9 +239,7 @@ jobs:
     timeout-minutes: 30
     container:
       image: mcr.microsoft.com/playwright:v1.63.0-noble@sha256:eff16c30e6f3f4af0a03fa4b706120d5e9b0891c344a27d64559aff5900a4a27
-      options: --ipc=host
-      env:
-        HOME: /root
+      options: --ipc=host --user 1001
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: ./.github/actions/setup
@@ -270,9 +263,7 @@ jobs:
     timeout-minutes: 30
     container:
       image: mcr.microsoft.com/playwright:v1.63.0-noble@sha256:eff16c30e6f3f4af0a03fa4b706120d5e9b0891c344a27d64559aff5900a4a27
-      options: --ipc=host
-      env:
-        HOME: /root
+      options: --ipc=host --user 1001
     strategy:
       fail-fast: false
       matrix:
