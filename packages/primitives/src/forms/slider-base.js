@@ -9,6 +9,14 @@ import { cssomStyle } from '../internal/style.js';
 /** @typedef {'value' | 'valueLow' | 'valueHigh'} ThumbKey */
 
 /**
+ * Properties each slider was given (by attribute or property) after construction, so the first
+ * update only fills defaults the author left out. Module-level, since Lit calls `requestUpdate`
+ * from its own constructor, before private fields exist.
+ * @type {WeakMap<FocsdSliderBase, Set<PropertyKey>>}
+ */
+const givenProperties = new WeakMap();
+
+/**
  * Slider (single or range): role=slider thumbs with value text, keyboard and pointer support.
  *
  * @fires input - Fired on every user edit of the value.
@@ -71,6 +79,13 @@ export class FocsdSliderBase extends FormControlMixin(FocsdElement) {
     this.valueHigh = 100;
     /** Text read for the value instead of the number, such as "Medium". */
     this.valueText = '';
+    givenProperties.set(this, new Set());
+  }
+
+  /** @override @type {import('lit').ReactiveElement['requestUpdate']} */
+  requestUpdate(name, oldValue, options) {
+    if (name !== undefined && !this.hasUpdated) givenProperties.get(this)?.add(name);
+    super.requestUpdate(name, oldValue, options);
   }
 
   /** @override */
@@ -86,11 +101,13 @@ export class FocsdSliderBase extends FormControlMixin(FocsdElement) {
   /** @override */
   willUpdate() {
     if (!this.hasUpdated) {
-      if (!this.hasAttribute('value')) this.value = this.min + (this.max - this.min) / 2;
+      const given = givenProperties.get(this) ?? new Set();
 
-      if (!this.hasAttribute('value-low')) this.valueLow = this.min;
+      if (!given.has('value')) this.value = this.min + (this.max - this.min) / 2;
 
-      if (!this.hasAttribute('value-high')) this.valueHigh = this.max;
+      if (!given.has('valueLow')) this.valueLow = this.min;
+
+      if (!given.has('valueHigh')) this.valueHigh = this.max;
     }
 
     /** @type {(v: number, lo: number, hi: number) => number} */

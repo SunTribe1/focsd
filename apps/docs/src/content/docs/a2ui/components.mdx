@@ -1,0 +1,76 @@
+---
+title: A2UI components
+description: How each of the 18 components in A2UI's basic catalog is rendered by Focsd, with its properties, behavior and accessibility.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+`@focsd-dev/a2ui` renders A2UI's v1.0 basic catalog: the same 18 components, properties and functions, under the catalog id `https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json`. Each component is an adapter element (`focsd-a2ui-*`) that renders a Focsd component. Every component also takes `weight`, its flex-grow inside a Row or Column.
+
+## Content
+
+| A2UI | Rendered with | Properties | Notes |
+| --- | --- | --- | --- |
+| Text | Markdown in the adapter | `text`, `variant` (`body`, `caption`) | Headings come from Markdown (`## Title`); `#` becomes an `h2`, since the page owns its `h1`. See [Text and Markdown](#text-and-markdown). |
+| Image | `focsd-image` | `url`, `description`, `fit`, `variant` | `description` is the alt text; without one the image is decorative. Variants set the size: `icon`, `avatar` (round), `smallFeature`, `mediumFeature`, `largeFeature`, `header`. |
+| Icon | `focsd-icon` | `name` or `{ svgPath }` | All 59 A2UI icon names are bundled (Tabler outline, MIT), so no icon is fetched. Decorative unless named. |
+| Video | Native `<video controls>` | `url`, `posterUrl` | A2UI has no captions field, so a video cannot meet WCAG 1.2.2 from the payload alone. |
+| AudioPlayer | Native `<audio controls>` | `url`, `description` | Named by its visible `description`. |
+
+## Layout
+
+| A2UI | Rendered with | Properties | Notes |
+| --- | --- | --- | --- |
+| Row | Flex row (wraps) | `children`, `justify`, `align` | Gap from `--focsd-a2ui-gap` (default `--focsd-space-3`). |
+| Column | Flex column | `children`, `justify`, `align` | Form controls stretch to the column's width, even when it is centered. |
+| List | `role="list"` | `children`, `direction`, `align` | A horizontal list scrolls inline and can be focused to scroll by keyboard. |
+| Card | `focsd-card` (outlined) | `child` | Outlined, so a card inside a card stays distinct. |
+| Tabs | `focsd-tabs` | `tabs[]` (`title`, `child`) | Arrow keys, Home and End move between tabs. Only the open tab's content renders. |
+| Modal | `focsd-dialog` | `trigger`, `content` | The trigger opens the dialog; a trigger Button still runs its own action. Focus is trapped, Escape closes, focus returns to the trigger. Named by `@accessibility.label`, else the trigger's text. |
+| Divider | `focsd-separator` | `axis` | |
+
+## Input
+
+| A2UI | Rendered with | Properties | Notes |
+| --- | --- | --- | --- |
+| Button | `focsd-button` | `child`, `variant`, `action` | `primary` → action, `default` → plain, `borderless` → quiet. A failing check disables it. An icon-only button is named after its icon. |
+| TextField | `focsd-text-field`, `focsd-textarea`, `focsd-number-field`, `focsd-password-field` | `label`, `value`, `placeholder`, `variant` | `shortText`, `longText` (grows with its text), `number`, `obscured` (with a show/hide button). |
+| CheckBox | `focsd-checkbox` | `label`, `value` | `value` is a boolean. |
+| ChoicePicker | `focsd-radio-group`, `focsd-checkbox-group`, `focsd-toggle-group` | `label`, `options`, `value`, `variant`, `displayStyle`, `filterable` | `value` is always an array of strings, even for one choice. `chips` uses a toggle group. `filterable` adds a search field that narrows the options. |
+| Slider | `focsd-slider` | `label`, `min`, `max`, `value`, `steps` | `steps` is the number of divisions: the step is `(max - min) / steps`. Without it, a hundredth of the range. The value is announced. |
+| DateTimeInput | `focsd-date-field`, `focsd-time-field`, `focsd-date-time-picker` | `value`, `enableDate`, `enableTime`, `min`, `max`, `label` | Values are ISO 8601. A value with a zone (`Z`, `+02:00`) shows in local time; edits are written back as local time with seconds (`2026-12-01T09:30:00`). Neither flag set means a date field. |
+
+## Labels and names
+
+A2UI asks renderers to give every control an accessible name. Focsd uses, in order:
+
+1. `@accessibility.label`, when the agent sets it. For a Button it replaces the visible text as the name, so it must contain that text (WCAG 2.5.3).
+2. The visible `label` (TextField, CheckBox, ChoicePicker, Slider, DateTimeInput) or the Button's content.
+3. When neither exists, a name for screen readers only, made from the component id: `progress` → "Progress", `terms_checkbox` → "Terms". An icon-only Button is named from its icon: `skipNext` → "Skip next".
+
+`@accessibility.description` becomes the control's description; `live` and `hidden` are set on the component (`hidden` also makes it inert).
+
+## Validation
+
+A2UI checks (`@checks`) run on every change. Focsd shows the result the way its own forms do:
+
+- **Errors** appear under the control with `aria-invalid`, after the person has left the field once, so an empty form does not open full of errors. A Button whose own check fails is disabled straight away.
+- **Warnings** (`severity: "warning"`) appear the same way but never block.
+- **Info** results (`severity: "info"`) appear as help text under the control from the start.
+
+## Text and Markdown
+
+Text supports a small Markdown subset, rendered as elements and never as HTML:
+
+- `#` to `#####` headings (as `h2` to `h6`), paragraphs, `-` or `*` lists, `1.` lists;
+- `**strong**`, `*emphasis*`, `` `code` ``;
+- a link shows its text only and an image shows its alt text only, so an agent cannot add a link or load a picture through Text;
+- raw HTML stays visible as text.
+
+<Aside title="Why links are text">
+A2UI's Markdown conformance cases require it: links in agent text could send people anywhere. To let someone open a page, use a Button whose action calls A2UI's `openUrl` function, which needs a click.
+</Aside>
+
+## Element tags
+
+Each adapter is a custom element named `focsd-a2ui-` plus the component name in kebab case, such as `focsd-a2ui-text-field` or `focsd-a2ui-choice-picker`. Style agent UI through Focsd's tokens and parts, not these wrappers, which can change.

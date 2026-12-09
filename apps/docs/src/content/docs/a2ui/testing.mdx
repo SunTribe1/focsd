@@ -1,0 +1,43 @@
+---
+title: A2UI testing and conformance
+description: How @focsd-dev/a2ui is tested against A2UI's own conformance suite, and how to try payloads in the workbench.
+---
+
+## The workbench
+
+The playground includes an A2UI workbench: every example payload from A2UI's basic catalog plus a Focsd form, rendered with `@focsd-dev/a2ui`. Next to the preview, the wire inspector shows the messages the agent sent, each surface's data model as you edit it, and the actions and errors sent back.
+
+```sh
+pnpm --filter @focsd-dev/playground dev
+```
+
+Open `/a2ui.html`. Pick a payload in the sidebar, switch the preview width, change the theme in the header, and use **Replay payload** to render it again from the start. Each payload has its own address (`/a2ui.html?example=login-form`), so you can link to it.
+
+## Conformance
+
+"A2UI compatible" has no certificate. It means passing A2UI's own renderer conformance suite. Focsd vendors the v1.0 suite unchanged at a pinned A2UI commit (`packages/a2ui/conformance`) and runs every case in Chromium, Firefox and WebKit:
+
+| Suite | Cases | What it checks |
+| --- | --- | --- |
+| `core/adapter_conformance.yaml` | 22 | Tree order, progressive rendering, list templates, two-way binding, actions and local functions, user-activation gating, multiple catalogs, checks, theme dropped, fallbacks, teardown, every basic component |
+| `core/accessibility.yaml` | 7 | `@accessibility` label, description, live and hidden; roles and states; axe rules |
+| `adapter/markdown_subset.yaml` | 7 | Text's Markdown, and that raw HTML, links and images stay text |
+| `e2e/*.yaml` | 4 | Agent conversations replayed end to end: login, newsletter, restaurant booking, a missing surface |
+
+All 40 cases pass, with none skipped. The harness is a browser port of A2UI's own Lit harness. Accessibility expectations are checked from the browser's accessibility tree, not from attributes, and every accessibility case also passes Focsd's full WCAG 2.2 AA axe scan.
+
+```sh
+pnpm --filter @focsd-dev/playground exec playwright test e2e/a2ui-conformance.spec.js
+```
+
+A case Focsd could not meet would go in the spec's `UNSUPPORTED` list with a reason; the list is empty, and a stale entry fails the run. To move to a newer A2UI commit:
+
+```sh
+pnpm --filter @focsd-dev/a2ui sync:conformance <full commit sha>
+```
+
+Only v1.0 is covered: the package implements the v1.0 basic catalog, so A2UI's v0.9 suites are not vendored.
+
+## Other tests
+
+Besides the conformance suite, the end-to-end specs render all 43 of A2UI's basic-catalog examples and check that each has no protocol errors, no console errors and no axe violations. They also test the interactive components by keyboard, the Markdown and URL rules, the label fallbacks and the theme bridge in the light, dark and high-contrast themes.

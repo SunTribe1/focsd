@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" class="wb-loading">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>A2UI workbench · Focsd</title>
+    <meta name="description" content="Render A2UI agent payloads with Focsd components and inspect what goes over the wire." />
+    <!-- Hidden until the page script has loaded its styles and built the page, so switching payloads never flashes unstyled markup. -->
+    <style>
+      /* First load only (payloads switch in place afterward): the system background, not a white flash. */
+      .wb-loading {
+        color-scheme: light dark;
+        background: Canvas;
+      }
+      .wb-loading body {
+        visibility: hidden;
+      }
+    </style>
+    <script type="module" src="/src/a2ui.js"></script>
+  </head>
+  <body class="wb">
+    <a class="wb-skip" href="#wb-main">Skip to preview</a>
+    <header class="wb-topbar">
+      <div class="wb-brand">
+        <a href="/" class="wb-brand-name">Foundation</a>
+        <span class="wb-brand-sep" aria-hidden="true">/</span>
+        <h1 class="wb-brand-product">A2UI workbench</h1>
+        <focsd-badge tone="caution">Experimental</focsd-badge>
+      </div>
+      <nav class="wb-links" aria-label="Resources">
+        <ul>
+          <li><a data-docs="a2ui/overview/" href="#">Guide</a></li>
+          <li><a data-docs="a2ui/quickstart/" href="#">Quickstart</a></li>
+          <li><a data-docs="a2ui/for-agents/" href="#">For AI agents</a></li>
+          <li><a href="https://a2ui.org/" rel="noopener">A2UI spec</a></li>
+          <li><a data-repo="" href="#" rel="noopener">Repository</a></li>
+        </ul>
+      </nav>
+      <focsd-theme-toggle class="wb-theme" label-display="hidden"></focsd-theme-toggle>
+    </header>
+
+    <div class="wb-shell">
+      <nav class="wb-sidebar" aria-labelledby="wb-sidebar-title">
+        <h2 id="wb-sidebar-title" class="wb-sidebar-title">Payloads</h2>
+        <focsd-search-field id="wb-filter" aria-label="Filter payloads" placeholder="Filter payloads"></focsd-search-field>
+        <div id="wb-nav" class="wb-nav"></div>
+        <p id="wb-nav-empty" class="wb-nav-empty" hidden>No payload matches. Clear the filter to see them all.</p>
+      </nav>
+
+      <main class="wb-main" id="wb-main" tabindex="-1">
+        <header class="wb-head">
+          <p class="wb-eyebrow" id="wb-eyebrow"></p>
+          <h2 id="wb-title"></h2>
+          <p class="wb-lede" id="wb-description"></p>
+          <ul class="wb-facts" id="wb-facts" aria-label="About this payload"></ul>
+          <nav class="wb-pager" aria-label="Previous and next payload">
+            <a id="wb-prev" class="wb-pager-link" rel="prev" href="#"
+              ><span aria-hidden="true">←</span> <span class="wb-pager-name"></span
+            ></a>
+            <a id="wb-next" class="wb-pager-link wb-pager-next" rel="next" href="#"
+              ><span class="wb-pager-name"></span> <span aria-hidden="true">→</span></a
+            >
+          </nav>
+        </header>
+
+        <section class="wb-canvas" aria-labelledby="wb-canvas-title">
+          <div class="wb-toolbar">
+            <h3 class="wb-toolbar-title" id="wb-canvas-title">Preview</h3>
+            <div class="wb-toolbar-actions">
+              <focsd-toggle-group id="wb-viewport" type="single" aria-label="Preview width" value="phone">
+                <focsd-toggle value="full">Full</focsd-toggle>
+                <focsd-toggle value="tablet">Tablet</focsd-toggle>
+                <focsd-toggle value="phone">Phone</focsd-toggle>
+              </focsd-toggle-group>
+              <focsd-button id="wb-replay">Replay payload</focsd-button>
+            </div>
+          </div>
+          <div class="wb-stage">
+            <div class="wb-frame" id="surfaces" data-viewport="phone"></div>
+          </div>
+          <div class="wb-caption">
+            <p>Rendered by <code>@focsd-dev/a2ui</code> from A2UI v1.0 messages. Every element on the surface is a Focsd component.</p>
+            <p class="wb-status" id="wb-status" role="status"></p>
+          </div>
+        </section>
+      </main>
+
+      <aside class="wb-inspector" aria-labelledby="wb-inspector-title">
+        <h2 id="wb-inspector-title" class="wb-inspector-title">Wire</h2>
+        <focsd-tabs id="wb-tabs" label="Wire">
+          <focsd-tab>Payload</focsd-tab>
+          <focsd-tab>Data model</focsd-tab>
+          <focsd-tab>Events <span class="wb-count" id="wb-event-count">0</span></focsd-tab>
+          <focsd-tab-panel>
+            <p class="wb-panel-note">The messages the agent sent, in order.</p>
+            <focsd-code id="payload" label="Agent messages" language="json"></focsd-code>
+          </focsd-tab-panel>
+          <focsd-tab-panel>
+            <p class="wb-panel-note">Each surface's data model. It updates as you edit the form.</p>
+            <focsd-code id="model" label="Data model" language="json"></focsd-code>
+          </focsd-tab-panel>
+          <focsd-tab-panel>
+            <p class="wb-panel-note">What the renderer sends back to the agent: actions and errors, newest first.</p>
+            <focsd-code id="outbound" label="Messages to the agent" language="json"></focsd-code>
+          </focsd-tab-panel>
+        </focsd-tabs>
+      </aside>
+    </div>
+  </body>
+</html>

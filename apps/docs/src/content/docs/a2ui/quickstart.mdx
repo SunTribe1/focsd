@@ -1,0 +1,139 @@
+---
+title: A2UI quickstart
+description: Install @focsd-dev/a2ui, render an agent's A2UI messages on a page, send actions back and theme the result.
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+This page renders an A2UI surface from a fixed set of messages, so you can see it work before connecting an agent.
+
+<Aside type="caution" title="Experimental">
+`@focsd-dev/a2ui` is not on npm yet. Until it is, use it from the Focsd repository (`packages/a2ui`). The steps below are what an app will do once it is published.
+</Aside>
+
+<Steps>
+
+1. Install the renderer, Focsd and A2UI's runtime:
+
+   ```sh
+   npm install @focsd-dev/a2ui @focsd-dev/components @focsd-dev/primitives @focsd-dev/tokens @a2ui/lit @a2ui/web_core lit
+   ```
+
+   `@a2ui/web_core` parses and validates messages; `@a2ui/lit` defines the `<a2ui-surface>` element. Keep one copy of each, and of Lit, in your bundle (with Vite, add `resolve.dedupe: ['lit']`).
+
+2. Load the styles once, in your app's entry:
+
+   ```js
+   import '@focsd-dev/tokens/tokens.css';
+   import '@focsd-dev/a2ui/theme.css';
+   import '@a2ui/lit';
+   ```
+
+   `theme.css` is optional. It only matters when a surface also uses components from another A2UI catalog.
+
+3. Create a processor and mount each surface the agent creates:
+
+   ```html
+   <div id="agent-ui"></div>
+   ```
+
+   ```js
+   import { createFocsdProcessor } from '@focsd-dev/a2ui';
+
+   const container = document.querySelector('#agent-ui');
+
+   const processor = createFocsdProcessor((action) => {
+     // Send the action to your agent, in A2UI's envelope.
+     sendToAgent({ version: '1.0', action });
+   });
+
+   processor.onSurfaceCreated((surface) => {
+     const element = document.createElement('a2ui-surface');
+     element.surface = surface;
+     container.append(element);
+   });
+   ```
+
+4. Pass the agent's messages to the processor:
+
+   ```js
+   const messages = [
+     {
+       version: '1.0',
+       createSurface: {
+         surfaceId: 'newsletter',
+         catalogId: 'https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json',
+         dataModel: { email: '' },
+       },
+     },
+     {
+       version: '1.0',
+       updateComponents: {
+         surfaceId: 'newsletter',
+         components: [
+           { id: 'root', component: 'Column', children: ['title', 'email', 'subscribe'] },
+           { id: 'title', component: 'Text', text: '## Join the newsletter' },
+           {
+             id: 'email',
+             component: 'TextField',
+             label: 'Email',
+             value: { '@path': '/email' },
+             '@checks': [
+               {
+                 condition: { '@call': 'email', args: { value: { '@path': '/email' } } },
+                 message: 'Enter an email like you@example.com.',
+               },
+             ],
+           },
+           { id: 'subscribeLabel', component: 'Text', text: 'Subscribe' },
+           {
+             id: 'subscribe',
+             component: 'Button',
+             variant: 'primary',
+             child: 'subscribeLabel',
+             action: { event: { name: 'subscribe', context: { email: { '@path': '/email' } } } },
+           },
+         ],
+       },
+     },
+   ];
+
+   const errors = processor.processMessagesWithErrors(messages);
+   for (const error of errors) sendToAgent(error);
+   ```
+
+   `processMessagesWithErrors()` returns A2UI `error` messages for anything invalid (an unknown component, a bad id, a failed check of the payload) instead of throwing. Send them back so the agent can correct itself.
+
+</Steps>
+
+Type an email and press Subscribe. Your callback receives an action like this:
+
+```json
+{
+  "name": "subscribe",
+  "surfaceId": "newsletter",
+  "sourceComponentId": "subscribe",
+  "timestamp": "2026-12-01T18:30:00.000Z",
+  "context": { "email": "ana@example.com" }
+}
+```
+
+## Connecting an agent
+
+A2UI does not fix a transport. Common setups:
+
+- **Server-sent events or WebSocket:** the server streams A2UI messages; call `processor.processMessagesWithErrors([message])` for each one as it arrives. Surfaces render progressively.
+- **Inside a chat reply:** the model writes A2UI JSON in its reply; extract it and pass it to the processor. See A2UI's [agent guides](https://a2ui.org/) for the reply formats.
+- **Tool calls:** the model calls a `render_ui` tool whose argument is the message list.
+
+To read the person's input without an action, read the surface's data model: `processor.getSurface('newsletter').dataModel.get('/')`.
+
+## Theming and language
+
+Agent UI uses whatever theme the page uses: set `data-focsd-theme`, `data-focsd-brand` and `data-focsd-density` as for any Focsd component ([Theming and tokens](/foundations/theming/)). A2UI's `theme` property on a surface is ignored, by design: the app owns its look.
+
+Strings the adapters add themselves, such as a choice filter's label, come from Focsd's translation tables, so they follow the page's `lang` ([Localization](/foundations/localization/)). Text from the agent is shown as written.
+
+## Using it with frameworks
+
+`<a2ui-surface>` is a custom element, so it works in any framework that renders DOM. In React, keep the processor in a ref and append surfaces to a container element in an effect; in Vue or Svelte, do the same in `onMounted`. Render the processor once per conversation, not per message.

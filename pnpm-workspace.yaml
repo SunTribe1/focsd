@@ -16,6 +16,11 @@ patchedDependencies:
 # where one exists; postcss-selector-parser's fix is only in 7.x (used by the docs' code blocks).
 # braces (GHSA, dev-only via @custom-elements-manifest/analyzer → chokidar) has no published fix;
 # see .github/audit-exceptions.md.
+# zod 3 (GHSA-mrhx-c7xc-m3w5) through @a2ui/* in the private A2UI package and playground has no fix,
+# and the A2UI packages break on zod 4; see .github/audit-exceptions.md.
+auditConfig:
+  ignoreGhsas:
+    - GHSA-mrhx-c7xc-m3w5
 overrides:
   http-cache-semantics: ^4.2.1
   postcss-selector-parser: ^7.1.6
