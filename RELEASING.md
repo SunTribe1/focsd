@@ -29,6 +29,7 @@ Before publishing, `pnpm check:packages` builds and packs every package and runs
 | `NPM_TOKEN` | Release | **First publish only.** A granular token with publish rights for `@focsd-dev/*` and `focsd`. Delete it once trusted publishing is set up. |
 | `RELEASE_APP_PRIVATE_KEY` | Release, Update visual baselines, Dependabot | The release bot's private key (below). Add it under **Dependabot** secrets too. |
 | `RELEASE_TOKEN` | Release | Legacy fallback for the release bot: a fine-grained token with Contents and Pull requests (read and write). Not needed once the App is set up. |
+| `MCP_REGISTRY_PRIVATE_KEY` | Release | Lists `@focsd-dev/mcp` and `https://focsd.dev/mcp` in the [MCP Registry](https://registry.modelcontextprotocol.io) as `dev.focsd/mcp`. Hex Ed25519 key whose public half is served at `https://focsd.dev/.well-known/mcp-registry-auth`. Run `scripts/mcp-registry-key.sh` to create both. Without it, the registry step skips. |
 
 The release bot's client ID goes in a **variable** (Settings → Secrets and variables → Actions → Variables): `RELEASE_APP_CLIENT_ID`. Add it as a Dependabot secret of the same name too: Dependabot runs read Dependabot secrets only.
 

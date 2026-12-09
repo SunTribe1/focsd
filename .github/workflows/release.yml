@@ -126,6 +126,39 @@ jobs:
           node scripts/release-notes.mjs "$version" > "$RUNNER_TEMP/release-notes.md"
           gh release create "$tag" --target "$SHA" --title "Focsd ${version}" \
             --notes-file "$RUNNER_TEMP/release-notes.md" --latest
+      # Lists @focsd-dev/mcp and the hosted server (https://focsd.dev/mcp) in the official MCP Registry
+      # as dev.focsd/mcp. The registry checks that we own focsd.dev through the public key served at
+      # https://focsd.dev/.well-known/mcp-registry-auth; the matching private key is this secret.
+      # Skips when the secret is missing, when the version is not on npm yet, or when it is listed.
+      - name: Publish to the MCP Registry
+        env:
+          MCP_PRIVATE_KEY: ${{ secrets.MCP_REGISTRY_PRIVATE_KEY }}
+          PUBLISHER_VERSION: v1.8.16
+          PUBLISHER_SHA256: 6e2f799550cf843c6fd3350498d56cc49be3dc0af1e6237eb0e6435c7a9d5c05
+        run: |
+          if [ -z "$MCP_PRIVATE_KEY" ]; then
+            echo "MCP_REGISTRY_PRIVATE_KEY is not set, so the registry entry is not updated."
+            exit 0
+          fi
+          version="$(node -p "require('./packages/mcp/package.json').version")"
+          if ! npm view "@focsd-dev/mcp@${version}" version > /dev/null 2>&1; then
+            echo "@focsd-dev/mcp@${version} is not on npm, so there is nothing to list."
+            exit 0
+          fi
+          listed="$(curl -fsS "https://registry.modelcontextprotocol.io/v0/servers?search=dev.focsd/mcp&version=${version}" \
+            | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s).servers.length))')"
+          if [ "$listed" != "0" ]; then
+            echo "dev.focsd/mcp ${version} is already in the MCP Registry."
+            exit 0
+          fi
+          cd "$RUNNER_TEMP"
+          curl -fsSLo publisher.tar.gz \
+            "https://github.com/modelcontextprotocol/registry/releases/download/${PUBLISHER_VERSION}/mcp-publisher_linux_amd64.tar.gz"
+          echo "${PUBLISHER_SHA256}  publisher.tar.gz" | sha256sum -c -
+          tar xzf publisher.tar.gz mcp-publisher
+          cd "$GITHUB_WORKSPACE/packages/mcp"
+          "$RUNNER_TEMP/mcp-publisher" login http --domain=focsd.dev
+          "$RUNNER_TEMP/mcp-publisher" publish
       # release:publish writes the API baseline (api/) for what it published. main is protected, so the
       # baseline arrives as a pull request.
       - name: Open a pull request with the API baseline
