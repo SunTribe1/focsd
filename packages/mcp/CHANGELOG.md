@@ -1,5 +1,11 @@
 # @focsd-dev/mcp
 
+## 1.1.0
+
+### Patch Changes
+
+- @focsd-dev/tokens@1.1.0
+
 ## 1.0.0
 
 ### Major Changes
