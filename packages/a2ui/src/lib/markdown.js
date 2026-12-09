@@ -53,7 +53,8 @@ function parseBlocks(source) {
       current = { kind, lines: [] };
     }
 
-    current.lines.push(line.replace(kind === 'ul' ? BULLET : kind === 'ol' ? NUMBERED : /^/, ''));
+    const marker = kind === 'ul' ? BULLET : kind === 'ol' ? NUMBERED : null;
+    current.lines.push(marker ? line.replace(marker, '') : line);
   }
 
   flush();
