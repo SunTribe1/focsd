@@ -32,7 +32,7 @@ With a bundler (Vite, webpack, Next.js and the like), after `npm install @focsd-
 - **Accessible by default.** WCAG 2.2 AA, tested with axe in Chromium, Firefox and WebKit, keyboard support from the ARIA Authoring Practices, real focus management, Windows High Contrast and reduced motion.
 - **Real form controls.** Every input is form-associated: it submits, validates, resets and restores with a native `<form>`, like built-in inputs.
 - **Any framework, no lock-in.** Custom elements with typings for React, Vue, Svelte and JSX, editor autocomplete for VS Code and JetBrains, React wrappers, and server rendering with Lit SSR.
-- **Yours to theme.** Design tokens as CSS custom properties, light, dark and high-contrast themes, three densities, CSS parts for every internal piece, Figma variables, and a theme builder that checks contrast.
+- **Yours to theme.** Design tokens as CSS custom properties, light, dark and high-contrast themes, three densities, CSS parts for every internal piece, Figma variables, a free [Figma UI Kit](https://www.figma.com/community/file/1712512776301420143), and a theme builder that checks contrast.
 - **Small.** Tree-shakable per component, with bundle-size budgets enforced in CI.
 - **Agent-ready.** An MCP server teaches AI coding assistants the whole library, and `@focsd-dev/webmcp` turns your Focsd forms into WebMCP tools for agents in the browser. `npx focsd init --agent` writes an `AGENTS.md` and a Claude skill into your project, and [`/AGENTS.md`](https://focsd.dev/AGENTS.md), [`/llms.txt`](https://focsd.dev/llms.txt) and per-element contracts (`/components/<tag>.md`) are served by the docs.
 

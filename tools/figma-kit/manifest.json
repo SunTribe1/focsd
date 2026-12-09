@@ -1,0 +1,51 @@
+{
+  "name": "Focsd kit (dev)",
+  "id": "focsd-kit-dev",
+  "api": "1.0.0",
+  "main": "dist/code.js",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page",
+  "networkAccess": {
+    "allowedDomains": ["none"]
+  },
+  "menu": [
+    {
+      "name": "Create or update variables",
+      "command": "sync"
+    },
+    {
+      "name": "Draw components",
+      "command": "components"
+    },
+    {
+      "separator": true
+    },
+    {
+      "name": "Theme: light",
+      "command": "Theme:light"
+    },
+    {
+      "name": "Theme: dark",
+      "command": "Theme:dark"
+    },
+    {
+      "name": "Theme: contrast",
+      "command": "Theme:contrast"
+    },
+    {
+      "separator": true
+    },
+    {
+      "name": "Density: default",
+      "command": "Density:default"
+    },
+    {
+      "name": "Density: comfortable",
+      "command": "Density:comfortable"
+    },
+    {
+      "name": "Density: compact",
+      "command": "Density:compact"
+    }
+  ]
+}

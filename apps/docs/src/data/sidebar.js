@@ -31,6 +31,7 @@ export const GUIDE_GROUPS = [
       { label: 'Theming and tokens', slug: 'foundations/theming' },
       { label: 'Theme presets', slug: 'foundations/presets' },
       { label: 'Theme builder', slug: 'foundations/theme-builder' },
+      { label: 'Designing in Figma', slug: 'foundations/figma' },
       { label: 'Styling', slug: 'foundations/styling' },
       { label: 'Icons', slug: 'foundations/icons' },
       { label: 'Localization', slug: 'foundations/localization' },
