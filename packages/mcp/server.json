@@ -1,0 +1,29 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "dev.focsd/mcp",
+  "title": "Focsd",
+  "description": "Reference for Focsd's free, accessible web components: attributes, events, tokens and setup.",
+  "websiteUrl": "https://focsd.dev/getting-started/ai-assistants/",
+  "repository": {
+    "url": "https://github.com/SunTribe1/focsd",
+    "source": "github",
+    "subfolder": "packages/mcp"
+  },
+  "version": "1.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@focsd-dev/mcp",
+      "version": "1.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://focsd.dev/mcp"
+    }
+  ]
+}

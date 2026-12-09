@@ -47,13 +47,19 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec turbo run build --filter=@focsd-dev/docs
       # main deploys to production (focsd.dev); pull requests get a preview URL. Wrangler runs from npm,
-      # pinned, outside the repository: cloudflare/wrangler-action installs it with `pnpm add` at the
+      # pinned, not as a workspace dependency: cloudflare/wrangler-action installs it with `pnpm add` at the
       # workspace root, which pnpm refuses. 3.114 (npm's "legacy" line) deploys straight to Pages.
+      # It runs in apps/docs so it bundles functions/ (the /mcp endpoint) and resolves its imports from
+      # the docs app's node_modules.
       - name: Deploy to Cloudflare Pages
-        working-directory: ${{ runner.temp }}
+        working-directory: apps/docs
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           BRANCH: ${{ github.head_ref || (github.event_name == 'workflow_dispatch' && github.ref_name) || 'main' }}
           DIST: ${{ github.workspace }}/apps/docs/dist
         run: npx --yes wrangler@3.114.17 pages deploy "$DIST" --project-name=focsd --branch="$BRANCH"
+      # Production only: checks https://focsd.dev/mcp the way Claude and other MCP clients use it.
+      - name: Smoke-test the public MCP endpoint
+        if: github.event_name == 'workflow_run'
+        run: node scripts/mcp-smoke.mjs https://focsd.dev/mcp

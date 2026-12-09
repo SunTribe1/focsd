@@ -9,6 +9,17 @@ import { Aside } from '@astrojs/starlight/components';
 
 The HTTP server offers the same tools and resources as stdio. They are read-only: no tool writes files, fetches URLs or runs code.
 
+## The public server at focsd.dev
+
+`https://focsd.dev/mcp` runs this server for anyone, with no account and no token. It is a Cloudflare Pages Function ([`apps/docs/functions/mcp.js`](https://github.com/SunTribe1/focsd/blob/main/apps/docs/functions/mcp.js)), deployed with the docs:
+
+- **Per visitor limits.** A Cloudflare rate-limiting rule blocks a visitor IP that sends more than 30 requests in 10 seconds, before the function runs. Behind it, the server's own limit allows 30 requests a minute with a burst of 10 per IP. Over a limit, the answer is `429` (or Cloudflare's block page) for a short while.
+- **A daily cap.** The function runs on Cloudflare's free plan, which allows a fixed number of function requests a day. Past it, `/mcp` stops answering until midnight UTC. Use the [local server](/getting-started/ai-assistants/) if you need it to always be there.
+- **Any browser origin.** The data is the public docs, with no cookies or credentials, so any origin may call it (`cors: { origin: '*' }`).
+- **focsd.dev only.** The same function on `*.pages.dev` answers `403`, because the rate-limiting rule covers only the custom domain.
+
+Its tools answer for the Focsd version these docs describe, which can be ahead of the version in your project. Connect it like any HTTP server below, with `https://focsd.dev/mcp` as the URL.
+
 ## On your machine
 
 ```sh
