@@ -16,6 +16,10 @@
 /*.txt
   Content-Type: text/plain; charset=utf-8
 
+# MCP Registry domain check (scripts/mcp-registry-key.sh).
+/.well-known/mcp-registry-auth
+  Content-Type: text/plain; charset=utf-8
+
 # Agent files (wave 15): per-element contracts, JSON Schemas and DTCG token files.
 /AGENTS.md
   Content-Type: text/markdown; charset=utf-8

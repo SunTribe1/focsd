@@ -7,6 +7,12 @@ A [Model Context Protocol](https://modelcontextprotocol.io) server for Focsd. Co
 claude mcp add focsd -- npx -y @focsd-dev/mcp
 ```
 
+No install: a public copy runs at `https://focsd.dev/mcp` (read-only, no account, rate-limited per visitor).
+
+```sh
+claude mcp add --transport http focsd https://focsd.dev/mcp
+```
+
 Claude Desktop (`claude_desktop_config.json`), Cursor (`.cursor/mcp.json`) and Windsurf:
 
 ```json
