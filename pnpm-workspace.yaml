@@ -16,10 +16,12 @@ patchedDependencies:
 # where one exists; postcss-selector-parser's fix is only in 7.x (used by the docs' code blocks).
 # braces (GHSA, dev-only via @custom-elements-manifest/analyzer → chokidar) has no published fix;
 # see .github/audit-exceptions.md.
+# zod 3 (GHSA-mrhx-c7xc-m3w5) through @a2ui/* in the private A2UI package and playground has no fix,
+# and the A2UI packages break on zod 4; see .github/audit-exceptions.md.
+auditConfig:
+  ignoreGhsas:
+    - GHSA-mrhx-c7xc-m3w5
 overrides:
-  # Security: zod < 4.6.6 (GHSA-mrhx-c7xc-m3w5). @a2ui/lit and @a2ui/web_core still ask for zod 3,
-  # which has no fix; zod 4 keeps the API they use (checked by the A2UI conformance suite).
-  zod@<4.6.6: 4.6.7
   http-cache-semantics: ^4.2.1
   postcss-selector-parser: ^7.1.6
   # typescript-eslint pins for the lint plugins (eslint-plugin-import-x and @vitest/eslint-plugin
