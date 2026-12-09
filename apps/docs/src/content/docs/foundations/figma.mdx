@@ -1,0 +1,43 @@
+---
+title: Designing in Figma
+description: Design with the free Focsd UI Kit on Figma Community, or import Focsd's tokens as variables, then hand off to Focsd components in code.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+The free [Focsd UI Kit](https://www.figma.com/community/file/1712512776301420143) on Figma Community has every Focsd component as a real Figma component, bound to the Focsd variables. This page covers the kit, using the tokens on their own, and how designs move into code.
+
+## The Focsd UI Kit
+
+[Open the Focsd UI Kit on Figma Community](https://www.figma.com/community/file/1712512776301420143) and choose **Open in Figma** to get your own copy.
+
+- Every component is a real Figma component, with a variant for each state.
+- Every color, size and space is bound to the Focsd variables. Switch modes to check light, dark and high contrast, and the three densities.
+- Each component's description names its tag, the import, sample markup and how its properties map to code.
+
+Figma publishes Community files under its own Community license. The Focsd code stays MIT.
+
+## Using the tokens on their own
+
+To bind your own designs to Focsd without the kit:
+
+1. **Import the tokens as variables.** `@focsd-dev/tokens` ships every token in the design tokens (DTCG) format that Figma imports. Get the files from `node_modules/@focsd-dev/tokens/dist/figma/`, or from the package on [npm](https://www.npmjs.com/package/@focsd-dev/tokens) or [jsDelivr](https://cdn.jsdelivr.net/npm/@focsd-dev/tokens/dist/figma/). Import them as described in [Figma variables](/foundations/theming/#figma-variables): three collections (Theme, Density and Base), one file per mode.
+2. **Set up the font.** Focsd uses Atkinson Hyperlegible Next, a free Google Font that Figma already lists.
+3. **Draw with the variables.** Bind fills, strokes, radii, gaps and padding to the variables rather than typing values. Switch the Theme mode to check light, dark and high contrast, and the Density mode to check control sizes.
+4. **Name the component in your frames.** Label each part with the Focsd tag it stands for, such as `focsd-button`, `focsd-text-field` or `focsd-tabs`, so whoever builds it knows what to use. The [component list](/components/) has every tag, and each component page shows its variants and sizes.
+
+<Aside type="caution" title="Free Figma plans and modes">
+  Figma's free plan allows one mode per variable collection, and Focsd has three themes and three densities. On the free plan, import only the theme you design in (usually `theme.light`) and `density.default`. Paid plans allow more modes, so you can import all of them and switch between them.
+</Aside>
+
+## From mockup to code
+
+Every Focsd component reads the same tokens you designed with, so a mockup bound to the variables matches the built page without extra styling work.
+
+- **Build it yourself.** Start with [Installation](/getting-started/installation/) and [Usage in HTML](/getting-started/usage/), then copy markup from the component pages.
+- **With an AI assistant.** Connect the [Focsd MCP server](/getting-started/ai-assistants/) and share a screenshot or a Figma link. The assistant can look up the right tags, attributes and slots instead of guessing.
+- **With a brand.** If your mockups use a [theme preset](/foundations/presets/) or your own colors, set the same values as tokens in code. The [theme builder](/foundations/theme-builder/) produces the CSS.
+
+## Feedback
+
+Found a component that doesn't match the code, or missing a variant? Tell us in [GitHub Discussions](https://github.com/SunTribe1/focsd/discussions) or comment on the [Community file](https://www.figma.com/community/file/1712512776301420143).
