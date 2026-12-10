@@ -22,6 +22,9 @@ auditConfig:
   ignoreGhsas:
     - GHSA-mrhx-c7xc-m3w5
 overrides:
+  # Security: css-what < 8.1.0 (GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff), via
+  # astro -> svgo -> css-select 6, which asks for css-what 7. The docs build is checked against 8.1.0.
+  css-what@<8.1.0: 8.1.0
   http-cache-semantics: ^4.2.1
   postcss-selector-parser: ^7.1.6
   # typescript-eslint pins for the lint plugins (eslint-plugin-import-x and @vitest/eslint-plugin
