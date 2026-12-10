@@ -17,6 +17,8 @@ const FLOOR = { lines: 94, statements: 91, functions: 91, branches: 75 };
  */
 const PACKAGE_FLOOR = {
   // Measured on CI on 2026-11-28 (its first coverage run), minus 1.0 point.
+  // a2ui: measured 2026-12-10 from the A2UI specs (the only ones that load it), minus 1.0 point.
+  a2ui: { lines: 97.9, statements: 92.7, functions: 97.2, branches: 75.8 },
   ai: { lines: 81.4, statements: 78.7, functions: 72.9, branches: 62.3 },
   charts: { lines: 95.9, statements: 92.6, functions: 83.7, branches: 79.6 },
   components: { lines: 99.0, statements: 99.0, functions: 99.0, branches: 50.6 },
