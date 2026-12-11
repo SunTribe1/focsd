@@ -82,6 +82,15 @@ export class FocsdChart extends FocsdElement {
   /** Widest value-axis label, measured after render (0 until then, or without layout). */
   #labelWidth = 0;
 
+  /** The value-axis group being watched for size changes (a late font swap resizes it). */
+  #labelGroup = /** @type {Element | null} */ (null);
+
+  /**
+   * Re-measures when the value labels change size without a render, as when a web font swaps in.
+   * The font events alone are not enough: WebKit can lay the text out again after `loadingdone` has fired.
+   */
+  #labelResize = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(() => this.requestUpdate());
+
   #ids = { caption: uid('focsd-chart-caption'), summary: uid('focsd-chart-summary'), table: uid('focsd-chart-table') };
 
   #resize =
@@ -136,6 +145,16 @@ export class FocsdChart extends FocsdElement {
 
   /** @override */
   updated() {
+    const group = this.renderRoot.querySelector('.axis.grid');
+
+    if (group !== this.#labelGroup) {
+      if (this.#labelGroup) this.#labelResize?.unobserve(this.#labelGroup);
+
+      if (group) this.#labelResize?.observe(group);
+
+      this.#labelGroup = group;
+    }
+
     // Value labels are end-anchored left of the plot: make room for the widest one (its ink box,
     // which can overhang the advance width that getComputedTextLength and getBBox report).
     const texts = /** @type {SVGTextElement[]} */ ([...this.renderRoot.querySelectorAll('.axis.grid text')]);
@@ -163,6 +182,8 @@ export class FocsdChart extends FocsdElement {
   disconnectedCallback() {
     super.disconnectedCallback();
     this.#resize?.disconnect();
+    this.#labelResize?.disconnect();
+    this.#labelGroup = null;
     globalThis.document?.fonts?.removeEventListener('loadingdone', this.#onFontsLoaded);
   }
 
