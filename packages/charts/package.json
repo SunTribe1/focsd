@@ -1,6 +1,6 @@
 {
   "name": "@focsd-dev/charts",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Focsd charts: accessible bar, line, area, stacked, scatter and donut charts, a sparkline and a gauge, with data tables and keyboard-explorable points.",
   "license": "MIT",
   "homepage": "https://focsd.dev",

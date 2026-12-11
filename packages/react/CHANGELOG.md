@@ -1,5 +1,17 @@
 # @focsd-dev/react
 
+## 1.1.1
+
+### Patch Changes
+
+- Updated dependencies [3fb4e25]
+- Updated dependencies [ed606a6]
+  - @focsd-dev/charts@1.1.1
+  - @focsd-dev/ai@1.1.1
+  - @focsd-dev/components@1.1.1
+  - @focsd-dev/data-grid@1.1.1
+  - @focsd-dev/editor@1.1.1
+
 ## 1.1.0
 
 ### Minor Changes

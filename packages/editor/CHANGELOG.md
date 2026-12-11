@@ -1,5 +1,13 @@
 # @focsd-dev/editor
 
+## 1.1.1
+
+### Patch Changes
+
+- Updated dependencies [33971d5]
+  - @focsd-dev/primitives@1.1.1
+  - @focsd-dev/tokens@1.1.1
+
 ## 1.1.0
 
 ### Patch Changes

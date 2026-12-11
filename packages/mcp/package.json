@@ -1,6 +1,6 @@
 {
   "name": "@focsd-dev/mcp",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Focsd MCP server: lets AI coding assistants look up components, design tokens and setup, and check generated markup.",
   "license": "MIT",
   "homepage": "https://focsd.dev",
