@@ -210,6 +210,8 @@ test('auto-scroll stops when the reader scrolls up', async ({ page }) => {
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
   await page.mouse.wheel(0, -500);
   await expect(page.getByRole('button', { name: 'Jump to latest' })).toBeVisible();
+  // WebKit scrolls a wheel step asynchronously: wait until it has moved the view before going on.
+  await expect.poll(async () => (await feed(page)).evaluate((el) => el.scrollHeight - el.clientHeight - el.scrollTop)).toBeGreaterThan(40);
 
   const stayed = await scrollTop(page);
 

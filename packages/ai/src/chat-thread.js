@@ -210,7 +210,7 @@ export class FocsdChatThread extends FocsdElement {
       if (isBusy(was) && !isBusy(m.status)) this.#announce(m);
 
       // The person sent a message: show it and the reply, even if they had scrolled up.
-      if (was === undefined && m.role === 'user') this._pinned = true;
+      if (was === undefined && m.role === 'user') this.#followAgain();
     }
 
     this.#seen = new Map(list.map((m) => [m.id, m.status]));
@@ -271,8 +271,67 @@ export class FocsdChatThread extends FocsdElement {
 
   #onScroll() {
     const feed = /** @type {HTMLElement} */ (this.#feed);
+    const atBottom = feed.scrollHeight - feed.scrollTop - feed.clientHeight <= BOTTOM_SLACK;
 
-    this._pinned = feed.scrollHeight - feed.scrollTop - feed.clientHeight <= BOTTOM_SLACK;
+    // A late scroll event from an earlier auto-scroll must not undo the reader's scroll up.
+    if (atBottom && this.#held) return;
+    this._pinned = atBottom;
+  }
+
+  /**
+   * The reader scrolled up by wheel or touch. Until their own input moves the view again, only that
+   * input (or Jump to latest, or sending) follows the thread again: WebKit dispatches the scroll
+   * events of earlier auto-scrolls late, and they would otherwise re-pin the view.
+   */
+  #held = false;
+
+  #holdUp() {
+    this._pinned = false;
+    this.#held = true;
+  }
+
+  /** The reader's own input (a key, the scrollbar, a scroll down) decides again. */
+  #release() {
+    this.#held = false;
+  }
+
+  /** Follows the thread again. */
+  #followAgain() {
+    this.#held = false;
+    this._pinned = true;
+  }
+
+  /** Whether the feed has content above the view (a scroll up would move it). */
+  get #canScrollUp() {
+    return (this.#feed?.scrollTop ?? 0) > 0;
+  }
+
+  /** Where the current touch drag was last seen, to tell its direction. */
+  #touchY = 0;
+
+  /**
+   * The reader starts scrolling up: stop following now. Some engines (WebKit) report the scroll a frame
+   * later, and content arriving in between would otherwise pull the view back to the bottom.
+   * @param {WheelEvent} event
+   */
+  #onWheel(event) {
+    if (event.deltaY < 0 && this.#canScrollUp) this.#holdUp();
+    else if (event.deltaY > 0) this.#release();
+  }
+
+  /** @param {TouchEvent} event */
+  #onTouchStart(event) {
+    this.#touchY = event.touches[0]?.clientY ?? 0;
+  }
+
+  /** @param {TouchEvent} event */
+  #onTouchMove(event) {
+    const y = event.touches[0]?.clientY ?? this.#touchY;
+
+    // A finger moving down drags the content down: the reader scrolls up.
+    if (y > this.#touchY && this.#canScrollUp) this.#holdUp();
+    else if (y < this.#touchY) this.#release();
+    this.#touchY = y;
   }
 
   /** @returns {FocsdChatMessage[]} */
@@ -322,6 +381,8 @@ export class FocsdChatThread extends FocsdElement {
 
   /** @param {KeyboardEvent} event */
   #onKeyDown(event) {
+    this.#release();
+
     if ((event.ctrlKey || event.metaKey) && (event.key === 'Home' || event.key === 'End') && this.#itemOf(event) >= 0) {
       event.preventDefault();
       this.#leave(event.key === 'End');
@@ -343,11 +404,12 @@ export class FocsdChatThread extends FocsdElement {
     const items = this.#items;
     const latest = items.at(-1);
 
-    this._pinned = true;
+    this.#followAgain();
     this._active = '';
     await this.updateComplete;
     this.#stick();
-    latest?.focus();
+    // Already at the bottom: focusing a reply taller than the feed must not scroll to its top.
+    latest?.focus({ preventScroll: true });
   }
 
   /** @override */
@@ -361,6 +423,10 @@ export class FocsdChatThread extends FocsdElement {
         role=${list.length ? 'feed' : 'group'}
         aria-label=${this.label || this.localize.term('ai.conversation')}
         @scroll=${this.#onScroll}
+        @wheel=${{ handleEvent: (/** @type {WheelEvent} */ e) => this.#onWheel(e), passive: true }}
+        @touchstart=${{ handleEvent: (/** @type {TouchEvent} */ e) => this.#onTouchStart(e), passive: true }}
+        @touchmove=${{ handleEvent: (/** @type {TouchEvent} */ e) => this.#onTouchMove(e), passive: true }}
+        @pointerdown=${this.#release}
         @keydown=${this.#onKeyDown}
         @focusin=${this.#onFocusIn}
         @focsd-retry=${this.#onRetry}

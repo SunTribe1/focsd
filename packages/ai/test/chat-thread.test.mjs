@@ -279,12 +279,83 @@ it('auto-scrolls while the reader is at the bottom, and offers "Jump to latest" 
   expect(jump(el).textContent.trim()).toBe('Jump to latest');
 
   // Jump: to the bottom, focus on the latest message, and following again.
+  const focus = vi.spyOn(items(el)[0], 'focus');
+
   jump(el).click();
   await el.updateComplete;
 
   expect(box.top).toBe(1300);
   expect(jump(el).hidden).toBe(true);
   expect(items(el)[0].shadowRoot.activeElement).toBe(articleOf(items(el)[0]));
+  // Focus must not scroll a reply taller than the feed back to its top.
+  expect(focus).toHaveBeenCalledWith({ preventScroll: true });
+});
+
+it('a wheel or touch scroll up stops following at once, before the browser reports the scroll', async () => {
+  // WebKit scrolls a wheel step asynchronously: new content could re-pin the view before the scroll event fires.
+  const el = await thread({ messages: [msg({ id: 'a', status: 'streaming', parts: [{ type: 'text', text: 'x' }] })] });
+  const box = layout(el);
+
+  el.messages = [msg({ id: 'a', status: 'streaming', parts: [{ type: 'text', text: 'xy' }] })];
+  await el.updateComplete;
+  expect(box.top).toBe(800);
+
+  feed(el).dispatchEvent(new WheelEvent('wheel', { deltaY: -100, bubbles: true }));
+  box.grow(500);
+  el.messages = [msg({ id: 'a', status: 'streaming', parts: [{ type: 'text', text: 'xyz' }] })];
+  await el.updateComplete;
+
+  expect(box.top).toBe(800);
+  expect(jump(el).hidden).toBe(false);
+
+  // A wheel step down does not stop following.
+  jump(el).click();
+  await el.updateComplete;
+  feed(el).dispatchEvent(new WheelEvent('wheel', { deltaY: 100, bubbles: true }));
+  await el.updateComplete;
+  expect(jump(el).hidden).toBe(true);
+
+  // A finger dragging the content down (scrolling up) stops following too.
+  const touch = (/** @type {string} */ type, /** @type {number} */ y) => {
+    const event = new Event(type, { bubbles: true });
+
+    Object.defineProperty(event, 'touches', { value: [{ clientY: y }] });
+    feed(el).dispatchEvent(event);
+  };
+
+  touch('touchstart', 100);
+  touch('touchmove', 140);
+  await el.updateComplete;
+  expect(jump(el).hidden).toBe(false);
+});
+
+it('a late scroll event from an earlier auto-scroll does not undo a wheel up', async () => {
+  const el = await thread({ messages: [msg({ id: 'a', status: 'streaming', parts: [{ type: 'text', text: 'x' }] })] });
+  const box = layout(el);
+
+  el.messages = [msg({ id: 'a', status: 'streaming', parts: [{ type: 'text', text: 'xy' }] })];
+  await el.updateComplete;
+
+  feed(el).dispatchEvent(new WheelEvent('wheel', { deltaY: -100, bubbles: true }));
+  // WebKit delivers the scroll event of the earlier auto-scroll only now, still at the bottom.
+  feed(el).dispatchEvent(new Event('scroll'));
+  await el.updateComplete;
+  expect(jump(el).hidden).toBe(false);
+
+  // The reader's own scroll back down to the bottom follows again.
+  feed(el).dispatchEvent(new WheelEvent('wheel', { deltaY: 100, bubbles: true }));
+  box.scrollTo(800);
+  await el.updateComplete;
+  expect(jump(el).hidden).toBe(true);
+});
+
+it('a wheel up on a feed already at its top keeps following (nothing to jump to)', async () => {
+  const el = await thread({ messages: [msg({ id: 'a', parts: [{ type: 'text', text: 'x' }] })] });
+
+  layout(el, { content: 100, height: 200 });
+  feed(el).dispatchEvent(new WheelEvent('wheel', { deltaY: -100, bubbles: true }));
+  await el.updateComplete;
+  expect(jump(el).hidden).toBe(true);
 });
 
 it('sending a message while scrolled up follows the thread again', async () => {
