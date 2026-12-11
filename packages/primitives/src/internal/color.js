@@ -43,10 +43,7 @@ steelblue 4682b4 tan d2b48c teal 008080 thistle d8bfd8 tomato ff6347 turquoise 4
 white ffffff whitesmoke f5f5f5 yellow ffff00 yellowgreen 9acd32`
     .trim()
     .split(/\s+/)
-    .reduce(
-      (pairs, word, i, all) => (i % 2 ? pairs : [...pairs, [word, /** @type {string} */ (all[i + 1])]]),
-      /** @type {[string, string][]} */ ([]),
-    ),
+    .flatMap((word, i, all) => (i % 2 ? [] : [[word, /** @type {string} */ (all[i + 1])]])),
 );
 // cspell:enable
 
