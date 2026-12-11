@@ -29,11 +29,11 @@ jobs:
       # actions/checkout needs git on the PATH to make a repository it can commit to.
       - run: command -v git || (apt-get update && apt-get install -y --no-install-recommends git)
       # No token stays in .git/config while install scripts, the build and the specs run.
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .nvmrc
           cache: pnpm
@@ -44,7 +44,7 @@ jobs:
       # The release bot's token makes the baseline commit start CI; a GITHUB_TOKEN push starts none (or
       # one held for approval). Minted only now, after install scripts and tests have run, and used only
       # in the push URL; it is never printed and expires within the hour.
-      - uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         id: app
         if: vars.RELEASE_APP_CLIENT_ID != ''
         with:
