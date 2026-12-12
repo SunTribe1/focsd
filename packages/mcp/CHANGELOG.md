@@ -1,5 +1,12 @@
 # @focsd-dev/mcp
 
+## 1.1.1
+
+### Patch Changes
+
+- b09835c: The package now names its MCP Registry entry (`"mcpName": "dev.focsd/mcp"`), so the registry can list the npm package and the public server at `https://focsd.dev/mcp` together. No change to the server itself.
+- @focsd-dev/tokens@1.1.1
+
 ## 1.1.0
 
 ### Patch Changes

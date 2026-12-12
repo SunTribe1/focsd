@@ -1,5 +1,15 @@
 # @focsd-dev/ai
 
+## 1.1.1
+
+### Patch Changes
+
+- ed606a6: `focsd-chat-thread` keeps the reader where they scrolled: a wheel or touch scroll up stops following at once, a late scroll event from an earlier auto-scroll no longer pulls the view back down (WebKit), and "Jump to latest" no longer scrolls a tall reply back to its top when it moves focus there.
+- Updated dependencies [33971d5]
+  - @focsd-dev/primitives@1.1.1
+  - @focsd-dev/components@1.1.1
+  - @focsd-dev/tokens@1.1.1
+
 ## 1.1.0
 
 ### Patch Changes
