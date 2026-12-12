@@ -81,9 +81,9 @@
   },
   "dependencies": {
     "@focsd-dev/tokens": "workspace:*",
-    "@modelcontextprotocol/server": "^2.3.1",
-    "parse5": "^8.0.1",
-    "zod": "^4.6.6"
+    "@modelcontextprotocol/server": "^2.4.0",
+    "parse5": "^8.1.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@focsd-dev/ai": "workspace:*",
@@ -91,10 +91,10 @@
     "@focsd-dev/components": "workspace:*",
     "@focsd-dev/data-grid": "workspace:*",
     "@focsd-dev/editor": "workspace:*",
-    "@modelcontextprotocol/client": "2.3.1",
+    "@modelcontextprotocol/client": "2.4.0",
     "@types/node": "24.19.1",
     "typescript": "7.0.2",
-    "vitest": "5.0.3"
+    "vitest": "5.1.2"
   },
   "engines": {
     "node": ">=22"
