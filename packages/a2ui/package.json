@@ -35,7 +35,7 @@
     "@a2ui/web_core": "0.16.1",
     "@focsd-dev/components": "workspace:*",
     "@focsd-dev/primitives": "workspace:*",
-    "@tabler/icons": "3.52.0",
+    "@tabler/icons": "3.53.0",
     "lit": "3.3.3"
   },
   "scripts": {
