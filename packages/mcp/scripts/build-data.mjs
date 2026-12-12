@@ -212,11 +212,11 @@ writeFileSync(
 );
 
 // The MCP Registry entry names the version too: keep it in step with this package (changeset version).
+// Only the version strings change, so the file keeps its Prettier formatting.
 const serverJsonUrl = new URL('../server.json', import.meta.url);
-const serverJson = JSON.parse(readFileSync(serverJsonUrl, 'utf8'));
 const { version: own } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
-const synced = { ...serverJson, version: own, packages: serverJson.packages.map((entry) => ({ ...entry, version: own })) };
+const synced = readFileSync(serverJsonUrl, 'utf8').replaceAll(/("version":\s*")[^"]*"/g, `$1${own}"`);
 
-writeFileSync(serverJsonUrl, `${JSON.stringify(synced, null, 2)}\n`);
+writeFileSync(serverJsonUrl, synced);
 
 console.log(`✓ data/focsd.json: ${components.length} components, ${tokens.size} tokens (${fileURLToPath(root)})`);
