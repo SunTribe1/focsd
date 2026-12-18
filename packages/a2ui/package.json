@@ -32,10 +32,10 @@
     "lit": "^3.3.3"
   },
   "devDependencies": {
-    "@a2ui/web_core": "0.16.1",
+    "@a2ui/web_core": "0.17.0",
     "@focsd-dev/components": "workspace:*",
     "@focsd-dev/primitives": "workspace:*",
-    "@tabler/icons": "3.52.0",
+    "@tabler/icons": "3.55.0",
     "lit": "3.3.3"
   },
   "scripts": {
